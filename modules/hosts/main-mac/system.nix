@@ -4,9 +4,11 @@
     {
       host,
       pkgs,
-      user,
       ...
     }:
+    let
+      user = "victor7w7r";
+    in
     {
       system.primaryUser = user;
       time.timeZone = "America/Guayaquil";
