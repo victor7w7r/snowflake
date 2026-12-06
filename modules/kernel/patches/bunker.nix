@@ -35,7 +35,7 @@
           "xanmod/0009-file-export-file_close_fd-for-GPL-modules"
           "xanmod/0010-binder-give-binder_alloc-its-own-debug-mask-file"
           "xanmod/0011-binder-turn-into-loadable-module"
-          "xanmod/0012-tcp-add-sysctl-to-skip-collapse-when-receive-buffer-"
+          #"xanmod/0012-tcp-add-sysctl-to-skip-collapse-when-receive-buffer-"
           "xanmod/0014-dm-crypt-Disable-workqueues-for-crypto-ops"
           "zen/0009-mm-set-default-max-map-count-to-INT_MAX-5"
         ];
