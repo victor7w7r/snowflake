@@ -27,6 +27,7 @@
         config = {
           allowUnfree = true;
           allowUnsupportedSystem = false;
+          allowBroken = true;
         };
         overlays = [
           (_: __: {
