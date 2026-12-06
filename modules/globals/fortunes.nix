@@ -33,7 +33,7 @@
             fortune-mod-starwars
             fortune-mod-vimtips
           ]
-          ++ (if lib.optional pkgs.stdenv.hostPlatform.isLinux then pkgs.fortune else pkgs.fortune-mod);
+          ++ (if pkgs.stdenv.hostPlatform.isLinux then [ pkgs.fortune ] else [ pkgs.fortune-mod ]);
       }
       |> (cookies: [
         (pkgs.writeShellScriptBin "fortune" ''
