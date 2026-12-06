@@ -9,7 +9,6 @@
           dipc
           feh
           imgcat
-          jp2a
           lsix
           mediainfo
           slides
@@ -23,6 +22,7 @@
       {
         environment.systemPackages = with pkgs; [
           jfbview
+          jp2a
           tuicam
         ];
       };
