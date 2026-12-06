@@ -1,8 +1,24 @@
 { inputs, ... }:
 {
   den.default = {
-    nixos = { pkgs, ... }: {
-      programs.nixvim.extraPackages = with pkgs; [ self'.packages.dbee ];
+    nixos = { self', ... }: {
+      programs.nixvim = {
+        extraPackages = [ self'.packages.dbee ];
+        lsp.servers.kotlin_lsp = {
+          enable = true;
+          package = self'.packages.kotlin-lsp;
+          config = {
+            cmd = inputs.nixvim.lib.nixvim.mkRaw ''
+              { "intellij-server", "--stdio", "--system-path", vim.fn.stdpath("cache") .. "/kotlin-lsp" }
+            '';
+            /*
+              capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
+                require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
+              '';
+            */
+          };
+        };
+      };
     };
 
     os =
@@ -56,20 +72,6 @@
                   "pom.xml"
                   ".git"
                 ];
-              };
-            };
-            kotlin_lsp = {
-              enable = true;
-              package = self'.packages.kotlin-lsp;
-              config = {
-                cmd = inputs.nixvim.lib.nixvim.mkRaw ''
-                  { "intellij-server", "--stdio", "--system-path", vim.fn.stdpath("cache") .. "/kotlin-lsp" }
-                '';
-                /*
-                  capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
-                    require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
-                  '';
-                */
               };
             };
             html.enable = true;
