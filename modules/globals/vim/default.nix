@@ -7,9 +7,6 @@
     darwin.imports = [ inputs.nixvim.nixDarwinModules.nixvim ];
 
     os = { pkgs, ... }: {
-      nixos.imports = [ inputs.nixvim.nixosModules.nixvim ];
-      darwin.imports = [ inputs.nixvim.nixDarwinModules.nixvim ];
-
       programs.nixvim = {
         enable = true;
         package = pkgs.neovim-unwrapped;
