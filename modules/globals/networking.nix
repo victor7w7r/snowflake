@@ -19,6 +19,7 @@
           systemPackages = with pkgs; [
             axel
             ethtool
+            iptables
             net-tools
             wget2
             slirp4netns
@@ -90,7 +91,6 @@
           #self'.packages.goto
           gping
           inetutils
-          iptables
           lazyssh
           netscanner
           nmap
