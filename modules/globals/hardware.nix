@@ -6,7 +6,6 @@
         environment.systemPackages = with pkgs; [
           cpulimit
           cyme
-          edid-generator
           pciutils
           usbutils
         ];
@@ -26,6 +25,7 @@
           dippi
           dmidecode
           edid-decode
+          edid-generator
           fanctl
           fan2go
           hwinfo
