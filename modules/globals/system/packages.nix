@@ -44,7 +44,6 @@
 
         programs = {
           #bash.blesh.enable = true;
-          less.enable = true;
           nano.enable = false;
           pay-respects.enable = true;
           skim.enable = true;
@@ -86,6 +85,8 @@
             watchexec
             zps
           ];
+
+        programs.less.enable = "true";
       };
 
     provides.to-users.homeManager =
