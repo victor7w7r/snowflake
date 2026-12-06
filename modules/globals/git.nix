@@ -16,7 +16,7 @@
             git-lfs
           ]
           ++ lib.optionals isPersistent [
-            github-copilot-cli
+            #github-copilot-cli
             gh
             gh-dash
             git-extras
