@@ -9,7 +9,6 @@
           bunster
           choose
           clolcat
-          cod
           file
           #self'.packages.hf
           gnused
@@ -56,6 +55,7 @@
           [
             #procmux
             busybox
+            cod
             cryptsetup
             fatrace
             fsarchiver
