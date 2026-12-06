@@ -29,31 +29,33 @@
         plugdev = { };
       };
 
-      provides.to-users.user = { lib, pkgs, ... }: {
-        linger = true;
-        extraGroups = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux [
-          "adbusers"
-          "audio"
-          "dialout"
-          "gamemode"
-          "input"
-          "kvm"
-          "feedbackd"
-          "incus-admin"
-          "i2c"
-          "libvirt-qemu"
-          "libvirtd"
-          "plugdev"
-          "power"
-          "qemu"
-          "qemu-libvirtd"
-          "podman"
-          "realtime"
-          "storage"
-          "tty"
-          "video"
-        ];
-      };
+      provides.to-users.user =
+        { lib, pkgs, ... }:
+        lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+          linger = true;
+          extraGroups = [
+            "adbusers"
+            "audio"
+            "dialout"
+            "gamemode"
+            "input"
+            "kvm"
+            "feedbackd"
+            "incus-admin"
+            "i2c"
+            "libvirt-qemu"
+            "libvirtd"
+            "plugdev"
+            "power"
+            "qemu"
+            "qemu-libvirtd"
+            "podman"
+            "realtime"
+            "storage"
+            "tty"
+            "video"
+          ];
+        };
     };
   };
 }
