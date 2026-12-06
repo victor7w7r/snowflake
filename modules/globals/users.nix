@@ -29,9 +29,9 @@
         plugdev = { };
       };
 
-      provides.to-users.user = {
+      provides.to-users.user = { lib, pkgs, ... }: {
         linger = true;
-        extraGroups = [
+        extraGroups = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux [
           "adbusers"
           "audio"
           "dialout"
