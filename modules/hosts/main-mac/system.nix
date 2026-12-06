@@ -19,7 +19,6 @@
         etc = {
           home-manager.source = "${inputs.home-manager}";
           nixpkgs.source = "${pkgs.path}";
-          stable.source = "${inputs.stable}";
           "sudoers.d/timeout".text = ''
             Defaults timestamp_timeout=30
           '';
