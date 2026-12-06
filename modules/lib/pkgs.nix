@@ -27,7 +27,9 @@
         config = {
           allowUnfree = true;
           allowUnsupportedSystem = false;
-          allowBroken = true;
+          problems.handlers = {
+            arrow-cpp.broken = "warn";
+          };
         };
         overlays = [
           (_: __: {
