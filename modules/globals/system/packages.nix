@@ -133,6 +133,7 @@
             enable = true;
             enableZshIntegration = true;
             enableBashIntegration = true;
+            enableNushellIntegration = false;
             defaultOptions = [
               "--height 40%"
               "--reverse"
