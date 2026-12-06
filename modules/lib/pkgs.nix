@@ -15,11 +15,14 @@
 
   perSystem =
     { pkgs, system, ... }:
+    let
+      nixpkgsFor = if system == "x86_64-darwin" then inputs.nixpkgs-darwin else inputs.nixpkgs;
+    in
     {
       packages = den.lib.nh.denPackages { fromFlake = true; } pkgs;
       pkgsDirectory = ../../pkgs/by-name;
       pkgsNameSeparator = "-";
-      _module.args.pkgs = import inputs.nixpkgs {
+      _module.args.pkgs = import nixpkgsFor {
         inherit system;
         config = {
           allowUnfree = true;
