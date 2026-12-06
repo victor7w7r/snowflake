@@ -30,7 +30,6 @@
         dev._
         misc.comm
         misc.fetch
-        zen._
         kitty
       ];
     };
