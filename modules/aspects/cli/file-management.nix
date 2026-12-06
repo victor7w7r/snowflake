@@ -4,7 +4,6 @@
       { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
-          clifm
           lf
           #joshuto
           superfile
@@ -22,6 +21,7 @@
           with pkgs;
           with self'.packages;
           [
+            clifm
             fman
             tuifimanager
           ];
