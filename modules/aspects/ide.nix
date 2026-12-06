@@ -3,31 +3,13 @@
     { user, ... }:
     {
       nixos =
-        {
-          lib,
-          pkgs,
-          options,
-          ...
-        }:
+        { lib, pkgs, ... }:
         {
           environment = {
             systemPackages = with pkgs; [
               binutils
-              libxml2
-              zlib
               gcc
             ];
-
-            sessionVariables =
-              (lib.concatStringsSep ":" [
-                "${lib.getLib pkgs.glibc}/lib"
-                "${pkgs.gcc.cc}/lib/gcc/${pkgs.stdenv.hostPlatform.config}/${pkgs.gcc.cc.version}"
-                "${lib.getLib pkgs.gcc.cc}/lib"
-              ])
-              |> (linkPaths: {
-                COMPILER_PATH = linkPaths + ":${pkgs.binutils}/bin";
-                LIBRARY_PATH = linkPaths;
-              });
 
             persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
               ".cache/JetBrains"
@@ -36,28 +18,8 @@
               ".java"
               ".jb_run"
               ".local/share/JetBrains"
-              ".swiftpm"
             ];
           };
-
-          systemd.tmpfiles.rules = [
-            "L+ /usr/include - - - - ${pkgs.glibc.dev}/include"
-          ];
-
-          programs.nix-ld.libraries =
-            options.programs.nix-ld.libraries.default
-            ++ (with pkgs; [
-              curl
-              libedit
-              libxml2
-              libxml2_13
-              ncurses
-              sqlite
-              stdenv.cc.cc
-              stdenv.cc.cc.lib
-              util-linux
-              zlib
-            ]);
         };
 
       provides.to-users.homeManager =

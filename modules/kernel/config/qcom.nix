@@ -48,7 +48,6 @@
         LEDS_TRIGGER_ONESHOT = setupDenial isDenied yes;
         LEDS_TRIGGER_PATTERN = setupDenial isDenied yes;
         NETLINK_DIAG = setupDenial isDenied module;
-        NET_SCH_HTB = setupDenial isDenied yes;
         NET_SCH_MULTIQ = setupDenial isDenied yes;
         NET_SCH_PRIO = setupDenial isDenied yes;
         NULL_TTY = setupDenial isDenied yes;

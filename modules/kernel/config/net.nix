@@ -16,6 +16,7 @@
       INET_IPCOMP = yes;
       IP_NF_NAT = module;
       IP_NF_IPTABLES_LEGACY = yes;
+      NET_SCH_HTB = yes;
       NETFILTER_XTABLES = yes;
       NETFILTER_XT_MATCH_ADDRTYPE = yes;
       NETFILTER_XT_MATCH_COMMENT = yes;

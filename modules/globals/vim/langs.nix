@@ -84,16 +84,28 @@
             };
           };
           pylsp.enable = true;
-          sourcekit = {
+          rust_analyzer = {
             enable = true;
-            package = null;
-            config = {
-              cmd = [ "sourcekit-lsp" ];
-              capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = true;
-              filetypes = [ "swift" ];
-              root_markers = [
-                "buildServer.json"
-                "Package.swift"
+            config.settings = {
+              cargo = {
+                loadOutDirsFromCheck = true;
+                buildScripts.enable = false;
+              };
+
+              procMacro.enable = true;
+
+              diagnostics = {
+                enable = true;
+                disabled = [ "inactive-code" ];
+                styleLints.enable = true;
+              };
+
+              checkOnSave = true;
+              check.command = "clippy";
+
+              files.excludeDirs = [
+                ".direnv"
+                "target"
                 ".git"
               ];
             };
@@ -123,6 +135,10 @@
             ];
           };
 
+          crates = {
+            enable = true;
+            lazyLoad.settings.ft = "BufRead Cargo.toml";
+          };
           lspconfig.enable = true;
 
           markdown-preview = {
@@ -190,10 +206,10 @@
               python
               query
               regex
+              rust
               sql
               ssh_config
               svelte
-              swift
               tsx
               typescript
               vue
@@ -247,9 +263,9 @@
                   "isort"
                   "black"
                 ];
+                rust = [ "rustfmt" ];
                 sh = [ "shfmt" ];
                 sql = [ "pg_format" ];
-                swift = [ "swift_format" ];
                 svelte = [ "oxfmt" ];
                 typescript = [ "oxfmt" ];
                 typescriptreact = [ "oxfmt" ];
@@ -265,7 +281,7 @@
                 isort.command = lib.getExe pkgs.isort;
                 ktlint.command = lib.getExe pkgs.ktlint;
                 nixfmt.command = lib.getExe pkgs.nixfmt;
-                swift_format.command = lib.getExe pkgs.swift-format;
+                rustfmt.command = lib.getExe pkgs.rustfmt;
                 shfmt.command = lib.getExe pkgs.shfmt;
                 yamlfmt = {
                   command = lib.getExe pkgs.yamlfmt;
@@ -292,7 +308,7 @@
               astro = [ "oxlint" ];
               bash = [ "shellcheck" ];
               css = [ "oxlint" ];
-              dockerfile = [ "hadolint" ];
+              #dockerfile = [ "hadolint" ];
               gitcommit = [ "gitlint" ];
               go = [ "golangcilint" ];
               javascript = [ "oxlint" ];
@@ -303,7 +319,6 @@
               sh = [ "shellcheck" ];
               sqlfluff = [ "sqlfluff" ];
               svelte = [ "oxlint" ];
-              #swift = [ "swiftlint" ];
               text = [ "vale" ];
               typescript = [ "oxlint" ];
               typescriptreact = [ "oxlint" ];
@@ -313,11 +328,10 @@
             linters = {
               deadnix.cmd = lib.getExe pkgs.deadnix;
               gitlint.cmd = lib.getExe pkgs.gitlint;
-              hadolint.cmd = lib.getExe pkgs.hadolint;
+              #hadolint.cmd = lib.getExe pkgs.hadolint;
               pylint.cmd = lib.getExe pkgs.pylint;
               vale.cmd = lib.getExe pkgs.vale;
               shellcheck.cmd = lib.getExe pkgs.shellcheck;
-              # swiftlint.cmd = lib.getExe pkgs.swiftlint;
               sqlfluff.cmd = lib.getExe pkgs.sqlfluff;
               yamllint.cmd = lib.getExe pkgs.yamllint;
             };

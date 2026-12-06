@@ -20,8 +20,10 @@
             ];
             persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
               ".cache/mise"
+              ".cargo"
               ".copilot"
               ".go"
+              ".rustup"
               ".gradle"
               ".local/share/mise"
               ".npm"

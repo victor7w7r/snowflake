@@ -5,6 +5,9 @@
     flake = false;
   };
 
+  #cp -r ${refind}/share/refind /boot/EFI/
+  #cp ${refind}/share/refind/refind_x64.efi /boot/EFI/BOOT/BOOTX64.efi
+
   den.default.nixos =
     {
       config,
@@ -64,8 +67,7 @@
 
               [[ -f /boot/EFI/BOOT/BOOTX64.efi ]] && rm /boot/EFI/BOOT/BOOTX64.efi
 
-              cp -r ${refind}/share/refind /boot/EFI/
-              cp ${refind}/share/refind/refind_x64.efi /boot/EFI/BOOT/BOOTX64.efi
+              #REFIND HERE
 
               rm -rf /boot/EFI/refind/docs /boot/EFI/refind/refind.conf-sample /boot/EFI/refind/images /boot/EFI/refind/drivers_x64/ext*
               rm -rf /boot/EFI/refind/drivers_x64/hfs_x64.efi

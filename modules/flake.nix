@@ -6,7 +6,7 @@
   };
 
   _module.args = {
-    stateVersion = "26.11";
+    stateVersion = "27.05";
 
     flake-config = {
       always-allow-substitutes = true;

@@ -111,23 +111,34 @@
               #"vfio_pci"
             ];
 
-            kernelParams = [
-              "ahci.mobile_lpm_policy=2"
-              "intel_iommu=on"
-              "intel_pstate=passive"
-              "iommu=pt"
-              "i915.enable_gvt=1"
-              "i915.enable_guc=0"
-              "i915.enable_fbc=0"
-              "kvmfr.static_size_mb=128"
-              "coherent_pool=64M"
-              "cma=256M"
-              "swiotlb=64M"
-              "libahci.ignore_sss=1"
-              "pcie_ports=compat"
-              "video=DP-3:1600x900@60e"
-              #"resume=${config.boot.resumeDevice}"
-            ];
+            kernelParams =
+              let
+                vmGiB = 8;
+                hugePages = vmGiB * 512 + 64;
+              in
+              [
+                "ahci.mobile_lpm_policy=2"
+                "intel_iommu=on"
+                "intel_pstate=passive"
+                "iommu=pt"
+                "i915.enable_gvt=1"
+                "i915.enable_guc=0"
+                "i915.enable_fbc=0"
+                "kvmfr.static_size_mb=128"
+                "coherent_pool=64M"
+                "cma=256M"
+                "swiotlb=64M"
+                "libahci.ignore_sss=1"
+                "pcie_ports=compat"
+                "video=DP-3:1600x900@60e"
+                "default_hugepagesz=2M"
+                "isolcpus=2-5,8-11"
+                "nohz_full=2-5,8-11"
+                "rcu_nocbs=2-5,8-11"
+                #"hugepagesz=2M"
+                #"hugepages=${toString hugePages}"
+                #"resume=${config.boot.resumeDevice}"
+              ];
           };
 
           environment = {
