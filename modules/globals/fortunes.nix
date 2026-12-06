@@ -38,7 +38,9 @@
       |> (cookies: [
         (pkgs.writeShellScriptBin "fortune" ''
           exec ${
-            pkgs.fortune.override { withOffensive = true; }
+            (if pkgs.stdenv.hostPlatform.isLinux then pkgs.fortune else pkgs.fortune-mod).override {
+              withOffensive = true;
+            }
           }/bin/fortune -s "${cookies}/share/games/fortunes" "$@"
         '')
       ]);
