@@ -44,6 +44,10 @@
           stateVersion = 6;
         };
 
+        nixpkgs.config.problems.handlers = {
+          arrow-cpp.broken = "warn";
+        };
+
         nix = {
           enable = lib.mkForce false;
           nixPath = lib.mkDefault [ ];
