@@ -1,8 +1,15 @@
 {
   den.default = {
-    nixos.programs.nixvim.plugins.toggler = {
-      enable = true;
-      lazyLoad.settings.event = "InsertEnter";
+    nixos.programs.nixvim.plugins = {
+      dbee = {
+        enable = true;
+        lazyLoad.settings.cmd = "Dbee";
+      };
+
+      toggler = {
+        enable = true;
+        lazyLoad.settings.event = "InsertEnter";
+      };
     };
 
     os.programs.nixvim.plugins = {
@@ -73,11 +80,6 @@
           max_height = 25;
           default_detail = 1;
         };
-      };
-
-      dbee = {
-        enable = true;
-        lazyLoad.settings.cmd = "Dbee";
       };
 
       goto-preview = {
