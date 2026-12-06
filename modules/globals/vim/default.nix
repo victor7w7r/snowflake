@@ -15,7 +15,6 @@
           source = inputs.nixpkgs;
         };
 
-        defaultEditor = true;
         editorconfig.enable = true;
         viAlias = true;
         vimAlias = true;
