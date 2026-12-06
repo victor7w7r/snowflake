@@ -20,6 +20,7 @@
             axel
             ethtool
             iptables
+            netscanner
             net-tools
             wget2
             slirp4netns
@@ -92,7 +93,6 @@
           gping
           inetutils
           lazyssh
-          netscanner
           nmap
           openresolv
           rustscan
