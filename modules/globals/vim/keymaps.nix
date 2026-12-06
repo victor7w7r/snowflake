@@ -562,6 +562,12 @@
           options.desc = "Actions preview";
         }
         {
+          action = ''<cmd>lua require("nvim-toggler").toggle<CR>'';
+          key = "<leader>c,";
+          mode = "n";
+          options.desc = "Toggle";
+        }
+        {
           action.__raw = ''function() require("conform").format({ formatters = { "injected" }, timeout_ms = 3000 }) end'';
           key = "<leader>cf";
           mode = [
