@@ -6,6 +6,11 @@
     nixos.imports = [ inputs.nixvim.nixosModules.nixvim ];
     darwin.imports = [ inputs.nixvim.nixDarwinModules.nixvim ];
 
+    nixos.progress.nixvim.clipboard.providers = {
+      wl-copy.enable = true;
+      xsel.enable = true;
+    };
+
     os = { pkgs, system, ... }: {
       programs.nixvim = {
         enable = true;
@@ -22,13 +27,7 @@
         withRuby = false;
         withNodeJs = false;
 
-        clipboard = {
-          providers = {
-            wl-copy.enable = true;
-            xsel.enable = true;
-          };
-          register = "unnamedplus";
-        };
+        clipboard.register = "unnamedplus";
 
         globals = {
           autoformat = true;
