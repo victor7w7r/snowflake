@@ -3,7 +3,10 @@
   flake-file.inputs.nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
   den.aspects.main-mac.brew.darwin =
-    { lib, user, ... }:
+    { lib, ... }:
+    let
+      user = "victor7w7r";
+    in
     {
       imports = [ inputs.nix-homebrew.darwinModules.nix-homebrew ];
 
