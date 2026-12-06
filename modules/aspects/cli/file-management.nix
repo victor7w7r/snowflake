@@ -13,9 +13,6 @@
           trash-cli
           walk
         ];
-        programs.yazi = {
-          enable = true;
-        };
       };
 
     nixos =
@@ -28,6 +25,8 @@
             fman
             tuifimanager
           ];
+
+        programs.yazi.enable = true;
       };
 
     provides.to-users.homeManager.programs = {
