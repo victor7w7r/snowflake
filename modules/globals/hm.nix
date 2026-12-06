@@ -32,6 +32,10 @@
         ];
       };
 
+      darwin.home-manager.sharedModules = [
+        { home.stateVersion = "26.05"; }
+      ];
+
       nixos =
         { pkgs, ... }:
         {
