@@ -41,12 +41,6 @@
             ]
           ))
         ];
-
-        programs = {
-          #bash.blesh.enable = true;
-          pay-respects.enable = true;
-          skim.enable = true;
-        };
       };
 
     nixos =
@@ -88,6 +82,9 @@
         programs = {
           less.enable = true;
           nano.enable = false;
+          #bash.blesh.enable = true;
+          pay-respects.enable = true;
+          skim.enable = true;
         };
       };
 
