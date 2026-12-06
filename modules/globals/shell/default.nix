@@ -1,5 +1,7 @@
-{
+{ den, ... }: {
   den.default = {
+    includes = [ (den.batteries.unfree [ "zsh-abbr" ]) ];
+
     nixos = {
       programs.zsh.enable = true;
       environment.pathsToLink = [ "/share/zsh" ];
