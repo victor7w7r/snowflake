@@ -13,7 +13,7 @@
 
   # sudo -H nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake .#macmini
   den = {
-    #hosts.x86_64-darwin.main-mac.users.victor7w7r = { };
+    hosts.x86_64-darwin.main-mac.users.victor7w7r = { };
 
     aspects.main-mac = {
       includes = with den.aspects; [
