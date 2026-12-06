@@ -2,7 +2,6 @@
 {
   den.aspects.main-mac.system.darwin =
     {
-      host,
       pkgs,
       ...
     }:
@@ -34,18 +33,22 @@
         };
       };
 
-      networking = {
-        computerName = host;
-        localHostName = host;
-        hostName = host;
-        applicationFirewall = {
-          enable = true;
-          blockAllIncoming = false;
-          allowSigned = true;
-          allowSignedApp = true;
-          enableStealthMode = false;
+      networking =
+        let
+          host = "v7w7r-macmini81";
+        in
+        {
+          computerName = host;
+          localHostName = host;
+          hostName = host;
+          applicationFirewall = {
+            enable = true;
+            blockAllIncoming = false;
+            allowSigned = true;
+            allowSignedApp = true;
+            enableStealthMode = false;
+          };
         };
-      };
 
       fonts.packages = with pkgs; [
         nerd-fonts.jetbrains-mono
