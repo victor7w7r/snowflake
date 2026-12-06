@@ -6,13 +6,13 @@
     nixos.imports = [ inputs.nixvim.nixosModules.nixvim ];
     darwin.imports = [ inputs.nixvim.nixDarwinModules.nixvim ];
 
-    os = { pkgs, ... }: {
+    os = { pkgs, system, ... }: {
       programs.nixvim = {
         enable = true;
         package = pkgs.neovim-unwrapped;
         nixpkgs = {
           config.allowUnfree = true;
-          source = inputs.nixpkgs;
+          source = if system == "x86_64-darwin" then inputs.nixpkgs-darwin else inputs.nixpkgs;
         };
 
         editorconfig.enable = true;
