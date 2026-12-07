@@ -37,6 +37,8 @@
     #xcodebuild -license
     #xcrun simctl delete unavailable
 
+    defaults write -g com.apple.swipescrolldirection -bool false
+
     if ! _=$(/usr/sbin/DevToolsSecurity -status | grep -Fx "Developer mode is currently enabled." > /dev/null); then
       printf >&2 "enabling developer mode...\n"
       /usr/sbin/DevToolsSecurity -enable

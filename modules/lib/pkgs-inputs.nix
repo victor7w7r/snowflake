@@ -122,11 +122,6 @@
       flake = false;
     };
 
-    diskonaut = {
-      url = "github:imsnif/diskonaut";
-      flake = false;
-    };
-
     dockerfilegraph = {
       url = "github:patrickhoefler/dockerfilegraph";
       flake = false;

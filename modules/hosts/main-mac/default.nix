@@ -35,7 +35,7 @@
     };
 
     default.darwin =
-      { lib, ... }:
+      { lib, pkgs, ... }:
       {
         #determinateNix = determinate.inputs.nix.packages."x86_64-darwin".default;
         imports = [ inputs.determinate.darwinModules.default ];
@@ -43,6 +43,8 @@
           checks.verifyBuildUsers = false;
           stateVersion = 6;
         };
+
+        users.users.victor7w7r.shell = pkgs.zsh;
 
         nix = {
           enable = lib.mkForce false;

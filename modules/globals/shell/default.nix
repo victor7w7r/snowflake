@@ -2,10 +2,8 @@
   den.default = {
     includes = [ (den.batteries.unfree [ "zsh-abbr" ]) ];
 
-    nixos = {
-      programs.zsh.enable = true;
-      environment.pathsToLink = [ "/share/zsh" ];
-    };
+    os.programs.zsh.enable = true;
+    nixos.environment.pathsToLink = [ "/share/zsh" ];
 
     provides.to-users.homeManager.programs = {
       #intelli-shell.enable = true;

@@ -33,25 +33,26 @@
       };
 
       darwin.home-manager.sharedModules = [
-        { home.stateVersion = "26.05"; }
+        {
+          home.stateVersion = "26.05";
+          targets.darwin.copyApps.enable = true;
+        }
       ];
 
-      nixos =
-        { pkgs, ... }:
-        {
-          home-manager = {
-            #backupCommand = "${pkgs.trash-cli}/bin/trash";
-            sharedModules = [
-              (
-                { ... }:
-                {
-                  systemd.user.startServices = "sd-switch";
-                  home.stateVersion = stateVersion;
-                }
-              )
-            ];
-          };
+      nixos = {
+        home-manager = {
+          #backupCommand = "${pkgs.trash-cli}/bin/trash";
+          sharedModules = [
+            (
+              { ... }:
+              {
+                systemd.user.startServices = "sd-switch";
+                home.stateVersion = stateVersion;
+              }
+            )
+          ];
         };
+      };
 
       provides.to-users.homeManager = { config, pkgs, ... }: {
         home = {

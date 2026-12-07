@@ -3,6 +3,7 @@
     keyboard = {
       enableKeyMapping = true;
       remapCapsLockToEscape = true;
+      swapLeftCommandAndLeftAlt = true;
     };
 
     nvram.variables.StartupMute = "%01";
@@ -26,7 +27,6 @@
         };
 
         "com.apple.assistant.support"."Assistant Enabled" = false;
-
         "com.apple.NetworkBrowser".BrowseAllInterfaces = true;
 
         "com.apple.commerce" = {
@@ -111,6 +111,33 @@
         };
 
         "com.apple.security.authorization".ignoreArd = true;
+
+        "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+          "64" = {
+            enabled = false;
+            value = {
+              parameters = [
+                32
+                49
+                1048576
+              ];
+              type = "standard";
+            };
+          };
+
+          "60" = {
+            enabled = true;
+            value = {
+              parameters = [
+                32
+                49
+                1048576
+              ];
+              type = "standard";
+            };
+          };
+        };
+
         "com.apple.SoftwareUpdate" = {
           AutomaticCheckEnabled = false;
           AutomaticDownload = 0;
@@ -147,9 +174,13 @@
         };
 
         NSGlobalDomain = {
+          "com.apple.mouse.scaling" = -1;
           AppleEnableMenuBarTransparency = false;
           AppleLanguages = [ "es-ES" ];
+          AppleActionOnDoubleClick = "Maximize";
           AppleLocale = "es_ES@currency=USD";
+          AppleAccentColor = 5;
+          AppleHighlightColor = "0.968627 0.831373 1.000000 Purple";
           CGFontRenderingFontSmoothingDisabled = false;
           NSAllowContinuousSpellChecking = false;
           NSAutomaticWindowAnimationsEnabled = false;
@@ -189,8 +220,8 @@
 
       dock = {
         autohide = true;
-        #autohide-delay = 0.0;
-        autohide-time-modifier = 0.0;
+        autohide-delay = 0.0;
+        autohide-time-modifier = 0.15;
         dashboard-in-overlay = true;
         enable-spring-load-actions-on-all-items = true;
         expose-animation-duration = 0.001;
@@ -207,7 +238,7 @@
         #springboard-hide-duration = 0.0;
         #springboard-page-duration = 0.0;
         static-only = false;
-        tilesize = 50;
+        tilesize = 40;
         #workspaces-edge-delay = 0;
         #workspaces-swoosh-animation-off = true;
         wvous-bl-corner = null;
@@ -252,6 +283,8 @@
         "com.apple.springing.delay" = 0.3;
         "com.apple.sound.beep.feedback" = 0;
         "com.apple.sound.beep.volume" = 0.000;
+        "com.apple.swipescrolldirection" = true;
+
         AppleFontSmoothing = 0;
         AppleInterfaceStyle = "Dark";
         AppleInterfaceStyleSwitchesAutomatically = false;
@@ -292,7 +325,7 @@
       WindowManager = {
         AppWindowGroupingBehavior = false;
         EnableTiledWindowMargins = false;
-        GloballyEnabled = true;
+        GloballyEnabled = false;
       };
     };
   };

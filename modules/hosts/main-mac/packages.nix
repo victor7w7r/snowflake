@@ -1,26 +1,50 @@
 {
   den.aspects.main-mac.packages.darwin = { pkgs, ... }: {
+    programs.mas = {
+      enable = true;
+      cleanup = true;
+      packages = {
+        "Amphetamine" = 937984704;
+        "Apple Configurator" = 1037126344;
+        "CCMenu" = 603117688;
+        "DrCleaner" = 921458519;
+        "Xcode" = 497799835;
+        "Unzip One" = 1127253508;
+      };
+    };
+
     environment.defaultPackages = with pkgs; [
-      coreutils-full
-      findutils
-      gnugrep
-      gnused
-      hyperfine
-      moreutils
-      readline
-      watch
-      xxh
-      x-cmd
-      fd
-      fpp
-      fsql
-      rm-improved
-      mprocs
-      m-cli
+      apparency
+      chafa
       cocoapods
       colima
+      coreutils-full
+      dua
+      fd
+      findutils
+      fpp
+      fsql
+      gnugrep
+      gnused
+      gotty
+      has
+      hyperfine
       lima
+      mc
+      m-cli
+      ntfs3g
+      moreutils
+      mprocs
+      pipes-rs
+      pbgopy
+      process-compose
+      readline
+      rm-improved
       tailscale
+      suspicious-package
+      watch
+      x-cmd
+      xxh
     ];
   };
 }

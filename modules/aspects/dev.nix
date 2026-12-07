@@ -15,7 +15,6 @@
               mise
               tracexec
               #elia-chat
-              #dblab
               #gobang
             ];
             persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
@@ -65,6 +64,7 @@
             [
               atac
               dos2unix
+              dblab
               curlie
               httpie
               fw
