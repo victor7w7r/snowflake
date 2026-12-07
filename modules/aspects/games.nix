@@ -28,21 +28,17 @@
           ++ lib.optionals isPersistent [
             aalib
             astroterm
-            cemetery-escape
             chess-tui
-            cli-of-life
             #clidle
-            cfonts
-            go-life
-            nbsdgames
+            # cfonts
+            # nbsdgames
             neo
-            paclear
-            sandscreen
-            sxtetris
+            # paclear
+            # sxtetris
             terminaltexteffects
-            tmatrix
+            # tmatrix
             toilet
-            tty-solitaire
+            # tty-solitaire
           ];
       };
 
@@ -62,15 +58,19 @@
           lib.optionals isPersistent [
             bollywood
             chalk-animation
+            cemetery-escape
+            cli-of-life
             conway-screensaver
             dvdbounce
             dvdts
             gof-rs
+            go-life
             ncmatrix
             no-more-secrets
             rbonsai
             termsaver
             tuime
+            sandscreen
             scope-tui
             cointop
             clock-rs

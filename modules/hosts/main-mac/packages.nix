@@ -35,9 +35,10 @@
       ntfs3g
       moreutils
       mprocs
-      pipes-rs
       pbgopy
       process-compose
+      podman
+      podman-compose
       readline
       rm-improved
       tailscale

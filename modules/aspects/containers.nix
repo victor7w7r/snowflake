@@ -1,6 +1,20 @@
 {
   den.aspects.containers = {
+
     nixos =
+      { pkgs, ... }:
+      {
+        environment.systemPackages = with pkgs; [
+          distrobox
+          distrobox-tui
+          fuse-overlayfs
+          gomanagedocker
+          oxker
+          pods
+        ];
+      };
+
+    os =
       { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
@@ -8,15 +22,9 @@
           ctop
           container2wasm
           devbox
-          distrobox
           dockmate
-          distrobox-tui
           dive
-          fuse-overlayfs
-          gomanagedocker
           kompose
-          oxker
-          pods
           podman-tui
           #self'.packages.dockerfilegraph
           #self'.packages.dprs

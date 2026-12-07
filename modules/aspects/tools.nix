@@ -48,16 +48,25 @@
         ];
       };
 
-    provides.to-users.homeManager = {
-      imports = [ inputs.nix-index-database.homeModules.nix-index ];
+    pprovides.to-users.homeManager =
+      { lib, pkgs, ... }:
+      let
+        isLinux = pkgs.stdenv.hostPlatform.isLinux;
+      in
+      {
+        imports = lib.optionals isLinux [
+          inputs.nix-index-database.homeModules.nix-index
+        ];
 
-      programs = {
-        nix-index-database.comma.enable = true;
-        nix-index = {
-          enable = true;
-          enableZshIntegration = true;
+        config = lib.mkIf isLinux {
+          programs = {
+            nix-index-database.comma.enable = true;
+            nix-index = {
+              enable = true;
+              enableZshIntegration = true;
+            };
+          };
         };
       };
-    };
   };
 }

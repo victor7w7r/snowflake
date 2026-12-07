@@ -1,6 +1,6 @@
 {
   den.default.provides.to-users.homeManager =
-    { config, pkgs, ... }:
+    { config, ... }:
     {
       programs =
         {

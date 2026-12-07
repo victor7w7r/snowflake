@@ -24,20 +24,23 @@
     };
     aspects.main-mac = {
       includes = with den.aspects; [
+        android
         main-mac._
-
         cli._
-        dev._
-        misc.comm
+        containers
+        dev
+        disks
+        games
         misc.fetch
         kitty
+        tools
       ];
     };
 
     default.darwin =
       { lib, pkgs, ... }:
       {
-        #determinateNix = determinate.inputs.nix.packages."x86_64-darwin".default;
+        #determinateNix = determinate.inputs.nix.packages."x87_64-darwin".default;
         imports = [ inputs.determinate.darwinModules.default ];
         system = {
           checks.verifyBuildUsers = false;

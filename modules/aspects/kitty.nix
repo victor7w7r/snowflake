@@ -4,6 +4,7 @@
       lib,
       isServer,
       isLive,
+      pkgs,
       ...
     }:
     {
@@ -11,7 +12,7 @@
         enable = true;
         font = {
           name = "JetBrainsMono Nerd Font";
-          size = 9.3;
+          size = if pkgs.stdenv.hostPlatform.isLinux then 9.3 else 11.5;
         };
         shellIntegration = {
           enableBashIntegration = true;
@@ -22,7 +23,7 @@
           "ctrl+shift+minus" = "change_font_size all -0.1";
         };
         settings = {
-          background_blur = 2;
+          background_blur = if pkgs.stdenv.hostPlatform.isLinux then 2 else 20;
           background_opacity = "0.8";
           close_on_child_death = true;
           confirm_os_window_close = 0;
@@ -34,8 +35,8 @@
           dynamic_background_opacity = true;
           enable_audio_bell = false;
           enabled_layouts = "fat, tall, vertical";
-          initial_window_width = "120c";
-          initial_window_height = "24c";
+          initial_window_width = if pkgs.stdenv.hostPlatform.isLinux then "121c" else "170c";
+          initial_window_height = if pkgs.stdenv.hostPlatform.isLinux then "24c" else "50c";
           foreground = "#cdd6f4";
           background = "#1e1e2e";
           selection_foreground = "#1e1e2e";
@@ -48,7 +49,6 @@
           inactive_border_color = "#6c7086";
           bell_border_color = "#f9e2af";
           wayland_titlebar_color = "system";
-          macos_titlebar_color = "system";
           active_tab_foreground = "#11111b";
           active_tab_background = "#cba6f7";
           inactive_tab_foreground = "#cdd6f4";
@@ -87,6 +87,14 @@
           listen_on = "unix:/tmp/kitty";
           notify_on_cmd_finish = "unfocused";
           scrollback_pager = "less --chop-long-lines --raw-control-chars +INPUT_LINE_NUMBER";
+
+          macos_option_as_alt = "left";
+          macos_quit_when_last_window_closed = true;
+          macos_window_resizable = true;
+          macos_thicken_font = 0.3;
+          macos_traditional_fullscreen = true;
+          macos_show_window_title_in = "window";
+          macos_titlebar_color = "background";
         }
         // (lib.optionalAttrs (isServer || isLive) { sync_to_monitor = "no"; });
       };

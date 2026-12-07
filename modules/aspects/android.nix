@@ -7,13 +7,9 @@
           androguard
           android-file-transfer
           android-tools
-          gnirehtet
-          go-mtpfs
           payload-dumper-go
-          qtscrcpy
           scrcpy
           spytrap-adb
-          universal-android-debloater
         ];
       };
 
@@ -48,9 +44,13 @@
             app-manager
             audiosource
             better-adb-sync
+            go-mtpfs
+            gnirehtet
+            qtscrcpy
             logcat-color3
             scrcpy-wrapper
             #zilch
+            universal-android-debloater
           ]
           ++ (lib.optionals isX86 [ aya ]);
       };

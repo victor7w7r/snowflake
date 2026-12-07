@@ -3,7 +3,6 @@
     {
       hasVisualKeyboard,
       isPersistent,
-      isX86,
       lib,
       pkgs,
       options,

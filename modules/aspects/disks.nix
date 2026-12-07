@@ -15,7 +15,6 @@
       {
         environment.systemPackages = with pkgs; [
           mtools
-          udiskie
         ];
       };
 
@@ -29,6 +28,7 @@
           f2fs-tools
           ventoy
           ntfs2btrfs
+          udiskie
         ];
 
         services = {

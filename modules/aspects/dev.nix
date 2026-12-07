@@ -7,16 +7,25 @@
           config,
           lib,
           pkgs,
+          self',
           ...
         }:
         {
           environment = {
-            systemPackages = with pkgs; [
-              mise
-              tracexec
-              #elia-chat
-              #gobang
-            ];
+            systemPackages =
+              with pkgs;
+              with self'.packages;
+              [
+                loc
+                mise
+                mynav
+                kyun
+                jwtui
+                tracexec
+                #elia-chat
+                #gobang
+                ugm
+              ];
             persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
               ".cache/mise"
               ".cargo"
@@ -56,11 +65,11 @@
         };
 
       os =
-        { pkgs, self', ... }:
+        { pkgs, ... }:
         {
           environment.systemPackages =
             with pkgs;
-            with self'.packages;
+
             [
               atac
               dos2unix
@@ -70,15 +79,10 @@
               fw
               jless
               just
-              jwtui
               ktlint
-              kyun
-              loc
-              mynav
               posting
               #rainfrog
               shellcheck
-              ugm
               xh
             ];
           programs.direnv = {

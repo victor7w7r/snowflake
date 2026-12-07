@@ -1,13 +1,15 @@
 {
   den.aspects.podman =
-    { user, ... }:
+    { lib, user, ... }:
     {
-      nixos =
-        { lib, pkgs, ... }:
+
+      nixos.environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
+        ".local/share/containers"
+      ];
+
+      os =
+        { pkgs, ... }:
         {
-          environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
-            ".local/share/containers"
-          ];
           virtualisation.podman = {
             enable = true;
             autoPrune.enable = true;

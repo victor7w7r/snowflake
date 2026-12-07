@@ -37,7 +37,8 @@
               "$HOME/.local/bin"
               "$HOME/.cargo/bin"
               "$HOME/.emacs.d/bin"
-            '';
+            ''
+            + (lib.optionalString (!pkgs.stdenv.hostPlatform.isLinux) "");
             exports = ''
               if [[ "$TERM_PROGRAM" == "zed" ]]; then
                 export EDITOR="zed"
@@ -87,8 +88,10 @@
                 random-quote | cowsay "$(random-opts)" --random
               fi
 
+            ''
+            + (lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
               export HISTFILE="/nix/persist/home/victor7w7r/.zsh_history"
-            '';
+            '');
           in
           {
             zsh.initContent = lib.mkMerge [
@@ -108,15 +111,23 @@
                 bindkey '^[[1;2C' forward-word
                 bindkey '^[[1;2D' backward-word
               '')
-              (lib.mkOrder 600 ''
-                path=(
-                  ${paths}
-                  $path
-                )
-                ${exports}
-                #jump -- 'eval "$(jump shell)"'
-                source <(cod init $$ zsh)
-              '')
+              (lib.mkOrder 600 (
+                if pkgs.stdenv.hostPlatform.isLinux then
+                  ''
+                    path=(
+                      ${paths}
+                      $path
+                    )
+                    ${exports}
+                    #jump -- 'eval "$(jump shell)"'
+
+                     source <(cod init $$ zsh)
+                  ''
+                else
+                  ''
+                    export PATH="/usr/local/zfs/bin:$PATH"
+                  ''
+              ))
               (lib.mkOrder 1500 greetings)
               #(lib.mkOrder 1600 "echo -e '\e[5 q'")
             ];

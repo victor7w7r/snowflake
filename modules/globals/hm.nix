@@ -57,8 +57,15 @@
       provides.to-users.homeManager = { config, pkgs, ... }: {
         home = {
           packages = with pkgs; [ home-manager ];
-          file."repositories/snowflake".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos";
-        };
+        }
+        // (
+          if pkgs.stdenv.hostPlatform.isLinux then
+            {
+              file."repositories/snowflake".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos";
+            }
+          else
+            { }
+        );
       };
     };
   };

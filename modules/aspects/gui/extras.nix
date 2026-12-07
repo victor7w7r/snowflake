@@ -13,7 +13,6 @@
         }:
         lib.optionalAttrs (isPersistent && !isServer) {
           environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
-            ".config/chromium"
             ".config/deckcraft"
             ".config/effectcraft"
             ".config/gridcraft"
@@ -47,29 +46,23 @@
           isMain,
           lib,
           pkgs,
-          config,
           self',
           inputs',
           ...
         }:
         lib.optionalAttrs (isPersistent && !isServer) {
-          dbus.packages = [ config.programs.chromium.package ];
-          programs = {
-            chromium.enable = true;
-
-            artcraft = lib.optionalAttrs (!isPhone) {
-              enable = true;
-              apps = [
-                "deckcraft"
-                "effectcraft"
-                "filmcraft"
-                "gridcraft"
-                "pdfcraft"
-                "photocraft"
-                "vectorcraft"
-                "wordcraft"
-              ];
-            };
+          programs.artcraft = lib.optionalAttrs (!isPhone) {
+            enable = true;
+            apps = [
+              "deckcraft"
+              "effectcraft"
+              "filmcraft"
+              "gridcraft"
+              "pdfcraft"
+              "photocraft"
+              "vectorcraft"
+              "wordcraft"
+            ];
           };
 
           imports = [ inputs.artcraft.homeManagerModules.default ];

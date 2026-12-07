@@ -1,29 +1,37 @@
 { den, ... }: {
   den.aspects.cli.extras = {
     includes = [ (den.batteries.unfree [ "anydesk" ]) ];
-    nixos =
+
+    nixos = { pkgs, ... }: {
+
+      environment.systemPackages = with pkgs; [
+        emptty
+        modprobed-db
+        inotify-tools
+      ];
+
+      programs.gnupg.agent = {
+        enable = true;
+        enableSSHSupport = true;
+        pinentryPackage = pkgs.pinentry-tty;
+      };
+    };
+
+    os =
       { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
           #anydesk
           cheat
           cmd-wrapped
-          emptty
           freerdp
-          modprobed-db
           glow
-          inotify-tools
           jump
           sampler
           #viddy
           vtm
           wtfutil
         ];
-        programs.gnupg.agent = {
-          enable = true;
-          enableSSHSupport = true;
-          pinentryPackage = pkgs.pinentry-tty;
-        };
       };
 
     provides.to-users.homeManager = {
