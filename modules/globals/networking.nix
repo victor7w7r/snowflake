@@ -25,6 +25,7 @@
             wget2
             slirp4netns
             self'.packages.ssh-list
+            self'.packages.aim
           ];
         };
 
@@ -82,7 +83,7 @@
       };
 
     os =
-      { pkgs, self', ... }:
+      { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
           #ariang
@@ -96,7 +97,6 @@
           nmap
           openresolv
           rustscan
-          self'.packages.aim
           speedtest-cli
           sshs
           tcpdump

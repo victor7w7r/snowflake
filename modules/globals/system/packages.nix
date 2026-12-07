@@ -1,7 +1,7 @@
 {
   den.default = {
     os =
-      { pkgs, self', ... }:
+      { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
           atool
@@ -15,7 +15,6 @@
           gnutar
           inxi
           lemmeknow
-          self'.packages.loop
           lsof
           hexyl
           mommy
@@ -70,6 +69,7 @@
             modprobed-db
             pik
             s-tui
+            self'.packages.loop
             self'.packages.open
             self'.packages.progressline
             #socktop

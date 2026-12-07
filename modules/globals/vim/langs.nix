@@ -4,18 +4,44 @@
     nixos = { self', ... }: {
       programs.nixvim = {
         extraPackages = [ self'.packages.dbee ];
-        lsp.servers.kotlin_lsp = {
+        lsp.servers = {
+          kotlin_lsp = {
+            enable = true;
+            package = self'.packages.kotlin-lsp;
+            config = {
+              cmd = inputs.nixvim.lib.nixvim.mkRaw ''
+                { "intellij-server", "--stdio", "--system-path", vim.fn.stdpath("cache") .. "/kotlin-lsp" }
+              '';
+              /*
+                capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
+                  require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
+                '';
+              */
+            };
+          };
+        };
+        kmp_lsp = {
           enable = true;
-          package = self'.packages.kotlin-lsp;
+          package = self'.packages.kmp-lsp;
           config = {
-            cmd = inputs.nixvim.lib.nixvim.mkRaw ''
-              { "intellij-server", "--stdio", "--system-path", vim.fn.stdpath("cache") .. "/kotlin-lsp" }
-            '';
+            cmd = [ "kmp-lsp" ];
             /*
               capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
-                require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
+              require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
               '';
             */
+            filetypes = [
+              #"kotlin"
+              "java"
+            ];
+            root_markers = [
+              "build.gradle"
+              "build.gradle.kts"
+              "settings.gradle"
+              "settings.gradle.kts"
+              "pom.xml"
+              ".git"
+            ];
           };
         };
       };
@@ -25,7 +51,6 @@
       {
         lib,
         pkgs,
-        self',
         ...
       }:
       {
@@ -50,30 +75,6 @@
             dockerls.enable = true;
             emmet_ls.enable = true;
 
-            kmp_lsp = {
-              enable = true;
-              package = self'.packages.kmp-lsp;
-              config = {
-                cmd = [ "kmp-lsp" ];
-                /*
-                  capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
-                    require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
-                  '';
-                */
-                filetypes = [
-                  #"kotlin"
-                  "java"
-                ];
-                root_markers = [
-                  "build.gradle"
-                  "build.gradle.kts"
-                  "settings.gradle"
-                  "settings.gradle.kts"
-                  "pom.xml"
-                  ".git"
-                ];
-              };
-            };
             html.enable = true;
             gopls.enable = true;
             golangci_lint_ls.enable = true;

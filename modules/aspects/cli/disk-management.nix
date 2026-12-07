@@ -1,10 +1,9 @@
 {
   den.aspects.cli.disk-management = {
     os =
-      { pkgs, self', ... }:
+      { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
-          self'.packages.diskonaut
           dua
           duf
           duff
@@ -31,6 +30,7 @@
           with self'.packages;
           [
             btrfsd
+            self'.packages.diskonaut
             chkufsd
             compress
             repair-usb-disc

@@ -20,8 +20,6 @@
           with self'.packages;
           [
             countryfetch
-            customfetch
-            envfetch
             freshfetch
             macchina
             nerdfetch
@@ -29,7 +27,6 @@
             onefetch
             pfetch-rs
             uwufetch
-            treefetch
           ];
       };
 
@@ -46,6 +43,8 @@
           with self'.packages;
           [
             cpufetch
+            customfetch
+            envfetch
             microfetch
             ramfetch
             bestfetch
@@ -55,6 +54,7 @@
             kat-oh
             mfetch
             songfetch
+            treefetch
             zeitfetch
             inputs'.batfetch.packages.default
             #inputs'.swiftfetch.packages.swiftfetch
