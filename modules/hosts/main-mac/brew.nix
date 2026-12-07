@@ -66,6 +66,7 @@
             "hiddenbar"
             "jordanbaird-ice"
             "jdownloader"
+            "kitty"
             "loop"
             "lulu"
             "macfuse"
