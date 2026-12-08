@@ -71,6 +71,7 @@
             "photocraft"
             "quicklook-video"
             "siyuan"
+            "spotify"
             "stats"
             "switchresx"
             "transmission"
