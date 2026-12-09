@@ -29,10 +29,6 @@
           };
         };
 
-      provides.to-users.homeManager =
-        { pkgs, ... }:
-        {
-          home.packages = with pkgs; [ distroshelf ];
-        };
+      provides.to-users.homeManager = { pkgs, ... }: { home.packages = with pkgs; [ distroshelf ]; };
     };
 }

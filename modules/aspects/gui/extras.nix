@@ -95,6 +95,7 @@
               sticky-notes
               tahoma2d
               tenacity
+              telegram-desktop
               watchyourlan
               vlc
               #davinci-resolve

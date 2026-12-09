@@ -7,7 +7,6 @@
 
   _module.args = {
     stateVersion = "27.05";
-    stateVersionDarwin = "26.05";
 
     flake-config = {
       always-allow-substitutes = true;

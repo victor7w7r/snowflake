@@ -164,10 +164,6 @@
       url = "github:JuneStepp/disko/mobile";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    diskonaut = {
-      url = "github:imsnif/diskonaut";
-      flake = false;
-    };
     dockerfilegraph = {
       url = "github:patrickhoefler/dockerfilegraph";
       flake = false;
@@ -475,7 +471,7 @@
       flake = false;
     };
     linux-lts = {
-      url = "github:CachyOS/linux/cachyos-6.18.66-1";
+      url = "github:CachyOS/linux/cachyos-6.18.67-1";
       flake = false;
     };
     linuxthemestore = {

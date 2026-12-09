@@ -28,7 +28,7 @@
           home = {
             packages = with pkgs; [
               bruno
-              jetbrains.idea
+              intellij-idea
             ];
 
             file.".ideavimrc".text = ''

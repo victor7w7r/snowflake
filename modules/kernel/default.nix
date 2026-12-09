@@ -5,7 +5,7 @@
   _module.args = {
     kernel-versions = {
       latest = "7.3.8";
-      lts = "6.18.66";
+      lts = "6.18.67";
     };
 
     armPkgs = import inputs.nixpkgs { system = "aarch64-linux"; };
