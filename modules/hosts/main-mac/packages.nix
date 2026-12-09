@@ -44,6 +44,7 @@
       tailscale
       suspicious-package
       watch
+      wimlib
       x-cmd
       xxh
     ];
