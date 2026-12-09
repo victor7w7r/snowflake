@@ -6,7 +6,7 @@
     nixos.imports = [ inputs.nixvim.nixosModules.nixvim ];
     darwin.imports = [ inputs.nixvim.nixDarwinModules.nixvim ];
 
-    nixos.progress.nixvim.clipboard.providers = {
+    nixos.programs.nixvim.clipboard.providers = {
       wl-copy.enable = true;
       xsel.enable = true;
     };

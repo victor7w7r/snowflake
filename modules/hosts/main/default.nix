@@ -113,8 +113,8 @@
 
             kernelParams =
               let
-                vmGiB = 8;
-                hugePages = vmGiB * 512 + 64;
+                #vmGiB = 8;
+                #hugePages = vmGiB * 512 + 64;
               in
               [
                 "ahci.mobile_lpm_policy=2"
@@ -131,10 +131,7 @@
                 "libahci.ignore_sss=1"
                 "pcie_ports=compat"
                 "video=DP-3:1600x900@60e"
-                "default_hugepagesz=2M"
-                "isolcpus=2-5,8-11"
-                "nohz_full=2-5,8-11"
-                "rcu_nocbs=2-5,8-11"
+                #"default_hugepagesz=2M"
                 #"hugepagesz=2M"
                 #"hugepages=${toString hugePages}"
                 #"resume=${config.boot.resumeDevice}"

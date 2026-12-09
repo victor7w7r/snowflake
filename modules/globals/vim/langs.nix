@@ -19,30 +19,31 @@
               */
             };
           };
-        };
-        kmp_lsp = {
-          enable = true;
-          package = self'.packages.kmp-lsp;
-          config = {
-            cmd = [ "kmp-lsp" ];
-            /*
-              capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
-              require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
-              '';
-            */
-            filetypes = [
-              #"kotlin"
-              "java"
-            ];
-            root_markers = [
-              "build.gradle"
-              "build.gradle.kts"
-              "settings.gradle"
-              "settings.gradle.kts"
-              "pom.xml"
-              ".git"
-            ];
+          kmp_lsp = {
+            enable = true;
+            package = self'.packages.kmp-lsp;
+            config = {
+              cmd = [ "kmp-lsp" ];
+              /*
+                capabilities = inputs.nixvim.lib.nixvim.mkRaw ''
+                require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
+                '';
+              */
+              filetypes = [
+                #"kotlin"
+                "java"
+              ];
+              root_markers = [
+                "build.gradle"
+                "build.gradle.kts"
+                "settings.gradle"
+                "settings.gradle.kts"
+                "pom.xml"
+                ".git"
+              ];
+            };
           };
+
         };
       };
     };

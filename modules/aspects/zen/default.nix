@@ -18,8 +18,7 @@
         { lib, isPersistent, ... }:
         lib.mkMerge [
           {
-            home-manager.users.root.programs.zen-browser.enable = lib.mkForce false;
-
+            #home-manager.users.root.programs.zen-browser.enable = lib.mkForce false;
           }
           (lib.optionalAttrs isPersistent {
             environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
@@ -32,7 +31,6 @@
       provides.to-users.homeManager =
         {
           config,
-          lib,
           pkgs,
           ...
         }:
