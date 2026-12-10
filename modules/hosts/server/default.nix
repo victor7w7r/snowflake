@@ -44,6 +44,7 @@
         games
         kitty
         persistence
+        picom
         remote
         root
         tools
