@@ -53,8 +53,7 @@
       windowManager.bspwm = {
         enable = true;
         extraConfig = ''
-          ${pkgs.xorg.xsetroot}/bin/xsetroot -solid "#2e3440"
-          systemctl --user start graphical-session-bspwm.target
+          ${pkgs.xsetroot}/bin/xsetroot -solid "#2e3440"
         '';
       };
     };
