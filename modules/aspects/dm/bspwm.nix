@@ -17,8 +17,6 @@
 
           };
 
-          systemd.user.services.picom = lib.mkForce { };
-
           xserver = {
             enable = true;
             windowManager.bspwm = {
@@ -26,6 +24,9 @@
             };
           };
         };
+
+        systemd.user.services.picom = lib.mkForce { };
+
       };
 
     provides.to-users.homeManager = {
