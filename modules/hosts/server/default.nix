@@ -37,6 +37,7 @@
         misc.fetch
         pentest._
 
+        bspwm
         cockpit
         dev
         emulation
@@ -44,13 +45,11 @@
         games
         kitty
         persistence
-        picom
         remote
         root
         tools
         victor7w7r
         virt
-        xfce
         zed
       ];
 
@@ -137,6 +136,12 @@
             lvm.boot.thin.enable = true;
             rustdesk-server.enable = false;
             xserver.displayManager.lightdm.enable = lib.mkForce false;
+            fwupd.enable = true;
+            xrdp = {
+              enable = true;
+              defaultWindowManager = "bspwm";
+              openFirewall = true;
+            };
           };
         };
 
