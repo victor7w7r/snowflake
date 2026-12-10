@@ -1,5 +1,5 @@
 {
-  den.aspects.bspwm.provides.to-users.homeManager = {
+  den.aspects.bspwm.provides.to-users.homeManager = { pkgs, ... }: {
     programs = {
       ranger = {
         enable = true;
@@ -13,7 +13,7 @@
       picom = {
         enable = true;
         backend = "xrender";
-        vSync = true;
+        vSync = false;
         fade = false;
         shadow = false;
         opacityRules = [
@@ -24,8 +24,20 @@
       polybar = {
         enable = true;
         script = ''
-          polybar main &
+          polybar top &
         '';
+        settings = {
+          "bar/top" = {
+            width = "100%";
+            height = 24;
+            modules-right = "date";
+          };
+          "module/date" = {
+            type = "internal/date";
+            date = "%H:%M";
+            label = "%date%";
+          };
+        };
       };
 
       sxhkd = {
@@ -41,9 +53,8 @@
       windowManager.bspwm = {
         enable = true;
         extraConfig = ''
+          ${pkgs.xorg.xsetroot}/bin/xsetroot -solid "#2e3440"
           systemctl --user start graphical-session-bspwm.target
-
-          export gap=8
         '';
       };
     };
