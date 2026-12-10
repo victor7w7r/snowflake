@@ -42,6 +42,9 @@
       services = {
         polybar = {
           enable = true;
+          script = ''
+            polybar main &
+          '';
         };
         sxhkd = {
           enable = true;
