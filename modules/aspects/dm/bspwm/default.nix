@@ -19,7 +19,7 @@
         };
       };
 
-      service.xserver = {
+      services.xserver = {
         excludePackages = with pkgs; [ xterm ];
         xkb = {
           layout = "us";
@@ -30,18 +30,13 @@
 
     provides.to-users.homeManager = { pkgs, ... }: {
       qt.enable = false;
-      programs = {
-        ranger = {
-          enable = true;
-        };
-        rofi = {
-          enable = true;
-          extraConfig = ''
-            rofi.color-enabled: true
-            rofi.sidebar-mode: true
-            rofi.show-icons: true
-          '';
-        };
+      programs.rofi = {
+        enable = true;
+        extraConfig = ''
+          rofi.color-enabled: true
+          rofi.sidebar-mode: true
+          rofi.show-icons: true
+        '';
       };
 
       services = {
