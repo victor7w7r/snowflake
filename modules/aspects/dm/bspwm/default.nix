@@ -48,11 +48,26 @@
       };
     };
 
+    systemd.user = {
+      targets.graphical-session-bspwm.Unit = {
+        Description = "bspwm X session";
+        BindsTo = [ "graphical-session.target" ];
+        Requisite = [ "graphical-session.target" ];
+      };
+
+      services.polybar = {
+        Unit.After = [ "graphical-session-bspwm.target" ];
+        Install.WantedBy = [ "graphical-session-bspwm.target" ];
+      };
+    };
+
     xsession = {
       enable = true;
       windowManager.bspwm = {
         enable = true;
+        scriptPath = ".xsession-hm";
         extraConfig = ''
+          systemctl --user start graphical-session-bspwm.target
           ${pkgs.xsetroot}/bin/xsetroot -solid "#2e3440"
         '';
       };
