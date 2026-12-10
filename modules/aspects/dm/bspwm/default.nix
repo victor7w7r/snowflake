@@ -63,9 +63,9 @@
 
     xsession = {
       enable = true;
+      scriptPath = ".xsession-hm";
       windowManager.bspwm = {
         enable = true;
-        scriptPath = ".xsession-hm";
         extraConfig = ''
           systemctl --user start graphical-session-bspwm.target
           ${pkgs.xsetroot}/bin/xsetroot -solid "#2e3440"
