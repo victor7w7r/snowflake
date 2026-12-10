@@ -1,13 +1,13 @@
 {
   den.aspects.server.xrdp.nixos =
-    { pkgs, ... }:
+    { lib, ... }:
     {
       services = {
         fwupd.enable = true;
         xserver.windowManager.i3.enable = true;
         xrdp = {
           enable = true;
-          defaultWindowManager = "i3";
+          defaultWindowManager = lib.mkForce "i3";
           /*
             defaultWindowManager =
             pkgs.writeShellScript "xrdp-xfce-session" ''
