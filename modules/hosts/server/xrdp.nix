@@ -4,7 +4,6 @@
     {
       services = {
         fwupd.enable = true;
-        xserver.windowManager.i3.enable = true;
         xrdp = {
           enable = true;
           defaultWindowManager = lib.mkForce "i3";

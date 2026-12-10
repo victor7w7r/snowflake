@@ -3,42 +3,45 @@
     nixos =
       { lib, ... }:
       {
-        services.picom = {
-          enable = true;
+        services = {
+          xserver.windowManager.i3.enable = true;
+          picom = {
+            enable = true;
 
-          backend = "xrender";
+            backend = "xrender";
 
-          vSync = true;
-          fade = false;
-          shadow = false;
+            vSync = true;
+            fade = false;
+            shadow = false;
 
-          shadowExclude = [
-            "class_g = 'slop'"
-            "class_g = 'coord'"
-          ];
-
-          opacityRules = [
-            "95:class_g = 'Thunar'"
-          ];
-
-          settings = {
-            blur = {
-              method = "dual_kawase";
-              size = 10;
-            };
-
-            blur-background-exclude = [
+            shadowExclude = [
               "class_g = 'slop'"
               "class_g = 'coord'"
             ];
 
-            clip-shadow-above = [
-              "class_g = 'dwm'"
+            opacityRules = [
+              "95:class_g = 'Thunar'"
             ];
-          };
-        };
 
-        systemd.user.services.picom = lib.mkForce { };
+            settings = {
+              blur = {
+                method = "dual_kawase";
+                size = 10;
+              };
+
+              blur-background-exclude = [
+                "class_g = 'slop'"
+                "class_g = 'coord'"
+              ];
+
+              clip-shadow-above = [
+                "class_g = 'dwm'"
+              ];
+            };
+          };
+
+          systemd.user.services.picom = lib.mkForce { };
+        };
       };
   };
 }
