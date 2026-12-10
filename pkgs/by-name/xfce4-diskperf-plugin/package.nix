@@ -8,7 +8,7 @@ cache-stdenv.mkDerivation {
     owner = "panel-plugins";
     repo = "xfce4-diskperf-plugin";
     rev = "master";
-    sha256 = "sha256-NttEAT1PyPzos76JoobE71AuDABH7te1B7Ln+MM+YtQ=";
+    sha256 = "sha256-PLPq1WqLa/j61SYYVn79a2j6rmDo2DOvpElo4Oj5uG4=";
   };
 
   nativeBuildInputs = with pkgs; [
