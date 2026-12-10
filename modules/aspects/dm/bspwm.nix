@@ -3,14 +3,8 @@
     nixos =
       { lib, pkgs, ... }:
       {
-        programs = {
-          ranger = {
-            enable = true;
-          };
-
-          rofi = {
-            enable = true;
-          };
+        programs.rofi = {
+          enable = true;
         };
 
         services = {
@@ -42,6 +36,16 @@
             windowManager.bspwm = {
               enable = true;
             };
+          };
+        };
+      };
+
+    provides.to-users.homeManager =
+      { ... }:
+      {
+        programs = {
+          ranger = {
+            enable = true;
           };
         };
       };
