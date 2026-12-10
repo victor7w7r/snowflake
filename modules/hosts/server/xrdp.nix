@@ -4,9 +4,10 @@
     {
       services = {
         fwupd.enable = true;
-
+        xserver.windowManager.i3.enable = true;
         xrdp = {
           enable = true;
+          defaultWindowManager = "i3";
           /*
             defaultWindowManager =
             pkgs.writeShellScript "xrdp-xfce-session" ''
