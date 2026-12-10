@@ -1,12 +1,8 @@
 {
   den.aspects.bspwm = {
     nixos =
-      { lib, pkgs, ... }:
+      { lib, ... }:
       {
-        programs.rofi = {
-          enable = true;
-        };
-
         services = {
           picom = {
             enable = true;
@@ -21,14 +17,6 @@
 
           };
 
-          sxhkd = {
-            enable = true;
-          };
-
-          polybar = {
-            enable = true;
-          };
-
           systemd.user.services.picom = lib.mkForce { };
 
           xserver = {
@@ -40,14 +28,24 @@
         };
       };
 
-    provides.to-users.homeManager =
-      { ... }:
-      {
-        programs = {
-          ranger = {
-            enable = true;
-          };
+    provides.to-users.homeManager = {
+      programs = {
+        ranger = {
+          enable = true;
+        };
+        rofi = {
+          enable = true;
         };
       };
+
+      services = {
+        polybar = {
+          enable = true;
+        };
+        sxhkd = {
+          enable = true;
+        };
+      };
+    };
   };
 }
