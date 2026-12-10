@@ -28,7 +28,6 @@
         })
         server._
         server.containers
-        server.services._
 
         cli._
         disks
