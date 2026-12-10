@@ -138,7 +138,7 @@
             fwupd.enable = true;
             xrdp = {
               enable = true;
-              defaultWindowManager = "${pkgs.bash}/bin/bash -l $HOME/.xsession-hm";
+              defaultWindowManager = "${pkgs.bash}/bin/bash -l -x $HOME/.xsession-hm > /tmp/xrdp-session.log 2>&1";
               openFirewall = true;
             };
             cockpit.allowed-origins = [
