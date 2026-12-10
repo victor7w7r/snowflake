@@ -13,18 +13,20 @@
         system
         ;
       structuredExtraConfig = kernel.config.default.server;
-      localVer = "server-hardened-v2";
+      localVer = "server-v2";
       src = kernel.lib.kernel-cleaner {
         inherit pkgs;
         src = inputs.linux-lts;
         config = kernel.patches.cachyos-defconfig {
           inherit pkgs;
-          selector = "hardened";
+          selector = "lts";
         };
       };
       patches =
         with kernel.patches.injector pkgs;
-        (cachyos.lts { isHardened = true; })
+        (cachyos.lts {
+          # isHardened = true;
+        })
         ++ (tachyon.common-x86 { source = inputs.tachyon-patches-lts; })
         ++ (tachyon.lts { })
         ++ (bunker.common { })
