@@ -142,6 +142,13 @@
               defaultWindowManager = "bspwm";
               openFirewall = true;
             };
+            cockpit.allowed-origins = [
+              "https://192.168.100.10:9090"
+              "http://192.168.100.10:9090"
+              "https://100.64.0.1:9090"
+              "http://100.64.0.1:9090"
+            ];
+
           };
         };
 

@@ -48,6 +48,9 @@
         };
         sxhkd = {
           enable = true;
+          keybindings = {
+            "super + t" = "kitty";
+          };
         };
       };
     };
