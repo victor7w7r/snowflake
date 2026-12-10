@@ -32,11 +32,11 @@
       qt.enable = false;
       programs.rofi = {
         enable = true;
-        extraConfig = ''
-          rofi.color-enabled: true
-          rofi.sidebar-mode: true
-          rofi.show-icons: true
-        '';
+        settings = {
+          "color-enabled" = true;
+          "sidebar-mode" = true;
+          "show-icons" = true;
+        };
       };
 
       services = {
