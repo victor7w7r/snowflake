@@ -11,7 +11,7 @@
           export gap=8
 
           bspc config window_gap $gap;
-          bspc config top_padding 20
+          bspc config top_padding 10
           bspc config left_padding -$gap
           bspc config right_padding -$gap
           bspc config bottom_padding -$gap
