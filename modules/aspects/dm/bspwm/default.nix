@@ -65,7 +65,7 @@
         fade = false;
         shadow = false;
         opacityRules = [
-          "65:class_g = 'Thunar'"
+          "85:class_g = 'Thunar'"
         ];
       };
 

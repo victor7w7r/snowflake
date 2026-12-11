@@ -5,6 +5,14 @@
       scriptPath = ".xsession-hm";
       windowManager.bspwm = {
         enable = true;
+        monitors = {
+          focused = [
+            "1"
+            "2"
+            "3"
+            "4"
+          ];
+        };
         extraConfig = ''
           systemctl --user start graphical-session-bspwm.target
 
@@ -22,7 +30,6 @@
           bspc config remove_disabled_monitors true
           bspc config remove_unplugged_monitors true
 
-          bspc monitor -d 1 2 3 4
           bspc config normal_border_color     "#2e1547"
           bspc config focused_border_color    "#3b195e"
           bspc config presel_feedback_color   "#4b2670"

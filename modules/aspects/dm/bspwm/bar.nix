@@ -5,7 +5,7 @@
       script = "polybar main &";
       settings = {
         "colors" = {
-          bg = "#E62E1547";
+          bg = "#D9180336";
           bg-alt = "#2e1547";
           fg = "#ebdbb2";
           accent = "#FEFEFE";
@@ -23,7 +23,7 @@
           font-0 = "Ubuntu Nerd Font:size=11;3";
           font-1 = "Ubuntu Nerd Font:size=15;4";
           modules-left = "logo app";
-          modules-right = "bspwm ram cpu date";
+          modules-right = "bspwm ram cpu temp date";
           wm-restack = "bspwm";
           cursor-click = "pointer";
         };
@@ -110,10 +110,10 @@
         "module/date" = {
           type = "custom/script";
           exec = "${pkgs.writeShellScript "polybar-date" ''
-            d=$(LC_TIME=es_ES.UTF-8 ${pkgs.coreutils}/bin/date '+%a %-d %b')
+            d=$(LC_TIME=es_ES.UTF-8 ${pkgs.coreutils}/bin/date '+%-d %b')
             t=$(LC_TIME=C ${pkgs.coreutils}/bin/date '+%-I:%M%P')
             d=''${d//./}
-            echo " ''${d^} $t"
+            echo " $d - $t"
           ''}";
           interval = 10;
           label = "%output%";
