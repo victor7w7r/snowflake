@@ -1,11 +1,9 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
-    hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/0.57.2";
-
     hyprland-plugins = {
       url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     hyprfloat = {

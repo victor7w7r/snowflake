@@ -52,7 +52,6 @@
             hexfetch
             hwfetch
             kat-oh
-            mfetch
             songfetch
             treefetch
             zeitfetch

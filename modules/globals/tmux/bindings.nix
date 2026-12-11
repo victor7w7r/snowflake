@@ -8,6 +8,7 @@
     bind r source-file ~/.config/tmux/tmux.conf \; display-message "Recargada la configuración exitosamente"
     bind o run-shell "open #{pane_current_path}"
 
+    bind x kill-session
     bind c new-window -c "#{pane_current_path}"
     bind-key C command-prompt -p "Nombre de la ventana:" "new-window -n '%%'"
     #bind b copy-mode

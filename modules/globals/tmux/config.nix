@@ -6,7 +6,7 @@
     setw -g alternate-screen on
     setw -g automatic-rename on
     set -g allow-passthrough on
-    set -g detach-on-destroy off
+    set -g detach-on-destroy previous
     set -g display-time 1000
     set -g xterm-keys on
     set -g lock-after-time 3600

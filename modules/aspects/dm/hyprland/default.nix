@@ -1,41 +1,50 @@
 {
-  den.aspects.hyprland.provides.to-users.homeManager =
-    {
-      pkgs,
-      ...
-    }:
-    {
-      systemd.user.targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
+  den.aspects.hyprland = {
+    nixos = {
+      environment.sessionVariables.NIXOS_OZONE_WL = "1";
+      programs = {
+        iio-hyprland.enable = true;
+        hyprland = {
+          enable = true;
+          withUWSM = true;
+          xwayland.enable = true;
+        };
+      };
+    };
 
+    provides.to-users.homeManager = { pkgs, ... }: {
+      systemd.user.targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
+      systemd.user.services.dunst.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
       services = {
         cliphist.enable = true;
-        dunst.enable = true;
+        dunst.enable = false;
         hypridle.enable = true;
+        hyprpaper.enable = false;
         hyprpolkitagent.enable = true;
-        hyprpaper.enable = true;
         hyprshell.enable = true;
-        #hyprshot.enable = true;
         hyprsunset.enable = true;
         network-manager-applet.enable = true;
         wob.enable = true;
       };
 
       programs = {
-        wlogout.enable = true;
-        #uwsm.enable = true;
         bemenu.enable = true;
-        #iio-hyprland.enable = true;
+        hyprshot.enable = true;
         tofi.enable = true;
         waybar.enable = true;
+        wlogout.enable = true;
       };
 
       wayland.windowManager.hyprland = {
-        systemd.enable = true;
         enable = true;
+        package = null;
+        portalPackage = null;
+        systemd.enable = false;
         xwayland.enable = true;
         plugins = with pkgs; [
           # hyprlandPlugins.hyprgrass
         ];
       };
     };
+  };
 }

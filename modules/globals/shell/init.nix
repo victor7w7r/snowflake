@@ -22,7 +22,7 @@
                   && -z "$SSH_TTY" \
                   && "$TERM_PROGRAM" != "zed" \
                   && "$TERMINAL_EMULATOR" != "JetBrains-JediTerm" ]]; then
-                  exec tmux new-session -A -s default
+                  exec tmux new-session
               fi
             '';
             kitty = ''

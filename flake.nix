@@ -394,10 +394,9 @@
       url = "github:nevimmu/hyprfloat";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/0.57.2";
     hyprland-plugins = {
       url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprpicker.url = "github:hyprwm/hyprpicker";
     impermanence.url = "github:nix-community/impermanence";
@@ -512,10 +511,6 @@
     };
     memavaild = {
       url = "github:hakavlad/memavaild";
-      flake = false;
-    };
-    mfetch = {
-      url = "github:xdearboy/mfetch";
       flake = false;
     };
     microvm = {

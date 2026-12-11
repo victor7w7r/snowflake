@@ -492,11 +492,6 @@
       flake = false;
     };
 
-    mfetch = {
-      url = "github:xdearboy/mfetch";
-      flake = false;
-    };
-
     mynav = {
       url = "github:GianlucaP106/mynav";
       flake = false;
