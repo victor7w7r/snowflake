@@ -5,7 +5,7 @@
       script = "polybar main &";
       settings = {
         "colors" = {
-          bg = "#E63C3836";
+          bg = "#E62E1547";
           bg-alt = "#2e1547";
           fg = "#ebdbb2";
           accent = "#FEFEFE";
@@ -14,7 +14,7 @@
 
         "bar/main" = {
           width = "100%";
-          height = 20;
+          height = 25;
           background = "\${colors.bg}";
           foreground = "\${colors.fg}";
           padding-left = 1;
@@ -32,7 +32,6 @@
           type = "custom/text";
           format = "󱄅 ";
           format-font = 2;
-          format-foreground = "\${colors.accent}";
           click-left = "rofi -show drun";
         };
 
@@ -62,6 +61,19 @@
           label-empty = "%name%";
           label-empty-foreground = "\${colors.muted}";
           label-empty-padding = 1;
+        };
+
+        "module/temp" = {
+          type = "custom/script";
+          exec = "${pkgs.writeShellScript "cpu-temp" ''
+            get_temp() {
+              echo "$(( $(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || echo 0) / 1000 ))°C"
+            }
+            echo "$(get_temp)"
+          ''}";
+
+          interval = 1;
+          format-foreground = "";
         };
 
         "module/ram" = {
@@ -99,7 +111,7 @@
           type = "custom/script";
           exec = "${pkgs.writeShellScript "polybar-date" ''
             d=$(LC_TIME=es_ES.UTF-8 ${pkgs.coreutils}/bin/date '+%a %-d %b')
-            t=$(LC_TIME=C d${pkgs.coreutils}/bin/dateate '+%-I:%M%P')
+            t=$(LC_TIME=C ${pkgs.coreutils}/bin/date '+%-I:%M%P')
             d=''${d//./}
             echo " ''${d^} $t"
           ''}";
