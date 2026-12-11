@@ -37,9 +37,10 @@
         "alt + ctrl + {h,j,k,l}" = "bspc node -p \~{west,south,north,east}";
         "alt + ctrl + {Left,Down,Up,Right}" = "bspc node -p \~{west,south,north,east}";
         "alt + ctrl + space" = "bspc node -p cancel";
+        "super + space" = "bspc node -t '~floating'";
+        "super + m" = "bspc desktop -l next";
 
         "alt + ctrl + {1-9}" = "bspc node -o 0.{1-9}";
-        "super + {m,n}" = "bspc desktop -f {prev.occupied,next.occupied}";
         "super + {_,shift + }{Left,Down,Up,Right}" = "bspc node -{f,s} {west,south,north,east}";
         "super + {_,shift + }{1-4}" = "bspc {desktop -f,node -d} '^{1-4}'";
       };
