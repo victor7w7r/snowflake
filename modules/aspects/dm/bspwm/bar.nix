@@ -2,17 +2,17 @@
   den.aspects.bspwm.provides.to-users.homeManager = { pkgs, ... }: {
     services.polybar = {
       enable = true;
-      script = "polybar top &";
+      script = "polybar main &";
       settings = {
         "colors" = {
-          bg = "#282828";
-          bg-alt = "#3c3836";
+          bg = "#E63C3836";
+          bg-alt = "#2e1547";
           fg = "#ebdbb2";
-          accent = "#fe8019";
+          accent = "#FEFEFE";
           muted = "#928374";
         };
 
-        "bar/top" = {
+        "bar/main" = {
           width = "100%";
           height = 30;
           background = "\${colors.bg}";
@@ -20,8 +20,8 @@
           padding-left = 1;
           padding-right = 1;
           module-margin = 1;
-          font-0 = "Iosevka Nerd Font:size=11;3";
-          font-1 = "Iosevka Nerd Font:size=15;4";
+          font-0 = "Ubuntu Nerd Font:size=11;3";
+          font-1 = "Ubuntu Nerd Font:size=15;4";
           modules-left = "logo app";
           modules-right = "bspwm date";
           wm-restack = "bspwm";
@@ -30,7 +30,7 @@
 
         "module/logo" = {
           type = "custom/text";
-          format = "";
+          format = "󱄅 ";
           format-font = 2;
           format-foreground = "\${colors.accent}";
           click-left = "rofi -show drun";
@@ -65,10 +65,15 @@
         };
 
         "module/date" = {
-          type = "internal/date";
-          interval = 5;
-          date = "%H:%M";
-          label = " %date%";
+          type = "custom/script";
+          exec = "${pkgs.writeShellScript "polybar-date" ''
+            d=$(LC_TIME=es_ES.UTF-8 date '+%a %-d %b')
+            t=$(LC_TIME=C date '+%-I:%M%P')
+            d=''${d//./}
+            echo " ''${d^} $t"
+          ''}";
+          interval = 10;
+          label = "%output%";
         };
       };
     };
