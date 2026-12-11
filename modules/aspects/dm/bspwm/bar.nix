@@ -23,7 +23,7 @@
           font-0 = "Ubuntu Nerd Font:size=11;3";
           font-1 = "Ubuntu Nerd Font:size=15;4";
           modules-left = "logo app";
-          modules-right = "bspwm date";
+          modules-right = "bspwm cpu date";
           wm-restack = "bspwm";
           cursor-click = "pointer";
         };
@@ -64,11 +64,31 @@
           label-empty-padding = 1;
         };
 
+        "module/cpu" = {
+          type = "custom/script";
+          exec = "${pkgs.writeShellScript "cpu-percent" ''
+            normalize_percent_len() {
+              max_len=5
+              percent_len=''${#1}
+              let diff_len=$max_len-$percent_len
+              let left_spaces=($diff_len + 1)/2
+              let right_spaces=($diff_len)/2
+              printf "%''${left_spaces}s%s%''${right_spaces}s\n" "" $1 ""
+            }
+
+            percent=$(mpstat 1 1 | awk 'END{print 100 - $NF "%"}')
+            normalize_percent_len "$percent"
+            echo "$(get_percent)" 
+          ''}";
+          interval = 1;
+          format-foreground = "";
+        };
+
         "module/date" = {
           type = "custom/script";
           exec = "${pkgs.writeShellScript "polybar-date" ''
-            d=$(LC_TIME=es_ES.UTF-8 date '+%a %-d %b')
-            t=$(LC_TIME=C date '+%-I:%M%P')
+            d=$(LC_TIME=es_ES.UTF-8 ${pkgs.coreutils}/bin/date '+%a %-d %b')
+            t=$(LC_TIME=C d${pkgs.coreutils}/bin/dateate '+%-I:%M%P')
             d=''${d//./}
             echo " ''${d^} $t"
           ''}";
