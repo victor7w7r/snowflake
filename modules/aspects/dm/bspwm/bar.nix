@@ -14,135 +14,131 @@
       services.polybar = {
         enable = true;
         script = "polybar main &";
-        settings =
-          let
-            sep = "%{F\${colors.muted}} • %{F-}";
-          in
-          {
-            "colors" = {
-              bg = "#D90f071f";
-              bg-alt = "#2e1547";
-              fg = "#ebdbb2";
-              accent = "#FEFEFE";
-              muted = "#928374";
-            };
-
-            "bar/main" = {
-              width = "100%";
-              height = 25;
-              background = "\${colors.bg}";
-              foreground = "\${colors.fg}";
-              padding-left = 1;
-              padding-right = 1;
-              module-margin = 1;
-              fixed-center = true;
-              font-0 = "Ubuntu Nerd Font:size=11;3";
-              font-1 = "Ubuntu Nerd Font:size=15;4";
-              modules-left = "logo app";
-              modules-center = "bspwm";
-              modules-right = "ram cpu temp date";
-              wm-restack = "bspwm";
-              cursor-click = "pointer";
-            };
-
-            "module/logo" = {
-              type = "custom/text";
-              format = "󱄅 ";
-              format-font = 2;
-              click-left = "rofi -show drun";
-            };
-
-            "module/app" = {
-              type = "custom/script";
-              exec = "${pkgs.writeShellScript "polybar-app" ''
-                show() {
-                  ${pkgs.xdotool}/bin/xdotool getactivewindow getwindowclassname 2>/dev/null || echo "Escritorio"
-                }
-                show
-                ${pkgs.bspwm}/bin/bspc subscribe node_focus desktop_focus node_remove | while read -r _; do
-                  show
-                done
-              ''}";
-              tail = true;
-              label = "%output%";
-            };
-
-            "module/bspwm" = {
-              type = "internal/bspwm";
-              format = "<label-state>";
-              pin-workspaces = true;
-              inline-mode = false;
-              enable-click = true;
-              enable-scroll = true;
-              reverse-scroll = true;
-              fuzzy-match = true;
-
-              ws-icon-0 = "I;";
-              ws-icon-1 = "II;";
-              ws-icon-2 = "III;";
-              ws-icon-3 = "IV;";
-              label-monitor = "%name%";
-              label-focused = "%name%";
-              label-focused-background = "\${colors.accent}";
-              label-focused-foreground = "\${colors.bg-alt}";
-              label-focused-padding = 1;
-              label-occupied = "%name%";
-              label-occupied-background = "\${colors.bg-alt}";
-              label-occupied-padding = 1;
-              label-empty = "%name%";
-              label-empty-background = "\${colors.bg-alt}";
-              label-empty-foreground = "\${colors.muted}";
-              label-empty-padding = 1;
-              label-separator = "  ";
-              label-separator-padding = 0;
-              label-separator-foreground = "\${color.bg-alt}";
-            };
-
-            "module/ram" = {
-              type = "custom/script";
-              exec = "${pkgs.writeShellScript "ram-info" ''
-                free -m | awk 'NR==2 { printf " %.1f/%.1fGB\n", $3/1024, $2/1024 }'
-              ''}";
-              interval = 2;
-              label = "%output%";
-            };
-
-            "module/cpu" = {
-              type = "internal/cpu";
-              interval = 2;
-              label = " %percentage%%";
-            };
-
-            "module/temp" = {
-              type = "custom/script";
-              exec = "${pkgs.writeShellScript "cpu-temp" ''
-                for d in /sys/class/hwmon/hwmon*; do
-                  read -r name < "$d/name" 2>/dev/null || continue
-                  case "$name" in
-                    coretemp|k10temp|zenpower)
-                      read -r t < "$d/temp1_input"
-                      echo " $((t / 1000))°C"
-                      exit 0 ;;
-                  esac
-                done
-                echo " N/A"
-              ''}";
-              interval = 2;
-              label = "%output%";
-            };
-
-            "module/date" = {
-              type = "custom/script";
-              exec = "${pkgs.writeShellScript "polybar-date" ''
-                d=$(LC_TIME=es_ES.UTF-8 date '+%-d %b')
-                t=$(LC_TIME=C date '+%-I:%M%P')
-                d=''${d//./}
-                echo " $d - $t"
-              ''}";
-              interval = 10;
-              label = "%output%";
-            };
+        settings = {
+          "colors" = {
+            bg = "#D90f071f";
+            bg-alt = "#2e1547";
+            fg = "#ebdbb2";
+            accent = "#FEFEFE";
+            muted = "#928374";
           };
+
+          "bar/main" = {
+            width = "100%";
+            height = 25;
+            background = "\${colors.bg}";
+            foreground = "\${colors.fg}";
+            padding-left = 1;
+            padding-right = 1;
+            module-margin = 1;
+            fixed-center = true;
+            font-0 = "Ubuntu Nerd Font:size=11;3";
+            font-1 = "Ubuntu Nerd Font:size=15;4";
+            modules-left = "logo app";
+            modules-center = "bspwm";
+            modules-right = "ram cpu temp date";
+            wm-restack = "bspwm";
+            cursor-click = "pointer";
+          };
+
+          "module/logo" = {
+            type = "custom/text";
+            format = "󱄅 ";
+            format-font = 2;
+            click-left = "rofi -show drun";
+          };
+
+          "module/app" = {
+            type = "custom/script";
+            exec = "${pkgs.writeShellScript "polybar-app" ''
+              show() {
+                ${pkgs.xdotool}/bin/xdotool getactivewindow getwindowclassname 2>/dev/null || echo "Escritorio"
+              }
+              show
+              ${pkgs.bspwm}/bin/bspc subscribe node_focus desktop_focus node_remove | while read -r _; do
+                show
+              done
+            ''}";
+            tail = true;
+            label = "%output%";
+          };
+
+          "module/bspwm" = {
+            type = "internal/bspwm";
+            format = "<label-state>";
+            pin-workspaces = true;
+            inline-mode = false;
+            enable-click = true;
+            enable-scroll = true;
+            reverse-scroll = true;
+            fuzzy-match = true;
+
+            ws-icon-0 = "I;";
+            ws-icon-1 = "II;";
+            ws-icon-2 = "III;";
+            ws-icon-3 = "IV;";
+            label-monitor = "%name%";
+            label-focused = "%name%";
+            label-focused-background = "\${colors.accent}";
+            label-focused-foreground = "\${colors.bg-alt}";
+            label-focused-padding = 1;
+            label-occupied = "%name%";
+            label-occupied-background = "\${colors.bg-alt}";
+            label-occupied-padding = 1;
+            label-empty = "%name%";
+            label-empty-background = "\${colors.bg-alt}";
+            label-empty-foreground = "\${colors.muted}";
+            label-empty-padding = 1;
+            label-separator = "  ";
+            label-separator-padding = 0;
+            label-separator-foreground = "\${color.bg-alt}";
+          };
+
+          "module/ram" = {
+            type = "custom/script";
+            exec = "${pkgs.writeShellScript "ram-info" ''
+              free -m | awk 'NR==2 { printf " %.1f/%.1fGB\n", $3/1024, $2/1024 }'
+            ''}";
+            interval = 2;
+            label = "%output%";
+          };
+
+          "module/cpu" = {
+            type = "internal/cpu";
+            interval = 2;
+            label = " %percentage%%";
+          };
+
+          "module/temp" = {
+            type = "custom/script";
+            exec = "${pkgs.writeShellScript "cpu-temp" ''
+              for d in /sys/class/hwmon/hwmon*; do
+                read -r name < "$d/name" 2>/dev/null || continue
+                case "$name" in
+                  coretemp|k10temp|zenpower)
+                    read -r t < "$d/temp1_input"
+                    echo " $((t / 1000))°C"
+                    exit 0 ;;
+                esac
+              done
+              echo " N/A"
+            ''}";
+            interval = 2;
+            label = "%output%";
+          };
+
+          "module/date" = {
+            type = "custom/script";
+            exec = "${pkgs.writeShellScript "polybar-date" ''
+              d=$(LC_TIME=es_ES.UTF-8 date '+%-d %b')
+              t=$(LC_TIME=C date '+%-I:%M%P')
+              d=''${d//./}
+              echo " $d - $t"
+            ''}";
+            interval = 10;
+            label = "%output%";
+          };
+        };
       };
     };
 }

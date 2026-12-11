@@ -100,15 +100,15 @@
             bspc config right_padding -$gap
             bspc config bottom_padding -$gap
 
-            bspc config gapless_monocle     false
-            bspc config borderless_monocle  true
+            bspc config gapless_monocle false
+            bspc config borderless_monocle true
             bspc config single_monocle true
             bspc config remove_disabled_monitors true
             bspc config remove_unplugged_monitors true
 
-            bspc config normal_border_color     "#2e1547"
-            bspc config focused_border_color    "#3b195e"
-            bspc config presel_feedback_color   "#4b2670"
+            bspc config normal_border_color "#2e1547"
+            bspc config focused_border_color "#3b195e"
+            bspc config presel_feedback_color "#4b2670"
             bspc config border_width 2
             bspc config split_radio 0.5
 

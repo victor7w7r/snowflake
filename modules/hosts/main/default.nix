@@ -56,6 +56,7 @@
         ide
         games
         #gestures
+        hyprland
         kitty
         libvirt
         persistence
