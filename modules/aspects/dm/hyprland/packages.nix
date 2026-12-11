@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
-    hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/0.53";
+    hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/0.57.2";
 
     hyprland-plugins = {
       url = "github:hyprwm/hyprland-plugins";
@@ -41,44 +41,43 @@
         with self'.packages;
         [
           #pyprland.packages."x86_64-linux".pyprland
-          inputs'.rofi-tools.packages.default
           brightnessctl
+          corrupter
           dmenu-rs
+          dunst-timer
           figlet
+          glib
+          grimblast
+          hypr-input-switcher
+          hypr-zoom
           hyprdim
-          hyprland-qtutils
           hyprlock
-          hyprpicker
-          hyprfreeze
+          hyprmixer
           hyprmon
           hyprnome
+          hyprpicker
           hyprutils
           hyprviz
-          grimblast
+          inputs'.rofi-tools.packages.default
           rofi-bluetooth
           rofi-calc
           rofi-emoji
+          rofi-file-browser
           rofi-power-menu
+          rofi-process-killer
+          rofi-tmux
           rofimoji
           slurp
+          spofi
           swaybg
           swaylock-effects
           swaylock-fancy
-          waybar-lyric # waybar-cava enable
-          wl-clip-persist
-          wf-recorder
-          glib
-          rofi-file-browser
-          corrupter
-          dunst-timer
-          hyprmixer
-          hypr-input-switcher
-          hypr-zoom
-          rofi-process-killer
-          rofi-tmux
-          spofi
           waybar-dunst
+          waybar-lyric # waybar-cava enable
           waybar-media
+          wf-recorder
+          wl-clip-persist
+          wl-freeze
           #https://github.com/newmanls/rofi-themes-collection - userscript
         ];
     };

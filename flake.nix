@@ -394,7 +394,7 @@
       url = "github:nevimmu/hyprfloat";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/0.53";
+    hyprland.url = "https://flakehub.com/f/hyprwm/Hyprland/0.57.2";
     hyprland-plugins = {
       url = "github:hyprwm/hyprland-plugins";
       inputs.hyprland.follows = "hyprland";

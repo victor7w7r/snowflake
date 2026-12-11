@@ -33,7 +33,9 @@
         systemd.enable = true;
         enable = true;
         xwayland.enable = true;
-        plugins = with pkgs; [ hyprlandPlugins.hyprgrass ];
+        plugins = with pkgs; [
+          # hyprlandPlugins.hyprgrass
+        ];
       };
     };
 }

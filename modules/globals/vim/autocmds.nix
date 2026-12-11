@@ -179,21 +179,6 @@
           end
         '';
       }
-      /*
-        {
-        event = [
-          "BufEnter"
-          "BufWritePost"
-          "InsertLeave"
-        ];
-        group = "nixvim_lint";
-        callback.__raw = ''
-          function()
-            require('lint').try_lint()
-          end
-        '';
-        }
-      */
     ];
   };
 }

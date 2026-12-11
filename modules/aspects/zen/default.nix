@@ -28,48 +28,41 @@
           })
         ];
 
-      provides.to-users.homeManager =
-        {
-          config,
-          pkgs,
-          ...
-        }:
-        {
-          imports = [ inputs.zen-browser.homeModules.beta ];
+      provides.to-users.homeManager = { config, pkgs, ... }: {
+        imports = [ inputs.zen-browser.homeModules.beta ];
 
-          home.file.".zen".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/zen";
+        home.file.".zen".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/zen";
 
-          programs.zen-browser = {
-            enable = true;
-            setAsDefaultBrowser = true;
-            nativeMessagingHosts = with pkgs; [ kdePackages.plasma-browser-integration ];
-            languagePacks = [ "es-ES" ];
-            profiles.default = {
-              id = 0;
-              isDefault = true;
-              name = "default";
-              spacesForce = true;
-              pinsForce = true;
-              spaces.Default = {
-                id = "1d674ff6-8b4f-4cfb-9635-c7d569280a0b";
-                icon = "";
-                position = 1000;
-                theme = {
-                  colors = [
-                    {
-                      red = 63;
-                      green = 3;
-                      blue = 10;
-                      algorithm = "floating";
-                      type = "explicit-lightness";
-                    }
-                  ];
-                  opacity = 0.9;
-                  texture = 0.5;
-                };
+        programs.zen-browser = {
+          enable = true;
+          setAsDefaultBrowser = true;
+          nativeMessagingHosts = with pkgs; [ kdePackages.plasma-browser-integration ];
+          languagePacks = [ "es-ES" ];
+          profiles.default = {
+            id = 0;
+            isDefault = true;
+            name = "default";
+            spacesForce = true;
+            pinsForce = true;
+            spaces.Default = {
+              icon = "";
+              position = 1000;
+              theme = {
+                colors = [
+                  {
+                    red = 63;
+                    green = 3;
+                    blue = 10;
+                    algorithm = "floating";
+                    type = "explicit-lightness";
+                  }
+                ];
+                opacity = 0.9;
+                texture = 0.5;
               };
             };
           };
         };
+      };
     };
 }
