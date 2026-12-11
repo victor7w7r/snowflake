@@ -16,16 +16,6 @@
         script = "polybar main &";
         settings =
           let
-            pill =
-              extra:
-              {
-                format-prefix = "";
-                format-prefix-foreground = "\${colors.bg-alt}";
-                format-suffix = "";
-                format-suffix-foreground = "\${colors.bg-alt}";
-                label-background = "\${colors.bg-alt}";
-              }
-              // extra;
             sep = "%{F\${colors.muted}} • %{F-}";
           in
           {
@@ -49,8 +39,8 @@
               font-0 = "Ubuntu Nerd Font:size=11;3";
               font-1 = "Ubuntu Nerd Font:size=15;4";
               modules-left = "logo app";
-              modules-center = "apps";
-              modules-right = "bspwm ram cpu temp date";
+              modules-center = "bspwm";
+              modules-right = "ram cpu temp date";
               wm-restack = "bspwm";
               cursor-click = "pointer";
             };
@@ -77,24 +67,21 @@
               label = "%output%";
             };
 
-            "module/apps" = pill {
-              type = "custom/text";
-              label = lib.concatStringsSep sep [
-                "%{A1:kitty:}%{A}"
-                "%{A1:librewolf:}󰈹%{A}"
-                "%{A1:thunar:}%{A}"
-                "%{A1:kitty -e yazi:}󰇥%{A}"
-              ];
-              label-padding = 1;
-            };
-
             "module/bspwm" = {
               type = "internal/bspwm";
               format = "<label-state>";
-              format-prefix = "";
-              format-prefix-foreground = "\${colors.bg-alt}";
-              format-suffix = "";
-              format-suffix-foreground = "\${colors.bg-alt}";
+              pin-workspaces = true;
+              inline-mode = false;
+              enable-click = true;
+              enable-scroll = true;
+              reverse-scroll = true;
+              fuzzy-match = true;
+
+              ws-icon-0 = "I;";
+              ws-icon-1 = "II;";
+              ws-icon-2 = "III;";
+              ws-icon-3 = "IV;";
+              label-monitor = "%name%";
               label-focused = "%name%";
               label-focused-background = "\${colors.accent}";
               label-focused-foreground = "\${colors.bg-alt}";
@@ -106,9 +93,12 @@
               label-empty-background = "\${colors.bg-alt}";
               label-empty-foreground = "\${colors.muted}";
               label-empty-padding = 1;
+              label-separator = "  ";
+              label-separator-padding = 0;
+              label-separator-foreground = "\${color.bg-alt}";
             };
 
-            "module/ram" = pill {
+            "module/ram" = {
               type = "custom/script";
               exec = "${pkgs.writeShellScript "ram-info" ''
                 free -m | awk 'NR==2 { printf " %.1f/%.1fGB\n", $3/1024, $2/1024 }'
@@ -117,13 +107,13 @@
               label = "%output%";
             };
 
-            "module/cpu" = pill {
+            "module/cpu" = {
               type = "internal/cpu";
               interval = 2;
               label = " %percentage%%";
             };
 
-            "module/temp" = pill {
+            "module/temp" = {
               type = "custom/script";
               exec = "${pkgs.writeShellScript "cpu-temp" ''
                 for d in /sys/class/hwmon/hwmon*; do
@@ -141,7 +131,7 @@
               label = "%output%";
             };
 
-            "module/date" = pill {
+            "module/date" = {
               type = "custom/script";
               exec = "${pkgs.writeShellScript "polybar-date" ''
                 d=$(LC_TIME=es_ES.UTF-8 date '+%-d %b')
