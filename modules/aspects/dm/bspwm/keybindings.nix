@@ -3,17 +3,17 @@
     enable = true;
     keybindings = {
       "super + f" = "thunar";
-      "super + w" = "chromium";
+      "super + w" = "librewolf";
+      "super + e" = "kitty -e yazi";
       "super + t" = "kitty";
-      "super + Return" = "kitty";
-      "super + r" = "rofi -show drun";
+      "super + r" = "rofi -show drun -modi drun";
+      "super + {_,shift + }q" = "bspc node -{c,k}";
 
       "alt + Tab" = "rofi -show window";
       "alt + f" = ''bspc node -t "~"{floating,tiled}'';
       "super + ctrl + {x,y,z}" = "bspc node -g {locked,sticky,private}";
 
       "super + {_,shift + }{Left,Down,Up,Right}" = "bspc node -{f,s} {west,south,north,east}";
-      "super + {_,shift + }q" = "bspc node -{c,k}";
 
       "super + ctrl + {h,j,k,l}" = "bspc node -p {west,south,north,east}";
       "super + ctrl + {1-9}" = "bspc node -o 0.{1-9}";

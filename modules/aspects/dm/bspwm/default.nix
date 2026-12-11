@@ -11,8 +11,20 @@
       ];
 
       programs = {
-        chromium.enable = true;
         dconf.enable = true;
+        librewolf = {
+          enable = true;
+          settings = {
+            "gfx.webrender.software" = true;
+            "layers.acceleration.disabled" = true;
+            "general.smoothScroll" = false;
+            "toolkit.cosmeticAnimations.enabled" = false;
+            "browser.tabs.unloadOnLowMemory" = true;
+            "dom.ipc.processCount" = 2;
+            "browser.sessionstore.interval" = 60000;
+          };
+        };
+
         thunar = {
           enable = true;
           plugins = with pkgs; [ thunar-archive-plugin ];
@@ -32,6 +44,8 @@
       qt.enable = false;
       programs.rofi = {
         enable = true;
+        font = "Ubuntu Nerd Font 11";
+        theme = "purple";
         settings = {
           modi = "drun,run,window";
           "color-enabled" = true;
