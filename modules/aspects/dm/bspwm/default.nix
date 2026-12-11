@@ -47,9 +47,9 @@
 
         rofi = {
           enable = true;
-          font = "Ubuntu Nerd Font 11";
           theme = "purple";
           settings = {
+            font = "Ubuntu Nerd Font 11";
             modi = "drun,run,window";
             "color-enabled" = true;
             "sidebar-mode" = true;
@@ -65,7 +65,7 @@
         fade = false;
         shadow = false;
         opacityRules = [
-          "95:class_g = 'Thunar'"
+          "65:class_g = 'Thunar'"
         ];
       };
 
