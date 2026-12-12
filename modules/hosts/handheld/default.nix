@@ -6,8 +6,7 @@
   ...
 }:
 {
-  perSystem.packages.handheld-toplevel =
-    inputs.self.nixosConfigurations.handheld.config.system.build.toplevel;
+  perSystem.packages.handheld-toplevel = inputs.self.nixosConfigurations.handheld.config.system.build.toplevel;
 
   den = {
     hosts.x86_64-linux.handheld.users = {
@@ -41,6 +40,7 @@
           firewall
           ide
           games
+          hyprland
           kitty
           libvirt
           remote
@@ -66,9 +66,7 @@
           {
             networking.hostName = "v7w7r-rc71l";
             boot = {
-              kernelPackages =
-                (kernel.hosts.handheld pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system)
-                .handheld-kernelPackages;
+              kernelPackages = (kernel.hosts.handheld pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system).handheld-kernelPackages;
               extraModprobeConfig = "options kvm-amd nested=1";
               kernelParams = [
                 "mitigations=off"
