@@ -25,8 +25,15 @@
       };
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    provides.to-users.homeManager = { pkgs, self', ... }: {
       qt.enable = false;
+
+      home.packages = with pkgs; [
+        rofi-file-browser
+        rofi-power-menu
+        self'.packages.rofi-process-killer
+      ];
+
       programs = {
         librewolf = {
           enable = true;

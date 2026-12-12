@@ -35,7 +35,6 @@
       };
 
       programs = {
-        bemenu.enable = true;
         hyprshot.enable = true;
         wlogout.enable = true;
       };

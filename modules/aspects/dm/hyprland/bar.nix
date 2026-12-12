@@ -1,11 +1,10 @@
 {
-
   den.aspects.hyprland.provides.to-users.homeManager =
-    { pkgs, ... }:
+    { pkgs, self', ... }:
     {
-      home.packages = with pkgs; [
+      home.packages = with self'.packages; [
         waybar-dunst
-        waybar-lyric # waybar-cava enable
+        pkgs.waybar-lyric # waybar-cava enable
         waybar-media
       ];
 
