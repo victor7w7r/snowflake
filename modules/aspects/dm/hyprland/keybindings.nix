@@ -3,6 +3,7 @@
     { lib, ... }:
     let
       mkLua = lib.generators.mkLuaInline;
+      mod = "ALT";
       exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
       bind = key: action: {
         _args = [
@@ -23,46 +24,55 @@
           key = if i == 10 then "0" else toString i;
         in
         [
-          (bind "SUPER + ${key}" "hl.dsp.focus({ workspace = ${toString i} })")
-          (bind "SUPER + SHIFT + ${key}" "hl.dsp.window.move({ workspace = ${toString i} })")
+          (bind "${mod} + ${key}" "hl.dsp.focus({ workspace = ${toString i} })")
+          (bind "${mod} + SHIFT + ${key}" "hl.dsp.window.move({ workspace = ${toString i} })")
         ]
       ) (lib.range 1 10);
     in
     {
       wayland.windowManager.hyprland.settings = {
-        mainMod._var = "ALT";
+        mainMod._var = mod;
         bind = [
-          (bind "SUPER + E" (exec "thunar"))
-          (bind "SUPER + W" (exec "librewolf"))
-          (bind "SUPER + Y" (exec "kitty -e yazi"))
-          (bind "SUPER + T" (exec "kitty"))
-          (bind "SUPER + R" (exec "wofi --show drun"))
-          (bind "SUPER + L" (exec "wlogout"))
+          (bind "${mod} + E" (exec "thunar"))
+          (bind "${mod} + W" (exec "librewolf"))
+          (bind "${mod} + Y" (exec "kitty -e yazi"))
+          (bind "${mod} + T" (exec "kitty"))
+          (bind "${mod} + R" (exec "wofi --show drun"))
+          (bind "${mod} + SHIFT + L" (exec "wlogout"))
 
-          (bind "SUPER + Q" "hl.dsp.window.close()")
-          (bind "SUPER + SHIFT + Q" "hl.dsp.window.kill()")
-          (bind "SUPER + V" ''hl.dsp.window.float({ action = "toggle" })'')
-          (bind "SUPER + P" "hl.dsp.window.pseudo()")
-          (bind "SUPER + S" ''hl.dsp.layout("togglesplit")'')
-          (bind "SUPER + F" ''hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })'')
+          (bind "${mod} + Q" "hl.dsp.window.close()")
+          (bind "${mod} + SHIFT + Q" "hl.dsp.window.kill()")
+          (bind "${mod} + V" ''hl.dsp.window.float({ action = "toggle" })'')
+          (bind "${mod} + P" "hl.dsp.window.pseudo()")
+          (bind "${mod} + S" ''hl.dsp.layout("togglesplit")'')
+          (bind "${mod} + F" ''hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })'')
 
-          (bind "SUPER + H" ''hl.dsp.focus({ direction = "left" })'')
-          (bind "SUPER + L" ''hl.dsp.focus({ direction = "right" })'')
-          (bind "SUPER + K" ''hl.dsp.focus({ direction = "up" })'')
-          (bind "SUPER + J" ''hl.dsp.focus({ direction = "down" })'')
+          (bind "${mod} + SHIFT + C" (exec "hyprpicker | wl-copy"))
+          (bind "${mod} + SHIFT + V" (exec "cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+          (bind "Print" (exec "hyprshot -m region"))
 
-          (bind "SUPER + Right" ''hl.dsp.window.resize({ x = 30, y = 0, relative = "true" })'')
-          (bind "SUPER + Left" ''hl.dsp.window.resize({ x = -30, y = 0, relative = "true" })'')
-          (bind "SUPER + Up" ''hl.dsp.window.resize({ x = 0, y = -30, relative = "true" })'')
-          (bind "SUPER + Down" ''hl.dsp.window.resize({ x = 0, y = 30, relative = "true" })'')
+          (bind "${mod} + H" ''hl.dsp.focus({ direction = "left" })'')
+          (bind "${mod} + L" ''hl.dsp.focus({ direction = "right" })'')
+          (bind "${mod} + K" ''hl.dsp.focus({ direction = "up" })'')
+          (bind "${mod} + J" ''hl.dsp.focus({ direction = "down" })'')
 
-          (bind "SUPER + mouse_down" ''hl.dsp.focus({ workspace = "e+1" })'')
-          (bind "SUPER + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
-          (bind "SUPER + Tab" ''hl.dsp.focus({ workspace = "e+1" })'')
-          (bind "SUPER + SHIFT + Tab" ''hl.dsp.focus({ workspace = "e-1" })'')
+          (bind "${mod} + Right" ''hl.dsp.window.resize({ x = 30, y = 0, relative = "true" })'')
+          (bind "${mod} + Left" ''hl.dsp.window.resize({ x = -30, y = 0, relative = "true" })'')
+          (bind "${mod} + Up" ''hl.dsp.window.resize({ x = 0, y = -30, relative = "true" })'')
+          (bind "${mod} + Down" ''hl.dsp.window.resize({ x = 0, y = 30, relative = "true" })'')
 
-          (bindOpts "SUPER + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
-          (bindOpts "SUPER + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
+          (bind "${mod} + CTRL + H" ''hl.dsp.window.move({ direction = "left" })'')
+          (bind "${mod} + CTRL + J" ''hl.dsp.window.move({ direction = "down" })'')
+          (bind "${mod} + CTRL + K" ''hl.dsp.window.move({ direction = "up" })'')
+          (bind "${mod} + CTRL + L" ''hl.dsp.window.move({ direction = "right" })'')
+
+          (bind "${mod} + mouse_down" ''hl.dsp.focus({ workspace = "e+1" })'')
+          (bind "${mod} + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
+          (bind "${mod} + Tab" ''hl.dsp.focus({ workspace = "e+1" })'')
+          (bind "${mod} + SHIFT + Tab" ''hl.dsp.focus({ workspace = "e-1" })'')
+
+          (bindOpts "${mod} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
+          (bindOpts "${mod} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
 
           (bindOpts "XF86AudioRaiseVolume" (exec "amixer set Master 5%+") { repeating = true; })
           (bindOpts "XF86AudioLowerVolume" (exec "amixer set Master 5%-") { repeating = true; })
@@ -70,6 +80,23 @@
           (bind "XF86AudioPlay" (exec "playerctl play-pause"))
           (bind "XF86AudioNext" (exec "playerctl next"))
           (bind "XF86AudioPrev" (exec "playerctl previous"))
+
+          (bindOpts "XF86MonBrightnessUp" (exec "brightnessctl set 5%+") {
+            repeating = true;
+            locked = true;
+          })
+          (bindOpts "XF86MonBrightnessDown" (exec "brightnessctl set 5%-") {
+            repeating = true;
+            locked = true;
+          })
+          (bindOpts "XF86AudioRaiseVolume" (exec "amixer set Master 5%+") {
+            repeating = true;
+            locked = true;
+          })
+          (bindOpts "XF86AudioLowerVolume" (exec "amixer set Master 5%-") {
+            repeating = true;
+            locked = true;
+          })
         ]
         ++ workspaceBinds;
       };

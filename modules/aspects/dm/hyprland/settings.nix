@@ -1,4 +1,4 @@
-{ hypr-colors, self, ... }: {
+{ hypr-colors, ... }: {
   den.aspects.hyprland.provides.to-users.homeManager = { lib, ... }: {
     wayland.windowManager.hyprland.settings = {
       env = [
@@ -16,7 +16,6 @@
           function()
             hl.exec_cmd("nm-applet")
             hl.exec_cmd("blueman-applet")
-            hl.exec_cmd("swaybg -m fill ${self}/assets/images/wallpaper.jpg -i ")
             hl.exec_cmd("waybar")
           end
         '')
@@ -27,7 +26,7 @@
           output = "";
           mode = "preferred";
           position = "auto";
-          scale = 1.25;
+          scale = 1.6;
         }
         /*
           {
@@ -76,14 +75,32 @@
         };
 
         animations.enabled = false;
-        dwindle.preserve_split = true;
+
+        dwindle = {
+          force_split = 0;
+          special_scale_factor = 1.0;
+          split_width_multiplier = 1.0;
+          use_active_for_splits = true;
+          preserve_split = true;
+        };
+
+        misc = {
+          animate_manual_resizes = false;
+          disable_autoreload = true;
+          disable_hyprland_logo = true;
+          layers_hog_keyboard_focus = true;
+          enable_swallow = true;
+          focus_on_activate = true;
+        };
 
         decoration = {
-          rounding = 8;
+          rounding = 4;
           blur = {
             enabled = true;
             size = 5;
             passes = 1;
+            noise = 0;
+            contrast = 1.400;
             new_optimizations = true;
           };
           shadow = {
@@ -100,6 +117,12 @@
           match.class = "^(kitty)$";
           workspace = "10";
           opacity = "0.85 0.94";
+        }
+        {
+          match.title = "^(float_kitty)$";
+          float = true;
+          center = true;
+          size = "950 600";
         }
         {
           match.class = "^(dolphin)$";
