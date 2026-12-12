@@ -3,9 +3,9 @@
     services.sxhkd = {
       enable = true;
       keybindings = {
-        "super + f" = "thunar";
+        "super + e" = "thunar";
         "super + w" = "librewolf";
-        "super + e" = "kitty -e yazi";
+        "super + y" = "kitty -e yazi";
         "super + t" = "kitty";
         "super + r" = "rofi -show drun -modi drun";
         "super + q" = "bspc node -c";

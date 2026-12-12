@@ -12,7 +12,7 @@
         height = 400;
         location = "center";
         show = "drun";
-        prompt = "Que necesita uwu...";
+        prompt = "Qué necesita uwu...";
         filter_rate = 100;
         allow_markup = true;
         no_actions = true;

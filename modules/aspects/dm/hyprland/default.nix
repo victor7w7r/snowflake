@@ -22,7 +22,6 @@
         hyprshell.enable = true;
         hyprsunset.enable = true;
         wl-clip-persist.enable = true;
-        #network-manager-applet.enable = true;
         wob.enable = true;
       };
 

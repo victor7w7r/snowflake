@@ -21,11 +21,7 @@
   };
 
   den.aspects.hyprland.provides.to-users.homeManager =
-    {
-      pkgs,
-      self',
-      ...
-    }:
+    { pkgs, self', ... }:
     {
       imports = with inputs; [
         hyprfloat.homeManagerModules.default
@@ -41,6 +37,7 @@
           corrupter
           dunst-timer
           grimblast
+          networkmanagerapplet
           hypr-input-switcher
           hypr-zoom
           hyprdim
@@ -49,6 +46,7 @@
           hyprutils
           hyprviz
           slurp
+          swaybg
           wl-freeze
         ];
     };
