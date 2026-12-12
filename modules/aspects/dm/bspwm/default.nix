@@ -1,8 +1,6 @@
 { self, ... }: {
   den.aspects.bspwm = {
     nixos = { pkgs, ... }: {
-      security.pam.services.gdm.enableGnomeKeyring = true;
-
       fonts.packages = with pkgs; [
         jetbrains-mono
         ubuntu-sans
@@ -23,6 +21,8 @@
           variant = "intl-unicode";
         };
       };
+
+      security.pam.services.gdm.enableGnomeKeyring = true;
     };
 
     provides.to-users.homeManager = { pkgs, self', ... }: {
@@ -34,30 +34,15 @@
         self'.packages.rofi-process-killer
       ];
 
-      programs = {
-        librewolf = {
-          enable = true;
-          settings = {
-            "gfx.webrender.software" = true;
-            "layers.acceleration.disabled" = true;
-            "general.smoothScroll" = false;
-            "toolkit.cosmeticAnimations.enabled" = false;
-            "browser.tabs.unloadOnLowMemory" = true;
-            "dom.ipc.processCount" = 2;
-            "browser.sessionstore.interval" = 60000;
-          };
-        };
-
-        rofi = {
-          enable = true;
-          theme = "purple";
-          settings = {
-            font = "Ubuntu Nerd Font 11";
-            modi = "drun,run,window";
-            "color-enabled" = true;
-            "sidebar-mode" = true;
-            "show-icons" = true;
-          };
+      programs.rofi = {
+        enable = true;
+        theme = "purple";
+        settings = {
+          font = "Ubuntu Nerd Font 11";
+          modi = "drun,run,window";
+          "color-enabled" = true;
+          "sidebar-mode" = true;
+          "show-icons" = true;
         };
       };
 

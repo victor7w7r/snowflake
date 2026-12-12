@@ -6,8 +6,7 @@
   ...
 }:
 {
-  perSystem.packages.server-toplevel =
-    inputs.self.nixosConfigurations.server.config.system.build.toplevel;
+  perSystem.packages.server-toplevel = inputs.self.nixosConfigurations.server.config.system.build.toplevel;
 
   den = {
     hosts.x86_64-linux = {
@@ -101,9 +100,7 @@
               options kvm-intel nested=1
               options kvm_intel emulate_invalid_guest_state=0
             '';
-            kernelPackages =
-              (kernel.hosts.server pkgs "server" "x86_64-linux" pkgs.stdenv.hostPlatform.system)
-              .server-kernelPackages;
+            kernelPackages = (kernel.hosts.server pkgs "server" "x86_64-linux" pkgs.stdenv.hostPlatform.system).server-kernelPackages;
             swraid = {
               enable = true;
               mdadmConf = ''
@@ -158,6 +155,19 @@
           home.file = {
             "shared".source = config.lib.file.mkOutOfStoreSymlink "/run/media/shared";
             "cloud".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/cloud";
+          };
+
+          programs.librewolf = {
+            enable = true;
+            settings = {
+              "gfx.webrender.software" = true;
+              "layers.acceleration.disabled" = true;
+              "general.smoothScroll" = false;
+              "toolkit.cosmeticAnimations.enabled" = false;
+              "browser.tabs.unloadOnLowMemory" = true;
+              "dom.ipc.processCount" = 2;
+              "browser.sessionstore.interval" = 60000;
+            };
           };
         };
     };
