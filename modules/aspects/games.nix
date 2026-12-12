@@ -29,6 +29,7 @@
             aalib
             astroterm
             chess-tui
+            figlet
             #clidle
             # cfonts
             # nbsdgames

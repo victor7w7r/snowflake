@@ -542,11 +542,6 @@
       flake = false;
     };
 
-    rofi-tmux = {
-      url = "github:viniarck/rofi-tmux";
-      flake = false;
-    };
-
     runlike = {
       url = "github:lavie/runlike";
       flake = false;
@@ -579,11 +574,6 @@
 
     songfetch = {
       url = "github:ekrlstd/songfetch";
-      flake = false;
-    };
-
-    spofi = {
-      url = "github:davidborzek/spofi";
       flake = false;
     };
 

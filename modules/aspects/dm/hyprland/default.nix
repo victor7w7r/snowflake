@@ -13,8 +13,6 @@
     };
 
     provides.to-users.homeManager = { pkgs, ... }: {
-      systemd.user.targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
-      systemd.user.services.dunst.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
       services = {
         cliphist.enable = true;
         dunst.enable = false;
@@ -23,15 +21,22 @@
         hyprpolkitagent.enable = true;
         hyprshell.enable = true;
         hyprsunset.enable = true;
-        network-manager-applet.enable = true;
+        wl-clip-persist.enable = true;
+        #network-manager-applet.enable = true;
         wob.enable = true;
+      };
+
+      systemd.user = {
+        targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
+        services = {
+          hyprshell.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+          dunst.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+        };
       };
 
       programs = {
         bemenu.enable = true;
         hyprshot.enable = true;
-        tofi.enable = true;
-        waybar.enable = true;
         wlogout.enable = true;
       };
 

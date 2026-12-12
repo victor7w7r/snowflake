@@ -621,11 +621,6 @@
       url = "github:madhur/rofi-process-killer";
       flake = false;
     };
-    rofi-tmux = {
-      url = "github:viniarck/rofi-tmux";
-      flake = false;
-    };
-    rofi-tools.url = "github:szaffarano/rofi-tools";
     runlike = {
       url = "github:lavie/runlike";
       flake = false;
@@ -657,10 +652,6 @@
     };
     songfetch = {
       url = "github:ekrlstd/songfetch";
-      flake = false;
-    };
-    spofi = {
-      url = "github:davidborzek/spofi";
       flake = false;
     };
     ssh-list = {
