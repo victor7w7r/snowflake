@@ -197,11 +197,11 @@
               warning = 20;
               critical = 10;
             };
-            format = "{icon}  {capacity}%";
-            format-charging = "󰂄  {capacity}%";
-            format-plugged = "󰚥  {capacity}%";
-            format-full = "󰁹  {capacity}%";
-            format-alt = "{icon}  {time}";
+            format = "{icon} {capacity}%";
+            format-charging = "󰂄 {capacity}%";
+            format-plugged = "󰚥 {capacity}%";
+            format-full = "󰁹 {capacity}%";
+            format-alt = "{icon} {time}";
             format-icons = [
               "󰂎"
               "󰁺"
@@ -293,7 +293,7 @@
           #custom-logo {
             background-color: @mauve;
             color: @base;
-            font-size: 25px;
+            font-size: 15px;
             margin: 0;
             padding: 0 1.5em 0 1em;
             border-radius: 0 8px 8px 0;
