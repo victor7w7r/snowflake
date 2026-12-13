@@ -66,12 +66,12 @@
           };
 
           pulseaudio = {
-            format = "<span size='14pt'>{icon}</span>  {volume}%";
-            format-bluetooth = "<span size='14pt'>{icon} 󰂯</span>  {volume}%  {format_source}";
-            format-bluetooth-muted = "<span size='14pt'>󰝟 󰂯</span>  {format_source}";
-            format-muted = "<span size='14pt'>󰝟</span>";
-            format-source = "{volume}% <span size='14pt'>󰍬</span>";
-            format-source-muted = "<span size='14pt'>󰍭</span>";
+            format = "{icon}  {volume}%";
+            format-bluetooth = "{icon} 󰂯  {volume}%  {format_source}";
+            format-bluetooth-muted = "󰝟 󰂯  {format_source}";
+            format-muted = "󰝟";
+            format-source = "{volume}% 󰍬";
+            format-source-muted = "󰍭";
             format-icons = {
               headphone = "󰋋";
               default = [
@@ -197,11 +197,11 @@
               warning = 20;
               critical = 10;
             };
-            format = "<span size='14pt'>{icon}</span>  {capacity}%";
-            format-charging = "<span size='14pt'>󰂄</span>  {capacity}%";
-            format-plugged = "<span size='14pt'>󰚥</span>  {capacity}%";
-            format-full = "<span size='14pt'>󰁹</span>  {capacity}%";
-            format-alt = "<span size='14pt'>{icon}</span>  {time}";
+            format = "{icon}  {capacity}%";
+            format-charging = "󰂄  {capacity}%";
+            format-plugged = "󰚥  {capacity}%";
+            format-full = "󰁹  {capacity}%";
+            format-alt = "{icon}  {time}";
             format-icons = [
               "󰂎"
               "󰁺"
@@ -293,7 +293,7 @@
           #custom-logo {
             background-color: @mauve;
             color: @base;
-            font-size: 8px;
+            font-size: 25px;
             margin: 0;
             padding: 0 1.5em 0 1em;
             border-radius: 0 8px 8px 0;
@@ -387,6 +387,7 @@
           }
 
           #pulseaudio {
+            margin-left: "8px";
             color: @pink;
           }
 
