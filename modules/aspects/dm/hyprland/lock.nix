@@ -25,7 +25,7 @@
             color = text;
             font_size = 130;
             font_family = "${font} Bold";
-            position = "0, 240";
+            position = "0, 350";
             halign = "center";
             valign = "center";
           }
@@ -35,7 +35,7 @@
             color = text;
             font_size = 28;
             font_family = "${font} Bold";
-            position = "0, 105";
+            position = "0, 235";
             halign = "center";
             valign = "center";
           }
@@ -43,7 +43,7 @@
             monitor = "";
             text = "Wena, $USER";
             color = text;
-            font_size = 24;
+            font_size = 18;
             font_family = "${font} Bold";
             position = "0, -130";
             halign = "center";
@@ -53,7 +53,7 @@
             monitor = "";
             text = "";
             color = text;
-            font_size = 24;
+            font_size = 36;
             font_family = font;
             position = "-90, 40";
             halign = "center";
@@ -64,7 +64,7 @@
             monitor = "";
             text = "";
             color = text;
-            font_size = 24;
+            font_size = 36;
             font_family = font;
             position = "0, 40";
             halign = "center";
@@ -75,7 +75,7 @@
             monitor = "";
             text = "";
             color = text;
-            font_size = 24;
+            font_size = 36;
             font_family = font;
             position = "90, 40";
             halign = "center";
@@ -97,7 +97,7 @@
 
         input-field = {
           monitor = "";
-          size = "250, 60";
+          size = "450, 60";
           outline_thickness = 2;
           rounding = -1;
           dots_size = 0.2;
