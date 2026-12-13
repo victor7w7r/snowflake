@@ -1,9 +1,9 @@
 { pkgs, inputs }:
 let
-  nimYaml = inputs.nimYaml;
-  nimTermstyle = inputs.nimTermstyle;
-  nimElvis = inputs.nimElvis;
-  nimBytesized = inputs.nimBytesized;
+  inherit (inputs) nimYaml;
+  inherit (inputs) nimTermstyle;
+  inherit (inputs) nimElvis;
+  inherit (inputs) nimBytesized;
 in
 pkgs.stdenv.mkDerivation (attrs: {
   pname = "bestfetch";

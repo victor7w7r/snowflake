@@ -67,7 +67,7 @@
         SCSI_MPT3SAS = setupDenial isDenied module;
       };
 
-    sunxi = { }: {
+    sunxi = _: {
       ARCH_SUNXI = yes;
       ARCH_QCOM = no;
       ARCH_ROCKCHIP = no;
@@ -78,7 +78,7 @@
       SENSORS_PWM_FAN = no;
     };
 
-    rockchip = { }: {
+    rockchip = _: {
       BLK_DEV_DM = lib.mkForce yes;
       CRYPTO_DEV_ROCKCHIP2 = yes;
       CRYPTO_SHA256_ARM64 = yes;
@@ -196,7 +196,7 @@
       WLAN_VENDOR_RALINK = lib.mkForce yes;
     };
 
-    denied = { }: {
+    denied = _: {
       ACPI = no;
       AMD8111_ETH = no;
       AMD_XGBE = no;

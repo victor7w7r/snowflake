@@ -43,21 +43,19 @@
         };
       };
 
-    root =
-      { }:
-      {
-        type = "disk";
-        device = "/dev/zram1";
-        content = {
-          type = "filesystem";
-          format = "ext4";
-          mountpoint = "/";
-          mountOptions = [
-            "noatime"
-            "x-systemd.device-timeout=20"
-          ];
-        };
+    root = _: {
+      type = "disk";
+      device = "/dev/zram1";
+      content = {
+        type = "filesystem";
+        format = "ext4";
+        mountpoint = "/";
+        mountOptions = [
+          "noatime"
+          "x-systemd.device-timeout=20"
+        ];
       };
+    };
 
     mdraid =
       {

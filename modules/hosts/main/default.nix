@@ -14,8 +14,7 @@
     };
   };
 
-  perSystem.packages.main-toplevel =
-    inputs.self.nixosConfigurations.main.config.system.build.toplevel;
+  perSystem.packages.main-toplevel = inputs.self.nixosConfigurations.main.config.system.build.toplevel;
 
   den = {
     hosts.x86_64-linux = {
@@ -92,8 +91,7 @@
           ];
 
           boot = {
-            kernelPackages =
-              (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
+            kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
 
             zfs = {
               package = pkgs.zfs_unstable;
@@ -113,10 +111,12 @@
             ];
 
             kernelParams =
-              let
-                #vmGiB = 8;
-                #hugePages = vmGiB * 512 + 64;
-              in
+              /*
+                let
+                  vmGiB = 8;
+                  hugePages = vmGiB * 512 + 64;
+                in
+              */
               [
                 "ahci.mobile_lpm_policy=2"
                 "intel_iommu=on"

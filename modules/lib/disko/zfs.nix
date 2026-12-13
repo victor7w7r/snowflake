@@ -65,7 +65,7 @@
           dnodesize = "auto";
           xattr = "sa";
         };
-        mode = (
+        mode =
           if mode == null then
             {
               topology = {
@@ -79,8 +79,7 @@
               };
             }
           else
-            mode
-        );
+            mode;
       };
 
     #Parent

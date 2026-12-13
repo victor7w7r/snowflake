@@ -182,72 +182,70 @@
           ex
           ;
       };
-      bash.bashrcExtra = (
-        lib.mkOrder 650 ''
-          equals() {
-            ${equals}
-          }
+      bash.bashrcExtra = lib.mkOrder 650 ''
+        equals() {
+          ${equals}
+        }
 
-          bak() {
-            ${bak}
-          }
+        bak() {
+          ${bak}
+        }
 
-          ex() {
-            ${ex}
-          }
+        ex() {
+          ${ex}
+        }
 
-          mkcd() {
-            ${mkcd}
-          }
+        mkcd() {
+          ${mkcd}
+        }
 
-          mvcd() {
-            ${mvcd}
-          }
+        mvcd() {
+          ${mvcd}
+        }
 
-          cheat() {
-            ${cheat}
-          }
+        cheat() {
+          ${cheat}
+        }
 
-          cwd() {
-            ${cwd}
-          }
+        cwd() {
+          ${cwd}
+        }
 
-          dus() {
-            ${dus}
-          }
+        dus() {
+          ${dus}
+        }
 
-          fkill() {
-            ${fkill}
-          }
+        fkill() {
+          ${fkill}
+        }
 
-          mux() {
-            ${mux}
-          }
+        mux() {
+          ${mux}
+        }
 
-          tka() {
-            ${tka}
-          }
+        tka() {
+          ${tka}
+        }
 
-          tna() {
-            ${tna}
-          }
+        tna() {
+          ${tna}
+        }
 
-          bin() {
-            ${bin}
-          }
+        bin() {
+          ${bin}
+        }
 
-          s() {
-            ${s}
-          }
+        s() {
+          ${s}
+        }
 
-          path_add() {
-            ${path_add}
-          }
+        path_add() {
+          ${path_add}
+        }
 
-          compress() {
-            ${compress}
-          }
-        ''
-      );
+        compress() {
+          ${compress}
+        }
+      '';
     };
 }

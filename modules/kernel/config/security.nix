@@ -7,7 +7,7 @@
         denied
       ];
 
-    include = { }: {
+    include = _: {
       LEGACY_VSYSCALL_NONE = yes;
       MAGIC_SYSRQ_DEFAULT_ENABLE = freeform "0x84";
       RESET_ATTACK_MITIGATION = yes;

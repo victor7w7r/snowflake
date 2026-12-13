@@ -48,7 +48,7 @@
         settings = flake-config // nix-config;
 
         gc = {
-          automatic = (!isPiZero && !isSuperlab);
+          automatic = !isPiZero && !isSuperlab;
           dates = "weekly";
           options = "--delete-older-than 7d";
         };

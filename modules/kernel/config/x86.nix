@@ -17,7 +17,7 @@
           (lib.optionalAttrs enable (denied { }))
         ];
 
-      include = { }: {
+      include = _: {
         ACPI_ADXL = yes;
         ACPI_BUTTON = yes;
         ACPI_TABLE_LIB = yes;
@@ -46,13 +46,17 @@
         X86_NATIVE_CPU = no;
       };
 
-      level = { isTwo ? false }: {
-        GENERIC_CPU = yes;
-        MZEN4 = no;
-        X86_64_VERSION = freeform (if isTwo then "2" else "3");
-      };
+      level =
+        {
+          isTwo ? false,
+        }:
+        {
+          GENERIC_CPU = yes;
+          MZEN4 = no;
+          X86_64_VERSION = freeform (if isTwo then "2" else "3");
+        };
 
-      zen4 = { }: {
+      zen4 = _: {
         GENERIC_CPU = no;
         MZEN4 = yes;
       };
@@ -175,7 +179,7 @@
           X86_MCE_INTEL = setupDenial isDenied yes;
         };
 
-      denied = { }: {
+      denied = _: {
         ACPI_APEI_EINJ = no;
         ACPI_APEI_ERST_DEBUG = no;
         ACPI_APEI_GHES_NVIDIA = no;

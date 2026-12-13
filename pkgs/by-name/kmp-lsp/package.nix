@@ -27,7 +27,7 @@ let
   });
   jemallocLib = "${jemallocPrefixed}/lib/libjemalloc${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
 in
-(rustBuild {
+rustBuild {
   inherit pkgs;
   cargoHash = "sha256-GGkb8KWc2ZicSOKMErS+a97PT983weioDyE79HRxa4I=";
   pname = "kmp-lsp";
@@ -63,4 +63,4 @@ in
     gunzip -c ${sidecar} > $out/bin/kmp-jar-indexer
     chmod +x $out/bin/kmp-jar-indexer
   '';
-})
+}

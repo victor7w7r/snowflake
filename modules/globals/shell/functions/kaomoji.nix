@@ -53,12 +53,10 @@
     ''
     |> (kaomoji: {
       zsh.siteFunctions.kaomoji = kaomoji;
-      bash.bashrcExtra = (
-        lib.mkOrder 600 ''
+      bash.bashrcExtra = lib.mkOrder 600 ''
           kaomoji() {
             ${kaomoji}
           }
-        ''
-      );
+        '';
     });
 }

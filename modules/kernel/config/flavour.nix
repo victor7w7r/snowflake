@@ -1,6 +1,6 @@
 { lib, ... }: {
   kernel.config.flavour = with lib.kernel; {
-    server = { }: {
+    server = _: {
       APPLE_BCE = no;
       HZ = freeform "250";
       HZ_1000 = no;
@@ -22,7 +22,7 @@
       SND_JACK = no;
     };
 
-    desktop = { }: {
+    desktop = _: {
       CACHY = yes;
       HZ = freeform "1000";
       HZ_1000 = yes;

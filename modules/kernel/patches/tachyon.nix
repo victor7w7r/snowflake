@@ -51,7 +51,7 @@
       ++ kernel.patches.tachyon.common { inherit source; };
 
     latest =
-      { }:
+      _:
       map (patch: "${inputs.tachyon-patches-latest}/patches/${patch}.patch") [
         "0001-dma-buf-sync_file-Speed-up-ioctl-by-omitting-debug-n"
         "0001-kernfs-Avoid-dynamic-memory-allocation-for-small-wri"
@@ -66,7 +66,7 @@
     #++ lib.optional (!isPhone) "0050-Revert-ext4-do-not-create-EA-inode-under-buffer-lock";
 
     lts =
-      { }:
+      _:
       map (patch: "${inputs.tachyon-patches-lts}/patches/${patch}.patch") [
         #"0003-mm-stop-kswapd-early-when-nothings-wa"
         "0050-Revert-ext4-do-not-create-EA-inode-under-buffer-lock"

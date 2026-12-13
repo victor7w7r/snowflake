@@ -24,16 +24,13 @@
       { host, ... }:
       let
         isPhone =
-          host.name == "phone-enchilada"
-          || host.name == "phone-fajita"
-          || host.name == "phone-enchilada-tarball"
-          || host.name == "phone-fajita-tarball";
+          host.name == "phone-enchilada" || host.name == "phone-fajita" || host.name == "phone-enchilada-tarball" || host.name == "phone-fajita-tarball";
         isTpm = host.name == "server" || host.name == "handheld";
         isEfi = isTpm || host.name == "main" || host.name == "generic";
         isGraphicArm = isPhone || host.name == "superlab" || host.name == "superlab-tarball";
         isGraphic = isEfi || isGraphicArm;
         isLive = host.name == "minimal-live" || host.name == "graphical-live";
-        isPersistent = (!isLive);
+        isPersistent = !isLive;
       in
       [
         (den.lib.policy.resolve {

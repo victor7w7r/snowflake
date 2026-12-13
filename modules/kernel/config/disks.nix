@@ -18,7 +18,7 @@
           denied
         ];
 
-      include = { }: {
+      include = _: {
         BLK_DEV_DM = module;
         BLK_DEV_MD = yes;
         BLK_DEV_NVME = yes;
@@ -30,7 +30,7 @@
         TRUSTED_KEYS = module;
       };
 
-      mmc = { }: {
+      mmc = _: {
         MMC = yes;
         MMC_BLOCK = yes;
         MMC_CQHCI = yes;
@@ -39,7 +39,7 @@
         MMC_SDHCI_UHS2 = yes;
       };
 
-      raid = { }: {
+      raid = _: {
         DM_RAID = module;
         MD_RAID456 = yes;
       };

@@ -59,7 +59,7 @@
           youtube-subscription-groups
           zoom-redirector
         ];
-        policies.ExtensionSettings = (
+        policies.ExtensionSettings =
           builtins.mapAttrs
             (_: pluginId: {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/${pluginId}/latest.xpi";
@@ -71,8 +71,7 @@
               "{70e5b770-918b-4d4d-a41e-7206016fe206}" = "github_recommender";
               "{3e7882e9-4411-4136-9c76-8fddc57c8d87}" = "github_red_issues";
               "{242af0bb-db11-4734-b7a0-61cb8a9b20fb}" = "malwarebytes";
-            }
-        );
+            };
       };
     };
 

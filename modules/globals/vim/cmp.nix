@@ -1,7 +1,7 @@
 {
   den.default.os.programs.nixvim.plugins =
     (
-      { ... }@args:
+      args:
       {
         enable = true;
         lazyLoad.settings.event = [

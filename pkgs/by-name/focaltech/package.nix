@@ -1,7 +1,4 @@
-{
-  cache-stdenv,
-  pkgs,
-}:
+{ cache-stdenv, pkgs }:
 cache-stdenv.mkDerivation (attrs: {
   pname = "libfprint-focaltech";
   version = "1.94.9";
@@ -41,7 +38,7 @@ cache-stdenv.mkDerivation (attrs: {
   pkgconfigItems = with pkgs; [
     (makePkgconfigItem rec {
       name = "libfprint-2";
-      version = attrs.version;
+      inherit (attrs) version;
       cflags = [ "-I${variables.includedir}/libfprint-2" ];
       libs = [
         "-L${variables.libdir}"

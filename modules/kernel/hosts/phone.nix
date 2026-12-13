@@ -40,13 +40,11 @@
           dtb-\$(CONFIG_ARCH_QCOM) += sdm845-oneplus-enchilada.dtb
           dtb-\$(CONFIG_ARCH_QCOM) += sdm845-oneplus-fajita.dtb
         '';
-        config = (
-          pkgs.runCommand "qcom-defconfig" { } ''
-            cp ${(kernel.lib.sdm845 pkgs)}/arch/arm64/configs/defconfig defconfig
-            cp ${(kernel.lib.sdm845 pkgs)}/arch/arm64/configs/sdm845.config sdm845.config
-            cat defconfig sdm845.config | sed '/CONFIG_LOCALVERSION/d' > $out
-          ''
-        );
+        config = pkgs.runCommand "qcom-defconfig" { } ''
+          cp ${(kernel.lib.sdm845 pkgs)}/arch/arm64/configs/defconfig defconfig
+          cp ${(kernel.lib.sdm845 pkgs)}/arch/arm64/configs/sdm845.config sdm845.config
+          cat defconfig sdm845.config | sed '/CONFIG_LOCALVERSION/d' > $out
+        '';
       };
       patches =
         with kernel.patches.injector pkgs;

@@ -7,7 +7,7 @@
         denied
       ];
 
-    include = { }: {
+    include = _: {
       BTRFS_FS = yes;
       ECRYPT_FS_MESSAGING = yes;
       EFIVAR_FS = yes;

@@ -151,7 +151,7 @@
                 };
               };
               oci-containers = {
-                containers = (containers config);
+                containers = containers config;
                 backend = "docker";
               };
             };

@@ -7,7 +7,7 @@
         denied
       ];
 
-    include = { }: {
+    include = _: {
       DRM = yes;
       FB = yes;
       FB_CORE = yes;

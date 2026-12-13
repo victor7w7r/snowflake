@@ -8,7 +8,7 @@
         denied
       ];
 
-    include = { }: {
+    include = _: {
       ANDROID_BINDERFS = yes;
       ANDROID_BINDER_IPC = yes;
       BCACHE = yes;

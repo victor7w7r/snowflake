@@ -230,10 +230,11 @@
                     showTitle = true;
                     title = "Memoria";
                   };
-                  Sensors."highPrioritySensorIds" = ''["memory/physical/usedPercent"]'';
-                  Sensors."lowPrioritySensorIds" =
-                    ''["memory/physical/total","memory/swap/usedPercent","memory/swap/total"]'';
-                  Sensors."totalSensors" = ''["memory/physical/usedPercent"]'';
+                  Sensors = {
+                    "highPrioritySensorIds" = ''["memory/physical/usedPercent"]'';
+                    "lowPrioritySensorIds" = ''["memory/physical/total","memory/swap/usedPercent","memory/swap/total"]'';
+                    "totalSensors" = ''["memory/physical/usedPercent"]'';
+                  };
                   SensorColors."memory/physical/usedPercent" = "86,245,178";
                 };
               }
@@ -254,9 +255,11 @@
                     updateRateLimit = 2000;
                   };
                   SensorColors."cpu/all/usage" = "245,86,99";
-                  Sensors."highPrioritySensorIds" = ''["cpu/all/usage"]'';
-                  Sensors."lowPrioritySensorIds" = ''["cpu/cpu.*usage" ]'';
-                  Sensors."totalSensors" = ''["cpu/all/usage" ]'';
+                  Sensors = {
+                    "highPrioritySensorIds" = ''["cpu/all/usage"]'';
+                    "lowPrioritySensorIds" = ''["cpu/cpu.*usage" ]'';
+                    "totalSensors" = ''["cpu/all/usage" ]'';
+                  };
                 };
               }
               {

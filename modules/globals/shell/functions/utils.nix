@@ -36,40 +36,38 @@
           x
           ;
       };
-      bash.bashrcExtra = (
-        lib.mkOrder 800 ''
-          commandexist() {
-            ${commandexist}
-          }
+      bash.bashrcExtra = lib.mkOrder 800 ''
+        commandexist() {
+          ${commandexist}
+        }
 
-          random-opts() {
-            ${random-opts}
-          }
+        random-opts() {
+          ${random-opts}
+        }
 
-          is-macos() {
-            ${is-macos}
-          }
+        is-macos() {
+          ${is-macos}
+        }
 
-          is-linux() {
-            ${is-linux}
-          }
+        is-linux() {
+          ${is-linux}
+        }
 
-          is-cygwin() {
-            ${is-cygwin}
-          }
+        is-cygwin() {
+          ${is-cygwin}
+        }
 
-          is-notcygwin() {
-            ${is-notcygwin}
-          }
+        is-notcygwin() {
+          ${is-notcygwin}
+        }
 
-          setopt_if_exists() {
-            ${setopt_if_exists}
-          }
+        setopt_if_exists() {
+          ${setopt_if_exists}
+        }
 
-          x() {
-            ${x}
-          }
-        ''
-      );
+        x() {
+          ${x}
+        }
+      '';
     };
 }

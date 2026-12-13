@@ -7,7 +7,7 @@
         denied
       ];
 
-    include = { }: {
+    include = _: {
       DEFAULT_BBR = yes;
       DEFAULT_HOSTNAME = freeform "v7w7r";
       DEFAULT_TCP_CONG = freeform "bbr";

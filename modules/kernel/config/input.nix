@@ -11,7 +11,7 @@
         (lib.optionalAttrs isArm denied-arm)
       ];
 
-    include = { }: {
+    include = _: {
       INPUT_EVDEV = yes;
       INPUT_MISC = yes;
       KEYBOARD_ATKBD = yes;

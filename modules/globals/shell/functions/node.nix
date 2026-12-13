@@ -1,5 +1,4 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   den.default.provides.to-users.homeManager.programs =
     let
       bqq = ''if [ $# -eq 0 ]; then bun dev; else bun "$@"; fi'';
@@ -30,44 +29,42 @@
           brf
           ;
       };
-      bash.bashrcExtra = (
-        lib.mkOrder 800 ''
-          bqq() {
-            ${bqq}
-          }
+      bash.bashrcExtra = lib.mkOrder 800 ''
+        bqq() {
+          ${bqq}
+        }
 
-          bp() {
-            ${bp}
-          }
+        bp() {
+          ${bp}
+        }
 
-          bi() {
-            ${bi}
-          }
+        bi() {
+          ${bi}
+        }
 
-          bid() {
-            ${bid}
-          }
+        bid() {
+          ${bid}
+        }
 
-          bg() {
-            ${bg}
-          }
+        bg() {
+          ${bg}
+        }
 
-          be() {
-            ${be}
-          }
+        be() {
+          ${be}
+        }
 
-          prettierAll() {
-            ${prettierAll}
-          }
+        prettierAll() {
+          ${prettierAll}
+        }
 
-          deleteNodeModules() {
-            ${deleteNodeModules}
-          }
+        deleteNodeModules() {
+          ${deleteNodeModules}
+        }
 
-          brf() {
-            ${brf}
-          }
-        ''
-      );
+        brf() {
+          ${brf}
+        }
+      '';
     };
 }

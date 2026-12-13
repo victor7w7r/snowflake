@@ -16,10 +16,9 @@
       })
       |> (args: {
         inherit mountpoint;
+        inherit (args) extraArgs mountOptions;
         type = "filesystem";
         format = "f2fs";
-        mountOptions = args.mountOptions;
-        extraArgs = args.extraArgs;
       })
       |> (
         content:
@@ -37,34 +36,37 @@
           content
       );
 
-    args = {
-      name ? "",
-      hasDefSectorSize ? false,
-      hasEncrypt ? false,
-      highEnd ? true
-    }: {
-      mountOptions = [
-        "lazytime"
-        "noatime"
-        "inline_xattr"
-        "inline_data"
-        "inline_dentry"
-        "errors=remount-ro"
-        "flush_merge"
-        "checkpoint_merge"
-        "gc_merge"
-      ] ++ (lib.optionals highEnd [
-        "atgc"
-        "age_extent_cache"
-        "compress_chksum"
-        "compress_algorithm=zstd"
-        "compress_extension=bin"
-        "compress_extension=so"
-      ]);
-      extraArgs = [
-        "-f"
-        "-O"
-        (lib.concatStringsSep "," (
+    args =
+      {
+        name ? "",
+        hasDefSectorSize ? false,
+        hasEncrypt ? false,
+        highEnd ? true,
+      }:
+      {
+        mountOptions = [
+          "lazytime"
+          "noatime"
+          "inline_xattr"
+          "inline_data"
+          "inline_dentry"
+          "errors=remount-ro"
+          "flush_merge"
+          "checkpoint_merge"
+          "gc_merge"
+        ]
+        ++ (lib.optionals highEnd [
+          "atgc"
+          "age_extent_cache"
+          "compress_chksum"
+          "compress_algorithm=zstd"
+          "compress_extension=bin"
+          "compress_extension=so"
+        ]);
+        extraArgs = [
+          "-f"
+          "-O"
+          (lib.concatStringsSep "," (
             [
               "extra_attr"
               "inode_checksum"
@@ -75,13 +77,13 @@
             ++ (lib.optional highEnd "compression")
             ++ (lib.optional hasEncrypt "encrypt")
           ))
-        "-l"
-        name
-      ]
-      ++ (lib.optionals hasDefSectorSize [
-        "-S"
-        "4096"
-      ]);
-    };
+          "-l"
+          name
+        ]
+        ++ (lib.optionals hasDefSectorSize [
+          "-S"
+          "4096"
+        ]);
+      };
   };
 }

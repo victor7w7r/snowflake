@@ -63,14 +63,18 @@
         };
         configFile = {
           kwinrc = lib.optionalAttrs (!isPhone) {
-            Effect-better-blur-dx.BlurDecorations = true;
-            Effect-better-blur-dx.BlurDocks = true;
-            Effect-better-blur-dx.WindowClasses = "dolphin\nkitty\nzen\nplasmashell";
+            Effect-better-blur-dx = {
+              BlurDecorations = true;
+              BlurDocks = true;
+              WindowClasses = "dolphin\nkitty\nzen\nplasmashell";
+            };
             Effect-overview.OrganizedGrid = false;
-            Effect-translucency.DropdownMenus = 17;
-            Effect-translucency.MoveResize = 100;
-            Effect-translucency.PopupMenus = 18;
-            Effect-translucency.TornOffMenus = 19;
+            Effect-translucency = {
+              DropdownMenus = 17;
+              MoveResize = 100;
+              PopupMenus = 18;
+              TornOffMenus = 19;
+            };
             EdgeBarrier = {
               CornerBarrier = false;
               EdgeBarrier = 0;
@@ -97,9 +101,11 @@
             };
             TabBox.HighlightWindows = false;
             TabBox.LayoutName = "thumbnail_grid";
-            TabBoxAlternative.ActivitiesMode = 0;
-            TabBoxAlternative.DesktopMode = 0;
-            TabBoxAlternative.MultiScreenMode = 1;
+            TabBoxAlternative = {
+              ActivitiesMode = 0;
+              DesktopMode = 0;
+              MultiScreenMode = 1;
+            };
             Wayland.EnablePrimarySelection = false;
           };
           plasmaparc.General = {

@@ -18,7 +18,7 @@
           (lib.optionalAttrs isArm (denied-arm { }))
         ];
 
-      include = { }: {
+      include = _: {
         SND_SOC_SOF = module;
         SND_SOC_SOF_HDA = module;
         SND_SOC_SOF_HDA_COMMON = module;
@@ -493,7 +493,7 @@
         }
       ];
 
-      denied-arm = { }: {
+      denied-arm = _: {
         SND_SE6X = no;
         SND_SOC_AW87391 = no;
         SND_SOC_AW88395_LIB = no;

@@ -24,11 +24,11 @@
         subvolumes = {
           "@${name}" = {
             mountpoint = "/run/media/${name}";
-            mountOptions = (disko.btrfs.mountOptions { });
+            mountOptions = disko.btrfs.mountOptions { };
           };
           "@snapshots" = {
             mountpoint = "/run/media/${name}/.snapshots";
-            mountOptions = (disko.btrfs.mountOptions { });
+            mountOptions = disko.btrfs.mountOptions { };
           };
         };
       };
@@ -56,13 +56,13 @@
         (lib.mkIf hasEtc {
           "@etc" = {
             mountpoint = "/etc";
-            mountOptions = (disko.btrfs.mountOptions { });
+            mountOptions = disko.btrfs.mountOptions { };
           };
         })
         (lib.mkIf hasPersist {
           "@persist" = {
             mountpoint = "/nix/persist";
-            mountOptions = (disko.btrfs.mountOptions { });
+            mountOptions = disko.btrfs.mountOptions { };
           };
         })
         {

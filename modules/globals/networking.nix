@@ -43,7 +43,7 @@
             wait = "background";
           };
           nftables = {
-            enable = (!isPhone);
+            enable = !isPhone;
             ruleset = ''
               table ip custom_nat {
                 chain postrouting {

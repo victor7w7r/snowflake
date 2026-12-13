@@ -19,7 +19,7 @@
           imports = [ inputs.nix-doom-emacs-unstraightened.homeModule ];
           programs.doom-emacs = {
             enable = true;
-            emacs = pkgs.emacs;
+            inherit (pkgs) emacs;
             doomDir = "${self}/modules/aspects/emacs";
             doomLocalDir = "${config.home.homeDirectory}/.config/emacs";
             extraBinPackages = with pkgs; [

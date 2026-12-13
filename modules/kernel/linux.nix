@@ -49,14 +49,12 @@
 
       stdenv =
         pkgs.extend (_: prev: { llvmPackages = prev.llvmPackages_18; })
-        |> (
-          pkgsLlvm16: (pkgsLlvm16.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).stdenvLLVM
-        )
+        |> (pkgsLlvm16: (pkgsLlvm16.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).stdenvLLVM)
         |> (
           custStdenv:
           custStdenv.override {
             cc = pkgs.ccacheWrapper.override {
-              cc = custStdenv.cc;
+              inherit (custStdenv) cc;
               extraConfig = ''
                 export CCACHE_COMPRESS=1
                 export CCACHE_DIR="/var/cache/ccache"
@@ -84,9 +82,7 @@
       "${host}-kernel" = base;
       "${host}-allconfig" = base.configfile;
       "${host}-kernelPackages" =
-        base
-        |> pkgs.linuxPackagesFor
-        |> (pkgs.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).kernelModuleLLVMOverride;
+        base |> pkgs.linuxPackagesFor |> (pkgs.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).kernelModuleLLVMOverride;
 
       "${host}-config" = pkgs.runCommand "filtered-config" { } ''
         cp ${base.configfile} .config
