@@ -13,7 +13,7 @@
         settings.mainBar = {
           position = "top";
           layer = "top";
-          height = 5;
+          height = 22;
           margin = "0 0 0 0";
 
           modules-left = [
@@ -192,9 +192,9 @@
           #custom-logo {
             background-color: @mauve;
             color: @base;
-            margin: 8px 0 8px 10px;
+            margin: 0; 
             padding: 0 1.5em 0 1em;
-            border-radius: 10px;
+            border-radius: 0 8px 8px 0;
           }
 
           #clock,
@@ -209,12 +209,7 @@
           #backlight,
           #network,
           #pulseaudio,
-          #mode,
-          #tray,
-          #custom-power,
-          #custom-pacman,
-          #custom-launcher,
-          #mpd {
+          #mode {
             padding: 5px 8px;
             border-style: solid;
             background-color: shade(@base, 1);
@@ -225,11 +220,11 @@
           #clock {
             color: @sky;
             border-radius: 10px;
-            margin: 8px 10px;
+            margin: 2px 6px;
           }
 
           #tray {
-            margin: 8px 10px;
+            margin: 2px 0;
             border-radius: 10px;
           }
         '';
