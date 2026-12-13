@@ -9,14 +9,9 @@
         surface = "rgb(313244)";
       in
       {
-        general = {
-          disable_loading_bar = true;
-          hide_cursor = true;
-        };
-
         background = {
           path = "${self}/assets/images/wallpaper.jpg";
-          color = "$base";
+          color = "rgb(cba6f7)";
           blur_passes = 0;
           monitor = "";
         };
@@ -43,7 +38,6 @@
             halign = "center";
             valign = "top";
           }
-
         ];
 
         image = {
