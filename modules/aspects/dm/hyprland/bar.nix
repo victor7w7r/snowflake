@@ -26,8 +26,8 @@
             "custom/logo"
             "custom/app"
             "group/elements"
-            "custom/cava"
             "group/media"
+            "custom/cava"
           ];
 
           modules-center = [ "hyprland/workspaces" ];
@@ -53,12 +53,12 @@
           "group/elements" = {
             orientation = "horizontal";
             modules = [
-              "custom/layout"
+              "hyprland/language"
               "pulseaudio"
             ];
           };
 
-          "custom/layout" = {
+          "hyprland/language" = {
             format = "{}";
             format-en = "US";
             format-es = "ES";
@@ -125,9 +125,9 @@
               ${pkgs.playerctl}/bin/playerctl --follow status 2>/dev/null |
               while read -r status; do
                 if [ "$status" = "Playing" ]; then
-                  printf '󰏤'
+                  printf '󰏤\n'
                 else
-                  printf '󰐊'
+                  printf '󰐊\n'
                 fi
               done
             ''}";
@@ -150,10 +150,10 @@
           "group/stats" = {
             orientation = "horizontal";
             modules = [
+              "network"
               "cpu"
               "memory"
               "temperature"
-              "network"
             ]
             ++ lib.optional isHandheld "battery";
           };
@@ -215,7 +215,7 @@
           };
 
           clock = {
-            format = "{:%d/%m - %I:%M %p}";
+            format = "{:%d/%m %I:%M %p}";
             locale = "en_US.UTF-8";
             tooltip-format = "<tt><small>{calendar}</small></tt>";
             calendar = {
@@ -290,7 +290,7 @@
             border-radius: 0 8px 8px 0;
           }
 
-          #app {
+          #custom-app {
             padding: 6px 8px 6px;
             border-style: solid;
             background-color: @mauve;
@@ -299,7 +299,7 @@
             margin: 6px 4px;
           }
 
-          #custom-caval {
+          #custom-cava {
             border-radius: 10px;
             margin: 6px 6px;
             color: @mauve;
