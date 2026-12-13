@@ -3,7 +3,7 @@
     { lib, ... }:
     let
       mkLua = lib.generators.mkLuaInline;
-      mod = "ALT";
+      mod = "SUPER";
       exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
       bind = key: action: {
         _args = [

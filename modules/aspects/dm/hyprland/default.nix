@@ -25,10 +25,12 @@
         cliphist.enable = true;
         dunst.enable = false;
         hypridle.enable = true;
-        hyprdvd = {
-          enable = true;
-          autoStart = true;
-        };
+        /*
+          hyprdvd = {
+            enable = true;
+            autoStart = true;
+          };
+        */
         hyprpaper = {
           enable = true;
           settings = {

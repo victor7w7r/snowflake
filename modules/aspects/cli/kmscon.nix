@@ -11,7 +11,7 @@
       services.kmscon = {
         enable = isHandheld || isMain;
         config = {
-          font-size = if isHandheld then 14 else 11;
+          font-size = if isHandheld then 15 else 12;
           font-name = "JetBrainsMono Nerd Font Mono";
           sb-size = 10000;
           hwaccel = false;
