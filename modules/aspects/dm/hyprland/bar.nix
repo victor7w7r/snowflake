@@ -13,7 +13,7 @@
         settings.mainBar = {
           position = "top";
           layer = "top";
-          height = 12;
+          height = 9;
           margin = "0 0 0 0";
 
           modules-left = [
@@ -214,13 +214,12 @@
             border-style: solid;
             background-color:@surface0;
             opacity: 1;
-            margin: 8px 0;
+            margin: 4px 0;
           }
 
           #clock {
             color: @sky;
             border-radius: 10px;
-            margin: 2px 6px;
           }
 
           #tray {
