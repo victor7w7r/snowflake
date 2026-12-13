@@ -112,7 +112,7 @@
         };
 
         layerrule = [
-          "blur on, ignore_alpha 0.2, match:namespace waybar"
+          "blur on, ignore_alpha 0.1, match:namespace waybar"
         ];
       };
 

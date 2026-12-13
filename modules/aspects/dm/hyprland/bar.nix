@@ -13,7 +13,7 @@
         settings.mainBar = {
           position = "top";
           layer = "top";
-          height = 10;
+          height = 5;
           margin = "0 0 0 0";
 
           modules-left = [
@@ -187,7 +187,7 @@
 
           window#waybar {
             border: none;
-            background-color: rgba(36, 39, 58, 0.6);
+            background-color: rgba(36, 39, 58, 0.85);
           }
 
           #custom-logo {
