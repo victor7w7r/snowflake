@@ -97,8 +97,8 @@
           rounding = 4;
           blur = {
             enabled = true;
-            size = 5;
-            passes = 1;
+            size = 6;
+            passes = 2;
             noise = 0;
             contrast = 1.400;
             new_optimizations = true;
@@ -110,6 +110,10 @@
             color = "rgba(1a1a1aee)";
           };
         };
+
+        layerrule = [
+          "blur on, ignore_alpha 0.2, match:namespace waybar"
+        ];
       };
 
       window_rule = [

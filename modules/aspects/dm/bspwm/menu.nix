@@ -10,10 +10,9 @@
 
     programs.rofi = {
       enable = true;
-      plugins = [ pkgs.rofi-emoji ];
-      font = "monospace 11";
 
-      extraConfig = {
+      settings = {
+        font = "monospace 11";
         modi = "drun,window,emoji";
         show-icons = true;
         case-sensitive = false;
