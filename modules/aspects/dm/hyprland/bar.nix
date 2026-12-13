@@ -1,6 +1,12 @@
 {
   den.aspects.hyprland.provides.to-users.homeManager =
-    { pkgs, self', ... }:
+    {
+      isHandheld,
+      lib,
+      pkgs,
+      self',
+      ...
+    }:
     {
       home.packages = with self'.packages; [
         waybar-dunst
@@ -18,10 +24,16 @@
 
           modules-left = [
             "custom/logo"
+            "custom/app"
+            "group/elements"
+            "custom/cava"
+            "group/media"
           ];
+
           modules-center = [ "hyprland/workspaces" ];
+
           modules-right = [
-            "network"
+            "group/stats"
             "tray"
             "clock"
           ];
@@ -32,13 +44,169 @@
             "tooltip" = false;
           };
 
+          "custom/app" = {
+            format = "{}";
+            interval = 1;
+            exec = "hyprctl activewindow -j | jq -r '.. | .class? | select(.)' | tail -n1";
+          };
+
+          "group/elements" = {
+            orientation = "horizontal";
+            modules = [
+              "custom/layout"
+              "pulseaudio"
+            ];
+          };
+
+          "custom/layout" = {
+            format = "{}";
+            format-en = "US";
+            format-es = "ES";
+            on-click = "hyprctl switchxkblayout all next";
+          };
+
+          pulseaudio = {
+            format = "<span size='large'>{icon}</span>  {volume}%";
+            format-bluetooth = "{volume}% <span size='large'>{icon}</span>  {format_source}";
+            format-bluetooth-muted = "<span size='large'>ﱝ{icon}</span>  {format_source}";
+            format-muted = "<span size='large'>ﱝ</span>";
+            format-source = "{volume}% <span size='medium'></span>";
+            format-source-muted = "<span size='medium'></span>";
+            format-icons = {
+              headphones = "";
+              default = [ "" ];
+            };
+            scroll-step = 1;
+            on-click = "pavucontrol";
+          };
+
+          "custom/cava" = {
+            exec = "${pkgs.writeShellScript "waybar-cava" ''
+              ${pkgs.cava}/bin/cava -p ${pkgs.writeText "waybar-cava.conf" ''
+                [general]
+                bars = 14
+
+                [input]
+                method = pipewire
+                source = auto
+
+                [output]
+                method = raw
+                raw_target = /dev/stdout
+                data_format = ascii
+                ascii_max_range = 7
+              ''} |
+                ${pkgs.gnused}/bin/sed -u 's/;//g;s/0/▁/g;s/1/▂/g;s/2/▃/g;s/3/▄/g;s/4/▅/g;s/5/▆/g;s/6/▇/g;s/7/█/g;'
+            ''}";
+            format = "{}";
+            tooltip = false;
+            on-click = "pkill waybar & waybar";
+            layer = "below";
+            output = "all";
+          };
+
+          "group/media" = {
+            orientation = "horizontal";
+            modules = [
+              "custom/prev"
+              "custom/play"
+              "custom/next"
+            ];
+          };
+
+          "custom/prev" = {
+            format = "󰒮";
+            on-click = "${pkgs.playerctl}/bin/playerctl previous";
+            tooltip = false;
+          };
+
+          "custom/play" = {
+            exec = "${pkgs.writeShellScript "waybar-play" ''
+              ${pkgs.playerctl}/bin/playerctl --follow status 2>/dev/null |
+              while read -r status; do
+                if [ "$status" = "Playing" ]; then
+                  printf '󰏤'
+                else
+                  printf '󰐊'
+                fi
+              done
+            ''}";
+            format = "{}";
+            on-click = "${pkgs.playerctl}/bin/playerctl play-pause";
+            tooltip = false;
+          };
+
+          "custom/next" = {
+            format = "󰒭";
+            on-click = "${pkgs.playerctl}/bin/playerctl next";
+            tooltip = false;
+          };
+
+          "hyprland/workspaces" = {
+            format = "{id}";
+            persistent-workspaces."*" = 4;
+          };
+
+          "group/stats" = {
+            orientation = "horizontal";
+            modules = [
+              "cpu"
+              "memory"
+              "temperature"
+              "network"
+            ]
+            ++ lib.optional isHandheld "battery";
+          };
+
+          cpu = {
+            format = "﬙{usage:>3}%";
+            on-click = "kitty -e btop";
+          };
+
+          memory = {
+            format = "{:>3}%";
+            on-click = "kitty -e btop";
+          };
+
+          temperature = {
+            hwmon-path = "/sys/class/hwmon/hwmon1/temp1_input";
+            critical-threshold = 80;
+            format = "{icon} {temperatureC}°C";
+            format-icons = [
+              ""
+              ""
+              ""
+            ];
+          };
+
           network = {
-            # "interface" = "wlp2s0";
-            format = "⚠  Disabled";
-            format-wifi = "  {essid}";
-            format-ethernet = "  Wired";
-            format-disconnected = "⚠  Disconnected";
+            format-wifi = " {essid} ({signalStrength}%)";
+            format-ethernet = "<span size='large'></span>";
+            format-linked = " (No IP) ";
+            format-disconnected = "";
             on-click = "nm-connection-editor";
+            interval = 1;
+            tooltip = true;
+            tooltip-format = "{ifname}";
+          };
+
+          battery = {
+            states = {
+              warning = 20;
+              critical = 10;
+            };
+            format = "{icon} {capacity: >3}%";
+            format-charging = " {capacity}%";
+            format-plugged = "{capacity}%";
+            format-alt = "{time} {icon}";
+            format-full = " {capacity}%";
+            format-icons = [
+              ""
+              ""
+              ""
+              ""
+              ""
+            ];
           };
 
           tray = {
@@ -46,95 +214,27 @@
             spacing = 5;
           };
 
-          /*
-            cpu = {
-              format = "<span size='large'></span>  {usage}%";
-              tooltip = false;
-            };
-
-            memory = {
-              format = "<span size='large'></span>  {}%";
-            };
-
-            temperature = {
-              critical-threshold = 80;
-              format = "{icon} {temperatureC}°C";
-              format-icons = [
-                ""
-                ""
-                ""
-              ];
-            };
-
-            "wlr/workspaces" = {
-              format = "{icon}";
-              on-click = "activate";
-              format-icons = {
-                format = "{name}";
-                active-only = "true";
+          clock = {
+            format = "{:%d/%m - %I:%M %p}";
+            locale = "en_US.UTF-8";
+            tooltip-format = "<tt><small>{calendar}</small></tt>";
+            calendar = {
+              mode = "month";
+              mode-mon-col = 3;
+              weeks-pos = "right";
+              on-scroll = 1;
+              on-click-right = "mode";
+              format = {
+                months = "<span color='#ffead3'><b>{}</b></span>";
+                days = "<span color='#ecc6d9'><b>{}</b></span>";
+                weeks = "<span color='#99ffdd'><b>W{}</b></span>";
+                weekdays = "<span color='#ffcc66'><b>{}</b></span>";
+                today = "<span color='#ff6699'><b><u>{}</u></b></span>";
               };
             };
-
-            clock = {
-              format = "<span size='large'></span>  {:%a %d %b <span size='large'></span>  %H:%M}";
-              interval = 1;
-            };
-
-            battery = {
-              states = {
-                warning = 30;
-                critical = 15;
-              };
-
-              format = "{icon} {capacity}%";
-              format-charging = " {capacity}%";
-              format-plugged = "{capacity}%";
-              format-alt = "{time} {icon}";
-              format-full = " {capacity}%";
-              format-icons = [
-                ""
-                ""
-                ""
-              ];
-            };
-
-            network = {
-              width = 120;
-              format-wifi = " {essid} ({signalStrength}%)";
-              format-ethernet = "<span size='large'></span>   {bandwidthDownBits}  {bandwidthUpBits}";
-              format-linked = " (No IP) ";
-              format-disconnected = "睊";
-              interval = 1;
-              tooltip = true;
-              tooltip-format = "{ifname}";
-            };
-
-            pulseaudio = {
-              format = "<span size='large'>{icon}</span>  {volume}%";
-              format-bluetooth = "{volume}% <span size='large'>{icon}</span>  {format_source}";
-              format-bluetooth-muted = "<span size='large'>ﱝ{icon}</span>  {format_source}";
-              format-muted = "<span size='large'>ﱝ</span>";
-              format-source = "{volume}% <span size='medium'></span>";
-              format-source-muted = "<span size='medium'></span>";
-              format-icons = {
-                headphones = "";
-                default = [ "墳" ];
-              };
-              on-click = "pavucontrol";
-            };
-
-            tray = {
-              spacing = 10;
-            };
-
-            "custom/focused-app" = {
-              format = "{}";
-              interval = 1;
-              exec = "hyprctl activewindow -j | jq -r '.. | .class? | select(.)' | tail -n1";
-            };
-          */
-
+          };
         };
+
         style = /* css */ ''
           @define-color base   #24273a;
           @define-color mantle #1e2030;
@@ -172,16 +272,9 @@
             border: 0;
             padding: 0 0;
             font-family: UbuntuMono;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
             min-height: 0;
-          }
-
-          #workspaces button {
-            color: @base;
-            border-radius: 50%;
-            margin: 0px 0px;
-            padding: 0 4px;
           }
 
           window#waybar {
@@ -197,35 +290,99 @@
             border-radius: 0 8px 8px 0;
           }
 
-          #clock,
-          #custom-swap,
-          #custom-cava-internal,
-          #battery,
-          #cpu,
-          #memory,
-          #idle_inhibitor,
-          #temperature,
-          #custom-keyboard-layout,
-          #backlight,
-          #network,
-          #tray,
-          #mode {
+          #app {
             padding: 6px 8px 6px;
             border-style: solid;
-            background-color :@surface0;
+            background-color: @mauve;
+            color: @base;
+            border-radius: 10px;
+            margin: 6px 4px;
+          }
+
+          #custom-caval {
+            border-radius: 10px;
+            margin: 6px 6px;
+            color: @mauve;
+          }
+
+          #workspaces {
+            background-color: @surface0;
+            border-radius: 8px;
+            margin: 6px 6px;
+            padding: 0 4px;
+          }
+
+          #workspaces button {
+            background: transparent;
+            padding: 0 7px;
+          }
+
+          #workspaces button label {
+            color: @text;
+            font-family: "UbuntuMono Nerd Font";
+            font-size: 14px;
+          }
+
+          #workspaces button.active label {
+            color: @mauve;
+          }
+
+          #custom-prev,
+          #custom-play,
+          #custom-next {
+            color: @mauve;
+            padding: 0 6px;
+          }
+
+          #elements,
+          #stats,
+          #tray,
+          #media,
+          #clock {
+            padding: 6px 8px 6px;
+            border-style: solid;
+            background-color: @surface0;
             opacity: 1;
-            margin: 4px 0;
+            border-radius: 10px;
+            margin: 6px 4px;
+          }
+
+          #cpu,
+          #memory,
+          #network,
+          #temperature,
+          #pulseaudio {
+            background: transparent;
+            margin: 0;
+            padding: 0 5px;
+          }
+
+          #cpu {
+            color: @flamingo;
+          }
+
+          #memory {
+            color: @sapphire;
+          }
+
+          #temperature {
+            color: @green;
+          }
+
+          #temperature.critical {
+            color: @red;
+          }
+
+          #custom-layout {
+            color: @rosewater;
+          }
+
+          #pulseaudio {
+            color: @pink;
           }
 
           #clock {
-            color: @sky;
-            border-radius: 10px;
-            margin: 0 4px;
-          }
-
-          #tray {
-            margin: 2px 0;
-            border-radius: 10px;
+            color: @teal;
           }
         '';
       };
