@@ -3,71 +3,85 @@
     enable = true;
     settings =
       let
-        font = "JetBrainsMono Nerd Font";
-        text = "rgb(cdd6f4)";
-        accent = "rgb(b4befe)";
-        surface = "rgb(313244)";
+        font = "Ubuntu Nerd Font";
+        textAlpha = "cdd6f4";
+        text = "rgba(${textAlpha}cc)";
       in
       {
         background = {
-          path = "${self}/assets/images/wallpaper.jpg";
-          color = "rgb(cba6f7)";
-          blur_passes = 0;
           monitor = "";
+          path = "${self}/assets/images/wallpaper.jpg";
+          color = "rgb(1e1e2e)";
+          blur_passes = 2;
+          blur_size = 4;
+          brightness = 0.7;
+          contrast = 0.9;
         };
 
         label = [
           {
-            text = ''cmd[update:30000] echo "<b><big> $(date +"%R") </big></b>"'';
+            monitor = "";
+            text = ''cmd[update:1000] LC_TIME=C date +"%-I:%M%p"'';
             color = text;
-            font_size = 110;
-            font_family = font;
-            shadow_passes = 3;
-            shadow_size = 3;
-            position = "0, -100";
+            font_size = 130;
+            font_family = "${font} Bold";
+            position = "0, 240";
             halign = "center";
-            valign = "top";
+            valign = "center";
           }
           {
             monitor = "";
-            text = ''cmd[update:43200000] echo "$(date +"%A, %d %B %Y")"'';
+            text = ''cmd[update:60000] date +"%A, %-d %B"'';
             color = text;
-            font_size = 18;
-            font_family = font;
-            position = "0, -300";
+            font_size = 28;
+            font_family = "${font} Bold";
+            position = "0, 105";
             halign = "center";
-            valign = "top";
+            valign = "center";
+          }
+          {
+            monitor = "";
+            text = "Wena, $USER";
+            color = text;
+            font_size = 24;
+            font_family = "${font} Bold";
+            position = "0, -130";
+            halign = "center";
+            valign = "center";
           }
         ];
 
         image = {
           monitor = "";
           path = "${self}/assets/images/avatar.png";
-          size = 125;
-          border_color = accent;
-          position = "0, -450";
+          size = 120;
+          rounding = -1;
+          border_size = 0;
+          position = "0, -20";
           halign = "center";
           valign = "center";
         };
 
         input-field = {
           monitor = "";
-          size = "300, 60";
-          outline_thickness = 4;
+          size = "250, 60";
+          outline_thickness = 2;
+          rounding = -1;
           dots_size = 0.2;
           dots_spacing = 0.4;
           dots_center = true;
-          outer_color = accent;
-          inner_color = surface;
+          outer_color = "rgba(00000000)";
+          inner_color = "rgba(ffffff1a)";
           font_color = text;
+          font_family = font;
           fade_on_empty = false;
-          placeholder_text = ''<span foreground="##$textAlpha"><i>󰌾  Logged in as </i><span foreground="##$accentAlpha">$USER</span></span>'';
+          placeholder_text = ''<span foreground="##${textAlpha}"><i>Contraseña (/~w~)/ ... </i></span>'';
           hide_input = false;
-          check_color = accent;
+          check_color = "rgb(cba6f7)";
           fail_color = "rgb(f38ba8)";
           fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
           capslock_color = "rgb(f9e2af)";
-          position = "0, -100";
+          position = "0, -225";
           halign = "center";
           valign = "center";
         };
