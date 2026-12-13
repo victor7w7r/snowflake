@@ -208,7 +208,6 @@
           #custom-keyboard-layout,
           #backlight,
           #network,
-
           #tray,
           #mode {
             padding: 6px 8px 6px;
@@ -221,7 +220,7 @@
           #clock {
             color: @sky;
             border-radius: 10px;
-            margin: 0 4x;
+            margin: 0 4px;
           }
 
           #tray {
