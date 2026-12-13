@@ -22,7 +22,7 @@
         drun-display-format = "{name}";
       };
 
-      theme = "${pkgs.writeText "tema.rasi" ''
+      theme = "${pkgs.writeText "tema.rasi" /* css */ ''
         * {
           bg: #1e1e2e;
           surface: #313244;

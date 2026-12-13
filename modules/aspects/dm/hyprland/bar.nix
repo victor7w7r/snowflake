@@ -28,7 +28,6 @@
 
           "custom/logo" = {
             "format" = "";
-            return-type = "json";
             "on-click" = "";
             "tooltip" = false;
           };
@@ -136,7 +135,7 @@
           */
 
         };
-        style = ''
+        style = /* css */ ''
           @define-color base   #24273a;
           @define-color mantle #1e2030;
           @define-color crust  #181926;
@@ -186,17 +185,16 @@
           }
 
           window#waybar {
-            border: none;
+            padding: 0;
             background-color: rgba(36, 39, 58, 0.85);
           }
 
           #custom-logo {
             background-color: @mauve;
             color: @base;
-            padding-right: 1.5em;
-            padding-left: 1em;
-            margin-left: 0;
-            border-radius: 0.5em;
+            margin: 8px 0 8px 10px;
+            padding: 0 1.5em 0 1em;
+            border-radius: 10px;
           }
 
           #clock,
