@@ -13,7 +13,7 @@
         settings.mainBar = {
           position = "top";
           layer = "top";
-          height = 9;
+          height = 8;
           margin = "0 0 0 0";
 
           modules-left = [
@@ -208,11 +208,12 @@
           #custom-keyboard-layout,
           #backlight,
           #network,
-          #pulseaudio,
+
+          #tray,
           #mode {
-            padding: 5px 8px;
+            padding: 6px 8px 6px;
             border-style: solid;
-            background-color:@surface0;
+            background-color :@surface0;
             opacity: 1;
             margin: 4px 0;
           }
@@ -220,6 +221,7 @@
           #clock {
             color: @sky;
             border-radius: 10px;
+            margin: 0 4x;
           }
 
           #tray {
