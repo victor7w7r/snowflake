@@ -35,7 +35,7 @@
             color = text;
             font_size = 28;
             font_family = "${font} Bold";
-            position = "0, 235";
+            position = "0, 250";
             halign = "center";
             valign = "center";
           }
@@ -53,7 +53,7 @@
             monitor = "";
             text = "";
             color = text;
-            font_size = 36;
+            font_size = 48;
             font_family = font;
             position = "-90, 40";
             halign = "center";
@@ -64,7 +64,7 @@
             monitor = "";
             text = "";
             color = text;
-            font_size = 36;
+            font_size = 48;
             font_family = font;
             position = "0, 40";
             halign = "center";
@@ -75,7 +75,7 @@
             monitor = "";
             text = "";
             color = text;
-            font_size = 36;
+            font_size = 48;
             font_family = font;
             position = "90, 40";
             halign = "center";
@@ -114,7 +114,7 @@
           fail_color = "rgb(f38ba8)";
           fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
           capslock_color = "rgb(f9e2af)";
-          position = "0, -225";
+          position = "0, -205";
           halign = "center";
           valign = "center";
         };
