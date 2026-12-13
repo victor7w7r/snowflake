@@ -28,8 +28,7 @@
           system.nixos.tags = [ "sd-card" ];
           system.build.image = config.system.build.sdImage;
           system.build.sdImage = pkgs.stdenv.mkDerivation {
-            name =
-              "nixos-image-${config.system.nixos.label}-" + "${host.name}-${pkgs.stdenv.hostPlatform.system}";
+            name = "nixos-image-${config.system.nixos.label}-" + "${host.name}-${pkgs.stdenv.hostPlatform.system}";
             nativeBuildInputs = with pkgs; [
               btrfs-progs
               dosfstools
@@ -48,7 +47,7 @@
               with sdcard.lib;
               (pkgs.buildPackages.closureInfo { rootPaths = [ config.system.build.toplevel ]; })
               |> (closureInfo: ''
-                ${(image pkgs bootSize nextPartSize nextPartName isEntireDisk)}
+                ${(image bootSize nextPartSize nextPartName isEntireDisk)}
                 ${
                   (firmware (
                     lib.optionalString isExtlinux ''
@@ -60,9 +59,7 @@
                 }
                 ${lib.optionalString (!isEntireDisk) (persist persistLabel)}
                 ${(store closureInfo isHDD storeLabel isEntireDisk)}
-                ${lib.optionalString (
-                  !isEntireDisk
-                ) "zstd -T$NIX_BUILD_CORES --rm boot.img && cp -a ./boot.img.zst $out/"}
+                ${lib.optionalString (!isEntireDisk) "zstd -T$NIX_BUILD_CORES --rm boot.img && cp -a ./boot.img.zst $out/"}
               '');
           };
         };

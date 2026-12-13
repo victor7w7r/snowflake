@@ -1,5 +1,5 @@
 { inputs, python3 }:
-python3.pkgs.buildPythonApplication (attrs: {
+python3.pkgs.buildPythonApplication {
   pname = "elia";
   version = "main";
   pyproject = true;
@@ -30,4 +30,4 @@ python3.pkgs.buildPythonApplication (attrs: {
     tree-sitter
     xdg-base-dirs
   ];
-})
+}

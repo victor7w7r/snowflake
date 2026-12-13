@@ -1,6 +1,5 @@
 {
   cache-stdenv,
-  inputs,
   pkgs,
 }:
 cache-stdenv.mkDerivation (attrs: {

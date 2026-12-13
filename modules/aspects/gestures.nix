@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   flake-file.inputs.gestures.url = "github:ferstar/gestures";
 
@@ -14,8 +13,7 @@
           pkgs.ydotool
         ];
 
-        xdg.configFile."gestures.kdl".text =
-          ''swipe direction="any" fingers=3 mouse-up-delay=500 acceleration=10'';
+        xdg.configFile."gestures.kdl".text = ''swipe direction="any" fingers=3 mouse-up-delay=500 acceleration=10'';
 
         systemd.user.services = {
           ydotoold = {

@@ -8,7 +8,7 @@
         colors = pkgs.writeShellScript "colors-ext" tmux.ext.string.colors;
         network = pkgs.writeShellScript "network-ping" tmux.ext.string.network-ping;
         ram = pkgs.writeShellScript "ram-ext" tmux.ext.string.ram-ping;
-        cpu = pkgs.writeShellScript "cpu-ext" (tmux.ext.string.cpu-info pkgs);
+        cpu = pkgs.writeShellScript "cpu-ext" tmux.ext.string.cpu-info;
         battery = pkgs.writeShellScript "battery-ext" tmux.ext.string.battery;
         temp = pkgs.writeShellScript "temp-ext" tmux.ext.string.temp;
       in

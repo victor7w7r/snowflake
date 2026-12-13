@@ -1,5 +1,5 @@
 { inputs, pkgs }:
-pkgs.stdenv.mkDerivation (attrs: {
+pkgs.stdenv.mkDerivation {
   pname = "fortune-anti-jokes";
   version = "latest";
   src = inputs.fortune-anti-jokes;
@@ -9,4 +9,4 @@ pkgs.stdenv.mkDerivation (attrs: {
     install -dm755 -- "$out/share/games/fortunes"
     install -m644 -- anti-jokes anti-jokes.dat "$out/share/games/fortunes"
   '';
-})
+}

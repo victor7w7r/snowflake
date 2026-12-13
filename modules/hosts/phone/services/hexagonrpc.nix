@@ -3,10 +3,10 @@
     { pkgs, self', ... }:
     (
       {
-        class ? "sdsp",
+        #class ? "sdsp",
         description ? "SDSP",
-        command ? "-d sdsp -s",
-        route ? "${inputs.oneplus}/usr/share/qcom/sdm845/OnePlus/oneplus6",
+        # command ? "-d sdsp -s",
+        # route ? "${inputs.oneplus}/usr/share/qcom/sdm845/OnePlus/oneplus6",
       }:
       {
         description = "Hexagonrpcd ${description}";

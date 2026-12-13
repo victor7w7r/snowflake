@@ -5,8 +5,7 @@
   ...
 }:
 {
-  perSystem =
-    { pkgs, ... }: kernel.lib.package-gen pkgs "phone" "aarch64-linux" pkgs.stdenv.hostPlatform.system;
+  perSystem = { pkgs, ... }: kernel.lib.package-gen pkgs "phone" "aarch64-linux" pkgs.stdenv.hostPlatform.system;
 
   kernel.lib.sdm845 =
     pkgs:
@@ -54,7 +53,7 @@
         cachyos.latest.inline
         ++ cachyos.latest.std
         ++ (tachyon.common { source = inputs.tachyon-patches-latest; })
-        ++ (tachyon.latest { isPhone = true; })
+        ++ (tachyon.latest { })
         ++ (bunker.common { isLts = false; })
         ++ (bunker.latest { })
         ++ [ "${self}/modules/kernel/patches/files/oneplus-wcn3990-no-swctrl.patch" ];

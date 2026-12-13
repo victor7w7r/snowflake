@@ -2,7 +2,6 @@
   lib,
   pkgs,
   repair-usb-disc,
-  inputs,
   cache-stdenv,
 }:
 cache-stdenv.mkDerivation {

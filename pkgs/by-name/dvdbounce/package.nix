@@ -3,7 +3,7 @@
   inputs,
   pkgs,
 }:
-cache-stdenv.mkDerivation (attrs: {
+cache-stdenv.mkDerivation {
   pname = "dvdbounce";
   version = "latest";
 
@@ -35,4 +35,4 @@ cache-stdenv.mkDerivation (attrs: {
     cp dvdbounce $out/bin/ || cp bin/dvdbounce $out/bin/
     cp -r ../resources $out/bin/
   '';
-})
+}

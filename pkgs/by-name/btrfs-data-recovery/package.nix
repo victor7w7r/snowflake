@@ -1,4 +1,4 @@
-{ pkgs, inputs }:
+{ pkgs }:
 pkgs.stdenvNoCC.mkDerivation {
   pname = "btrfs-data-recovery";
   version = "latest";

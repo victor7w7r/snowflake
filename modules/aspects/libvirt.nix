@@ -62,7 +62,7 @@
                 ];
               }).overrideAttrs
                 (
-                  final: prev: {
+                  _: __: {
                     version = inputs'.nixpkgs-qemu9.legacyPackages.qemu_full.version;
                     src = inputs'.nixpkgs-qemu9.legacyPackages.qemu_full.src;
                     patches =

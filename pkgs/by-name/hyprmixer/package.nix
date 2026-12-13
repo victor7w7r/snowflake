@@ -1,4 +1,4 @@
-{ inputs, pkgs }:
+{ pkgs }:
 pkgs.appimageTools.wrapType2 {
   pname = "hyprmixer";
   version = "latest";

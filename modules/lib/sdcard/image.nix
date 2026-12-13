@@ -1,5 +1,5 @@
 { lib, ... }: {
-  sdcard.lib.image = pkgs: bootSize: nextPartSize: nextPartName: isEntireDisk: ''
+  sdcard.lib.image = bootSize: nextPartSize: nextPartName: isEntireDisk: ''
     mkdir -p $out
 
     echo "Creating sdcard partition map..."

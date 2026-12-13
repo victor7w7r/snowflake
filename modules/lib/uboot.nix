@@ -40,7 +40,7 @@
 
     rock5b =
       pkgs:
-      pkgs.ubootRock5ModelB.overrideAttrs (oldAttrs: {
+      pkgs.ubootRock5ModelB.overrideAttrs {
         extraConfig = ''
           CONFIG_AUTOBOOT=y
           CONFIG_AUTOBOOT_KEYED=n
@@ -61,7 +61,7 @@
           CONFIG_USB_STORAGE=y
           CONFIG_USE_BOOTCOMMAND=y
         '';
-      });
+      };
 
     menu-config =
       pkgs: uboot:
@@ -114,14 +114,10 @@
 
   perSystem = { pkgs, ... }: {
     devShells = {
-      opizero2w-menu-config = uboot.menu-config pkgs.pkgsCross.aarch64-multiplatform (
-        uboot.opizero2w pkgs
-      );
+      opizero2w-menu-config = uboot.menu-config pkgs.pkgsCross.aarch64-multiplatform (uboot.opizero2w pkgs);
       rock5b-menu-config = uboot.menu-config pkgs.pkgsCross.aarch64-multiplatform (uboot.rock5b pkgs);
       fajita-menu-config = uboot.menu-config pkgs.pkgsCross.aarch64-multiplatform (uboot.fajita pkgs);
-      enchilada-menu-config = uboot.menu-config pkgs.pkgsCross.aarch64-multiplatform (
-        uboot.enchilada pkgs
-      );
+      enchilada-menu-config = uboot.menu-config pkgs.pkgsCross.aarch64-multiplatform (uboot.enchilada pkgs);
     };
 
     packages = {

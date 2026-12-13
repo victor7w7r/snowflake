@@ -1,9 +1,4 @@
-{
-  inputs,
-  kernel,
-  lib,
-  ...
-}:
+{ inputs, kernel, ... }:
 {
   flake-file.inputs =
     "https://git.staropensource.de/StarOpenSource/Linux-Tachyon/archive"
@@ -56,9 +51,7 @@
       ++ kernel.patches.tachyon.common { inherit source; };
 
     latest =
-      {
-        isPhone ? false,
-      }:
+      { }:
       map (patch: "${inputs.tachyon-patches-latest}/patches/${patch}.patch") [
         "0001-dma-buf-sync_file-Speed-up-ioctl-by-omitting-debug-n"
         "0001-kernfs-Avoid-dynamic-memory-allocation-for-small-wri"
