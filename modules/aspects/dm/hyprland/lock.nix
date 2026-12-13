@@ -49,6 +49,39 @@
             halign = "center";
             valign = "center";
           }
+          {
+            monitor = "";
+            text = "";
+            color = text;
+            font_size = 24;
+            font_family = font;
+            position = "-90, 40";
+            halign = "center";
+            valign = "bottom";
+            onclick = "systemctl suspend";
+          }
+          {
+            monitor = "";
+            text = "";
+            color = text;
+            font_size = 24;
+            font_family = font;
+            position = "0, 40";
+            halign = "center";
+            valign = "bottom";
+            onclick = "systemctl reboot";
+          }
+          {
+            monitor = "";
+            text = "";
+            color = text;
+            font_size = 24;
+            font_family = font;
+            position = "90, 40";
+            halign = "center";
+            valign = "bottom";
+            onclick = "systemctl poweroff";
+          }
         ];
 
         image = {
