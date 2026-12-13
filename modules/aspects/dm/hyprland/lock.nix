@@ -35,7 +35,7 @@
             color = text;
             font_size = 28;
             font_family = "${font} Bold";
-            position = "0, 250";
+            position = "0, 220";
             halign = "center";
             valign = "center";
           }
@@ -108,7 +108,7 @@
           font_color = text;
           font_family = font;
           fade_on_empty = false;
-          placeholder_text = ''<span foreground="##${textAlpha}"><i>Contraseña (/~w~)/ ... </i></span>'';
+          placeholder_text = ''<span foreground="##${textAlpha}"><i> Contraseña (/~w~)/ ... </i></span>'';
           hide_input = false;
           check_color = "rgb(cba6f7)";
           fail_color = "rgb(f38ba8)";
