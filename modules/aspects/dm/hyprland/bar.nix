@@ -59,22 +59,26 @@
           };
 
           "hyprland/language" = {
-            format = "{}";
+            format = "  {}";
             format-en = "US";
             format-es = "ES";
             on-click = "hyprctl switchxkblayout all next";
           };
 
           pulseaudio = {
-            format = "<span size='large'>{icon}</span>  {volume}%";
-            format-bluetooth = "{volume}% <span size='large'>{icon}</span>  {format_source}";
-            format-bluetooth-muted = "<span size='large'>ﱝ{icon}</span>  {format_source}";
-            format-muted = "<span size='large'>ﱝ</span>";
-            format-source = "{volume}% <span size='medium'></span>";
-            format-source-muted = "<span size='medium'></span>";
+            format = "<span size='14pt'>{icon}</span>  {volume}%";
+            format-bluetooth = "<span size='14pt'>{icon} 󰂯</span>  {volume}%  {format_source}";
+            format-bluetooth-muted = "<span size='14pt'>󰝟 󰂯</span>  {format_source}";
+            format-muted = "<span size='14pt'>󰝟</span>";
+            format-source = "{volume}% <span size='14pt'>󰍬</span>";
+            format-source-muted = "<span size='14pt'>󰍭</span>";
             format-icons = {
-              headphones = "";
-              default = [ "" ];
+              headphone = "󰋋";
+              default = [
+                "󰕿"
+                "󰖀"
+                "󰕾"
+              ];
             };
             scroll-step = 1;
             on-click = "pavucontrol";
@@ -122,15 +126,13 @@
 
           "custom/play" = {
             exec = "${pkgs.writeShellScript "waybar-play" ''
-              ${pkgs.playerctl}/bin/playerctl --follow status 2>/dev/null |
-              while read -r status; do
-                if [ "$status" = "Playing" ]; then
-                  printf '󰏤\n'
-                else
-                  printf '󰐊\n'
-                fi
-              done
+              if [ "$(${pkgs.playerctl}/bin/playerctl status 2>/dev/null)" = "Playing" ]; then
+                echo '󰏤'
+              else
+                echo '󰐊'
+              fi
             ''}";
+            interval = 1;
             format = "{}";
             on-click = "${pkgs.playerctl}/bin/playerctl play-pause";
             tooltip = false;
@@ -195,17 +197,23 @@
               warning = 20;
               critical = 10;
             };
-            format = "{icon} {capacity: >3}%";
-            format-charging = " {capacity}%";
-            format-plugged = "{capacity}%";
-            format-alt = "{time} {icon}";
-            format-full = " {capacity}%";
+            format = "<span size='14pt'>{icon}</span>  {capacity}%";
+            format-charging = "<span size='14pt'>󰂄</span>  {capacity}%";
+            format-plugged = "<span size='14pt'>󰚥</span>  {capacity}%";
+            format-full = "<span size='14pt'>󰁹</span>  {capacity}%";
+            format-alt = "<span size='14pt'>{icon}</span>  {time}";
             format-icons = [
-              ""
-              ""
-              ""
-              ""
-              ""
+              "󰂎"
+              "󰁺"
+              "󰁻"
+              "󰁼"
+              "󰁽"
+              "󰁾"
+              "󰁿"
+              "󰂀"
+              "󰂁"
+              "󰂂"
+              "󰁹"
             ];
           };
 
@@ -285,7 +293,8 @@
           #custom-logo {
             background-color: @mauve;
             color: @base;
-            margin: 0; 
+            font-size: 8px;
+            margin: 0;
             padding: 0 1.5em 0 1em;
             border-radius: 0 8px 8px 0;
           }
