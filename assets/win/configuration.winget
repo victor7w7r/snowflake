@@ -75,6 +75,8 @@ resources:
       id: maharmstone.btrfs
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install WinBtrfs
   - type: Microsoft.WinGet/Package
     name: ExplorerPatcher
@@ -82,6 +84,8 @@ resources:
       id: valinet.ExplorerPatcher
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install ExplorerPatcher
   # Config
   - type: Microsoft.Windows/Registry
@@ -388,6 +392,20 @@ resources:
         DWord: 0
     metadata:
       description: Always show smaller taskbar buttons
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: ImportExplorerPatcherSettings
+    dependsOn:
+      - ExplorerPatcher
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": >-
+          reg.exe import "$env:USERPROFILE\Downloads\snowflake\assets\win\explorerpatcher.reg"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Stop-Process -Name explorer -Force
+        treatAsArray: true
+    metadata:
+      description: Import ExplorerPatcher settings and restart Explorer
   # Hooks
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: RestartExplorer
