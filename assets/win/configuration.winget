@@ -62,7 +62,13 @@ resources:
       source: winget
     metadata:
       description: Install EarTrumpet
-  # Drivers
+  # - type: Microsoft.WinGet/Package
+  #  name: OpenZfs
+  #  properties:
+  #    id: OpenZFS.OpenZFS
+  #    source: winget
+  #  metadata:
+  #    description: Install OpenZfs
   - type: Microsoft.WinGet/Package
     name: WinBtrfs
     properties:
@@ -70,13 +76,6 @@ resources:
       source: winget
     metadata:
       description: Install WinBtrfs
-  - type: Microsoft.WinGet/Package
-    name: OpenZfs
-    properties:
-      id: OpenZFS.OpenZFS
-      source: winget
-    metadata:
-      description: Install OpenZfs
   # Config
   - type: Microsoft.Windows/Registry
     name: ShowExtensions
@@ -292,3 +291,83 @@ resources:
         DWord: 1
     metadata:
       description: Show encrypted or compressed NTFS files in color
+  - type: Microsoft.Windows/Registry
+    name: ControlPanelAllItems
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel
+      valueName: StartupPage
+      valueData:
+        DWord: 1
+    metadata:
+      description: Open Control Panel in icon view
+  - type: Microsoft.Windows/Registry
+    name: ControlPanelLargeIcons
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel
+      valueName: AllItemsIconView
+      valueData:
+        DWord: 0
+    metadata:
+      description: Use large icons in Control Panel
+  - type: Microsoft.Windows/Registry
+    name: DisablePointerPrecision
+    properties:
+      keyPath: HKCU\Control Panel\Mouse
+      valueName: MouseSpeed
+      valueData:
+        String: '0'
+    metadata:
+      description: Disable enhance pointer precision
+  - type: Microsoft.Windows/Registry
+    name: MouseThreshold1
+    properties:
+      keyPath: HKCU\Control Panel\Mouse
+      valueName: MouseThreshold1
+      valueData:
+        String: '0'
+    metadata:
+      description: Set first mouse acceleration threshold to zero
+  - type: Microsoft.Windows/Registry
+    name: MouseThreshold2
+    properties:
+      keyPath: HKCU\Control Panel\Mouse
+      valueName: MouseThreshold2
+      valueData:
+        String: '0'
+    metadata:
+      description: Set second mouse acceleration threshold to zero
+  - type: Microsoft.Windows/Registry
+    name: ControlPanelDesktopIcon
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel
+      valueName: '{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}'
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show the Control Panel icon on the desktop
+  - type: Microsoft.Windows/Registry
+    name: DisableDesktopAutoArrange
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\Shell\Bags\1\Desktop
+      valueName: FFlags
+      valueData:
+        DWord: 1075839524
+    metadata:
+      description: Disable auto arrange and keep align to grid
+  # Hooks
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: RestartExplorer
+    dependsOn:
+      - ControlPanelAllItems
+      - ControlPanelLargeIcons
+      - ControlPanelDesktopIcon
+      - DisableDesktopAutoArrange
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Stop-Process -Name explorer -Force
+        treatAsArray: true
+    metadata:
+      description: Restart Explorer to apply changes
