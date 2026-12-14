@@ -164,3 +164,109 @@ resources:
         String: '0'
     metadata:
       description: No font smoothing
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: IndexC
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": >-
+          $ErrorActionPreference = 'Stop'; Get-CimInstance Win32_Volume -Filter "DriveLetter='C:'" | Set-CimInstance -Property @{ IndexingEnabled = $false }
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable indexing in C disk
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: ResetFolderViews
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": >-
+          $shell = 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell'; Remove-Item "$shell\Bags", "$shell\BagMRU" -Recurse -Force -ErrorAction SilentlyContinue; exit 0
+        treatAsArray: true
+    metadata:
+      description: Reset saved folder views
+  - type: Microsoft.Windows/Registry
+    name: GenericFolderTemplate
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: FolderType
+      valueData:
+        String: NotSpecified
+    metadata:
+      description: Use the generic template for all folders
+  - type: Microsoft.Windows/Registry
+    name: LargeIconsViewMode
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: LogicalViewMode
+      valueData:
+        DWord: 3
+    metadata:
+      description: Set the default view to icons
+  - type: Microsoft.Windows/Registry
+    name: LargeIconsMode
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: Mode
+      valueData:
+        DWord: 1
+    metadata:
+      description: Set the folder mode to icons
+  - type: Microsoft.Windows/Registry
+    name: LargeIconsSize
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: IconSize
+      valueData:
+        DWord: 96
+    metadata:
+      description: Set the icon size to large (96 px)
+  - type: Microsoft.Windows/Registry
+    name: ShowProtectedOSFiles
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ShowSuperHidden
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show protected operating system files
+  - type: Microsoft.Windows/Registry
+    name: ShowFolderMergeConflicts
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: HideMergeConflicts
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show folder merge conflicts
+  - type: Microsoft.Windows/Registry
+    name: ShowEmptyDrives
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: HideDrivesWithNoMedia
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show empty drives
+  - type: Microsoft.Windows/Registry
+    name: ColorCompressedEncryptedFiles
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ShowEncryptCompressedColor
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show encrypted or compressed NTFS files in color
