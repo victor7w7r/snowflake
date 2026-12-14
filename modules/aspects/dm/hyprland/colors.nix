@@ -35,6 +35,7 @@
       };
     in
     {
+      hex = name: "#${palette.${name}}";
       rgb = name: "rgb(${palette.${name}})";
       rgba = name: alpha: "rgba(${palette.${name}}${alpha})";
     };

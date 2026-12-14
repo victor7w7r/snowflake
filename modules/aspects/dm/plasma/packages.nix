@@ -68,7 +68,6 @@
               pkgs.krusader
               pkgs.okteta
               pkgs.onboard
-              pkgs.ulauncher
               sddm-kcm
             ])
             ++ (lib.optionals (!isHandheld && !isPhone) [
@@ -79,7 +78,6 @@
               pkgs.kdePackages.isoimagewriter
               pkgs.krename
               pkgs.kurve
-              pkgs.ulauncher
             ]);
         };
       };

@@ -18,6 +18,7 @@
             hl.exec_cmd("blueman-applet")
             hl.exec_cmd("hypridle")
             hl.exec_cmd("cliphist")
+            hl.exec_cmd("hyprsunset")
             hl.exec_cmd("waybar")
           end
         '')
