@@ -10,7 +10,21 @@
       ...
     }:
     {
-      systemd.services.libvirtd.environment.QEMU_TCG_THREAD = "multi";
+      systemd.services = {
+        libvirtd.environment.QEMU_TCG_THREAD = "multi";
+        libvirt-default-network = {
+          wantedBy = [ "multi-user.target" ];
+          requires = [ "libvirtd.service" ];
+          after = [ "libvirtd.service" ];
+          path = [ pkgs.libvirt ];
+          serviceConfig.Type = "oneshot";
+          script = ''
+            virsh -c qemu:///system net-autostart default
+            virsh -c qemu:///system net-list --name | grep -qx default \
+              || virsh -c qemu:///system net-start default
+          '';
+        };
+      };
 
       environment = {
         persistence."/nix/persist".directories = lib.mkAfter [

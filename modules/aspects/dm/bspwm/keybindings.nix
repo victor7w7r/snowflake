@@ -1,5 +1,5 @@
 {
-  den.aspects.bspwm.provides.to-users.homeManager = { config, pkgs, ... }: {
+  den.aspects.bspwm.provides.to-users.homeManager = { pkgs, ... }: {
     services.sxhkd = {
       enable = true;
       keybindings = {
@@ -10,8 +10,7 @@
         "super + r" = "rofi -show drun";
         "alt + Tab" = "rofi -show window";
         "super + shift + l" = "${pkgs.writeShellScript "powermenu" ''
-          rofi=${config.programs.rofi.finalPackage}/bin/rofi
-          option=$(printf '%s\n' "Cerrar sesión" "Reiniciar" "Apagar" | $rofi -dmenu -i -p "Sistema")
+          option=$(printf '%s\n' "Cerrar sesión" "Reiniciar" "Apagar" | rofi -dmenu -i -p "Sistema")
           case "$option" in
             "Cerrar sesión") ${pkgs.bspwm}/bin/bspc quit ;;
             "Reiniciar")     ${pkgs.systemd}/bin/systemctl reboot ;;
