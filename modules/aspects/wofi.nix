@@ -1,5 +1,5 @@
 {
-  den.aspects.hyprland.provides.to-users.homeManager = { pkgs, ... }: {
+  den.aspects.wofi.provides.to-users.homeManager = { pkgs, ... }: {
     home.packages = with pkgs; [
       wofi-emoji
       wofi-power-menu

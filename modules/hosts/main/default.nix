@@ -49,6 +49,7 @@
         #cockpit
         dev
         disks
+        dolphin
         #emacs
         emulation
         firewall
@@ -67,6 +68,7 @@
         virt
         tools
         waydroid
+        wofi
         #xr
         zed
       ];

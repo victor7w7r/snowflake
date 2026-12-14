@@ -35,12 +35,12 @@
           containers
           bluetooth
           dev
+          dolphin
           disks
           emulation
           firewall
           ide
           games
-          hyprland
           kitty
           libvirt
           remote
@@ -52,6 +52,7 @@
           virt
           tools
           waydroid
+          wofi
           zed
           #xr
         ];
