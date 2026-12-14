@@ -70,7 +70,7 @@ in
 
       button {
         color: ${c "text"};
-        background-color: ${c "563e7d"};
+        background-color: "#563e7d";
         outline-style: none;
         border: none;
         outline-style: none;
