@@ -18,13 +18,11 @@
       };
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    provides.to-users.homeManager = { lib, pkgs, ... }: {
       imports = with inputs; [ hyprdvd.homeManagerModules.default ];
 
       services = {
         cliphist.enable = true;
-        dunst.enable = false;
-        hypridle.enable = true;
         /*
           hyprdvd = {
             enable = true;
@@ -46,22 +44,36 @@
           };
         };
         hyprpolkitagent.enable = true;
-        hyprshell.enable = true;
-        hyprsunset.enable = true;
+        hyprsunset = {
+          enable = true;
+          settings.profile = [
+            {
+              time = "0:00";
+              temperature = 4300;
+            }
+          ];
+        };
         wl-clip-persist.enable = true;
       };
 
       systemd.user = {
         targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
-        services = {
-          hyprshell.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
-          dunst.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
-        };
-      };
-
-      programs = {
-        hyprshot.enable = true;
-        wlogout.enable = true;
+        services =
+          lib.genAttrs
+            [
+              "cliphist"
+              "cliphist-images"
+              "dunst"
+              "hypridle"
+              "hyprpaper"
+              "hyprpolkitagent"
+              "hyprsunset"
+              "swayosd"
+              "wl-clip-persist"
+            ]
+            (_: {
+              Unit.ConditionEnvironment = lib.mkForce "XDG_CURRENT_DESKTOP=Hyprland";
+            });
       };
 
       home.pointerCursor = {

@@ -16,6 +16,8 @@
           function()
             hl.exec_cmd("nm-applet")
             hl.exec_cmd("blueman-applet")
+            hl.exec_cmd("hypridle")
+            hl.exec_cmd("cliphist")
             hl.exec_cmd("waybar")
           end
         '')

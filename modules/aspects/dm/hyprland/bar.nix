@@ -293,8 +293,8 @@
           #custom-logo {
             background-color: @mauve;
             color: @base;
-            font-size: 15px;
-            margin-right: 8px;
+            font-size: 20px;
+            margin-right: 15px;
             padding: 0 0.75em 0 0.75em;
             border-radius: 0 8px 8px 0;
           }

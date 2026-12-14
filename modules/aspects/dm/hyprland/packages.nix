@@ -17,6 +17,7 @@
           hyprmixer
           hyprpicker
           hyprutils
+          hyprshot
           hyprviz
           slurp
           wl-freeze
