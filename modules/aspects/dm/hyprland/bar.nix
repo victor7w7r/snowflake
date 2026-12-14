@@ -295,7 +295,7 @@
             color: @base;
             font-size: 20px;
             margin-right: 10px;
-            padding: 0 0.50em 0 0.35em;
+            padding: 0 0.45em 0 0.45em;
             border-radius: 0 8px 8px 0;
           }
 
