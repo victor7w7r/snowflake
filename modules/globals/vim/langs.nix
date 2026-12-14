@@ -4,6 +4,7 @@
     nixos = { self', ... }: {
       programs.nixvim = {
         extraPackages = [ self'.packages.dbee ];
+        filetype.extension.winget = "yaml";
         lsp.servers = {
           kotlin_lsp = {
             enable = true;
