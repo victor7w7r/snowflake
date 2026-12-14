@@ -294,8 +294,8 @@
             background-color: @mauve;
             color: @base;
             font-size: 15px;
-            margin: 0;
-            padding: 0 1.5em 0 1em;
+            margin-right: 8px;
+            padding: 0 0.75em 0 0.75em;
             border-radius: 0 8px 8px 0;
           }
 
@@ -360,6 +360,7 @@
           #memory,
           #network,
           #temperature,
+          #battery,
           #pulseaudio {
             background: transparent;
             margin: 0;

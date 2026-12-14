@@ -49,7 +49,6 @@
         hyprshell.enable = true;
         hyprsunset.enable = true;
         wl-clip-persist.enable = true;
-        swayosd.enable = true;
       };
 
       systemd.user = {

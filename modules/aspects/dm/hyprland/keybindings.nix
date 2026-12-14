@@ -1,9 +1,10 @@
 {
   den.aspects.hyprland.provides.to-users.homeManager =
-    { lib, ... }:
+    { lib, pkgs, ... }:
     let
       mkLua = lib.generators.mkLuaInline;
       mod = "SUPER";
+      osd = "${pkgs.swayosd}/bin/swayosd-client";
       exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
       bind = key: action: {
         _args = [
@@ -74,29 +75,29 @@
           (bindOpts "${mod} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
           (bindOpts "${mod} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
 
-          (bindOpts "XF86AudioRaiseVolume" (exec "amixer set Master 5%+") { repeating = true; })
-          (bindOpts "XF86AudioLowerVolume" (exec "amixer set Master 5%-") { repeating = true; })
-          (bind "XF86AudioMute" (exec "amixer set Master toggle"))
-          (bind "XF86AudioPlay" (exec "playerctl play-pause"))
-          (bind "XF86AudioNext" (exec "playerctl next"))
-          (bind "XF86AudioPrev" (exec "playerctl previous"))
+          (bindOpts "XF86AudioRaiseVolume" (exec "${osd} --output-volume raise") {
+            repeating = true;
+            locked = true;
+          })
+          (bindOpts "XF86AudioLowerVolume" (exec "${osd} --output-volume lower") {
+            repeating = true;
+            locked = true;
+          })
+          (bindOpts "XF86AudioMute" (exec "${osd} --output-volume mute-toggle") { locked = true; })
+          (bindOpts "XF86AudioMicMute" (exec "${osd} --input-volume mute-toggle") { locked = true; })
 
-          (bindOpts "XF86MonBrightnessUp" (exec "brightnessctl set 5%+") {
+          (bindOpts "XF86MonBrightnessUp" (exec "${osd} --brightness raise") {
             repeating = true;
             locked = true;
           })
-          (bindOpts "XF86MonBrightnessDown" (exec "brightnessctl set 5%-") {
+          (bindOpts "XF86MonBrightnessDown" (exec "${osd} --brightness lower") {
             repeating = true;
             locked = true;
           })
-          (bindOpts "XF86AudioRaiseVolume" (exec "amixer set Master 5%+") {
-            repeating = true;
-            locked = true;
-          })
-          (bindOpts "XF86AudioLowerVolume" (exec "amixer set Master 5%-") {
-            repeating = true;
-            locked = true;
-          })
+
+          (bindOpts "XF86AudioPlay" (exec "${osd} --playerctl play-pause") { locked = true; })
+          (bindOpts "XF86AudioNext" (exec "${osd} --playerctl next") { locked = true; })
+          (bindOpts "XF86AudioPrev" (exec "${osd} --playerctl previous") { locked = true; })
         ]
         ++ workspaceBinds;
       };

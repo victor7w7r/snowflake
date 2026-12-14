@@ -38,20 +38,13 @@
         */
       ];
 
-      /*
-        workspace_rule = {
-          workspace = "1";
-          monitor = primaryMonitor;
-          default = true;
-        };
-      */
-
       config = {
         input = {
           accel_profile = "flat";
           follow_mouse = 1;
           kb_layout = "us,es";
           kb_variant = "intl";
+          kb_options = "grp:alt_shift_toggle";
           numlock_by_default = true;
           sensitivity = 0;
           touchpad.natural_scroll = false;
@@ -113,6 +106,8 @@
 
         layerrule = [
           "blur on, ignore_alpha 0.1, match:namespace waybar"
+          "blur on, ignore_alpha 0.2, match:namespace wofi"
+          "blur on, ignore_alpha 0.2, match:namespace swayosd"
         ];
       };
 
