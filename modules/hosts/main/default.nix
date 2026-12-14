@@ -74,6 +74,7 @@
       ];
       nixos =
         {
+          config,
           inputs',
           lib,
           pkgs,
@@ -94,24 +95,15 @@
 
           boot = {
             kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
-
+            kernelModules = [ "kvmfr" ];
             zfs = {
               package = pkgs.zfs_unstable;
               forceImportAll = false;
               forceImportRoot = true;
               requestEncryptionCredentials = false;
             };
-
             supportedFilesystems = lib.mkAfter [ "zfs" ];
-
-            kernelModules = [
-              #"kvmgt"
-              #"mdev"
-              #"vfio"
-              #"vfio_iommu_type1"
-              #"vfio_pci"
-            ];
-
+            extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
             kernelParams =
               /*
                 let
@@ -163,7 +155,6 @@
               tbtools
               thunderbolt
               winetricks
-
               pkgsi686Linux.glibc
               pkgsi686Linux.stdenv.cc.cc.lib
               pkgsi686Linux.gnutls
@@ -176,10 +167,20 @@
       provides.to-users.homeManager =
         { config, ... }:
         {
-          programs.looking-glass-client.enable = true;
-          home.file = {
-            "storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage";
+          programs.looking-glass-client = {
+            enable = true;
+            settings = {
+              input = {
+                rawMouse = "yes";
+                escapeKey = "KEY_RIGHTCTRL";
+              };
+              spice = {
+                enable = "yes";
+                captureOnStart = "yes";
+              };
+            };
           };
+          home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage";
         };
     };
   };

@@ -19,67 +19,48 @@
     };
   };
 
-  den.aspects.main.vm.nixos = { pkgs, ... }: {
-    imports = [ inputs.nixvirt.nixosModules.default ];
+  den.aspects.main.vm.nixos =
+    { lib, pkgs, ... }:
+    let
+      gpu = "d83c6dac-72a7-4e1b-b4ec-807f44c040e1";
+    in
+    {
+      imports = [ inputs.nixvirt.nixosModules.default ];
 
-    boot.extraModprobeConfig = ''
-      options kvm-intel nested=1
-      options kvm_intel emulate_invalid_guest_state=0
-      options vfio-pci ids=8086:3e9b,8086:a348
-      options kvmfr static_size_mb=32
-    '';
+      boot.extraModprobeConfig = ''
+        options kvm-intel nested=1
+        options kvmfr static_size_mb=32
+      '';
 
-    virtualisation = {
-      kvmgt.enable = true;
-      incus.ui.enable = false;
-      libvirt.connections."qemu:///system" = {
-        domains = [
-          {
-            definition = main-domains.lib.win { inherit pkgs; };
-            active = null;
-            restart = false;
-          }
-          {
-            definition = main-domains.lib.macos { };
-            active = null;
-            restart = false;
-          }
-        ];
+      services.udev.extraRules = ''SUBSYSTEM=="kvmfr", KERNEL=="kvmfr0", OWNER="qemu-libvirtd", GROUP="kvm", MODE="0660"'';
+      systemd.tmpfiles.rules = lib.mkAfter [
+        "d /var/lib/libvirt/roms 0755 libvirt-qemu kvm -"
+        "d /var/lib/libvirt/images 0755 libvirt-qemu kvm -"
+      ];
+
+      virtualisation = {
+        kvmgt = {
+          enable = true;
+          vgpus."i915-GVTg_V5_4".uuid = [ gpu ];
+        };
+        libvirt = {
+          enable = true;
+          swtpm.enable = true;
+          connections."qemu:///system".domains = [
+            {
+              definition = pkgs.writeText "win.xml" (main-domains.lib.win { inherit pkgs gpu; });
+              active = false;
+              restart = false;
+            }
+            /*
+              {
+                definition = pkgs.writeText "win.xml" (ain-domains.lib.macos {  });
+                active = null;
+                restart = false;
+              }
+            */
+          ];
+        };
       };
     };
-
-    systemd.tmpfiles.rules = [
-      "d /var/lib/libvirt/roms 0755 libvirt-qemu kvm -"
-      "d /var/lib/libvirt/images 0755 libvirt-qemu kvm -"
-
-      "w /sys/bus/pci/devices/0000:00:02.0/mdev_supported_types/i915-GVTg_V5_4/create - - - - 01234567-89ab-4cde-8f01-23456789abcd"
-    ];
-
-    security.pam.loginLimits = [
-      {
-        domain = "@kvm";
-        item = "memlock";
-        type = "soft";
-        value = "unlimited";
-      }
-      {
-        domain = "@kvm";
-        item = "memlock";
-        type = "hard";
-        value = "unlimited";
-      }
-      {
-        domain = "@libvirt";
-        item = "memlock";
-        type = "soft";
-        value = "unlimited";
-      }
-      {
-        domain = "@libvirt";
-        item = "memlock";
-        type = "hard";
-        value = "unlimited";
-      }
-    ];
-  };
 }

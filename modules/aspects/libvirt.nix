@@ -6,7 +6,6 @@
       inputs',
       lib,
       pkgs,
-      isX86,
       ...
     }:
     {
@@ -33,24 +32,21 @@
         ];
         sessionVariables.LIBVIRT_DEFAULT_URI = [ "qemu:///system" ];
 
-        systemPackages =
-          with pkgs;
-          [
-            bridge-utils
-            nemu
-            netcat-openbsd
-            OVMFFull
-            qemu-utils
-            usbkvm
-            virt-manager
-            virt-viewer
-            virtio-win
-            virtnbdbackup
-            virglrenderer
-            win-spice
-            x11_ssh_askpass
-          ]
-          ++ lib.optional isX86 winboat;
+        systemPackages = with pkgs; [
+          bridge-utils
+          nemu
+          netcat-openbsd
+          OVMFFull
+          qemu-utils
+          usbkvm
+          virt-manager
+          virt-viewer
+          virtio-win
+          virtnbdbackup
+          virglrenderer
+          win-spice
+          x11_ssh_askpass
+        ];
       };
 
       programs = {
@@ -100,6 +96,12 @@
               user = "victor7w7r"
               group = "users"
               max_queued = 1024
+              namespaces = []
+              cgroup_device_acl = [
+                "/dev/null", "/dev/full", "/dev/zero", "/dev/random",
+                "/dev/urandom", "/dev/ptmx", "/dev/kvm",
+                "/dev/userfaultfd", "/dev/kvmfr0"
+              ]
             '';
             runAsRoot = false;
             vhostUserPackages = with pkgs; [ virtiofsd ];

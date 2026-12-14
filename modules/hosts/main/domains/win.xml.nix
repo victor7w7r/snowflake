@@ -1,14 +1,14 @@
 { inputs, ... }: {
   main-domains.lib.win =
     {
-      uuidGpu ? "",
+      gpu,
       pkgs,
-      memory ? 16384,
+      memory ? 8192,
     }:
     let
-      memoryKiB = builtins.mul memory 1024;
+      memoryKiB = toString (memory * 1024);
     in
-    ''
+    /* xml */ ''
       <domain xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0" type="kvm">
         <name>Win</name>
         <uuid>4d76e36e-c632-43e0-83c0-dc9f36c2829f</uuid>
@@ -19,24 +19,27 @@
         </metadata>
         <memory unit="KiB">${memoryKiB}</memory>
         <currentMemory unit="KiB">${memoryKiB}</currentMemory>
-        <memoryBacking>
-          <source type="memfd"/>
-          <access mode="shared"/>
-        </memoryBacking>
-        <vcpu placement="static">6</vcpu>
+        <memoryBacking> <source type="memfd"/> <access mode="shared"/>  <!-- <hugepages/> --> </memoryBacking>
+        <vcpu placement="static">12</vcpu>
+        <iothreads>1</iothreads>
         <cputune>
-          <vcpupin vcpu="0" cpuset="0"/>
-          <vcpupin vcpu="1" cpuset="1"/>
-          <vcpupin vcpu="2" cpuset="2"/>
-          <vcpupin vcpu="3" cpuset="3"/>
-          <vcpupin vcpu="4" cpuset="4"/>
-          <vcpupin vcpu="5" cpuset="5"/>
+          <vcpupin vcpu='0' cpuset='0'/>
+          <vcpupin vcpu='1' cpuset='6'/>
+          <vcpupin vcpu='2' cpuset='1'/>
+          <vcpupin vcpu='3' cpuset='7'/>
+          <vcpupin vcpu='4' cpuset='2'/>
+          <vcpupin vcpu='5' cpuset='8'/>
+          <vcpupin vcpu='6' cpuset='3'/>
+          <vcpupin vcpu='7' cpuset='9'/>
+          <vcpupin vcpu='8' cpuset='4'/>
+          <vcpupin vcpu='9' cpuset='10'/>
+          <vcpupin vcpu='10' cpuset='5'/>
+          <vcpupin vcpu='11' cpuset='11'/>
         </cputune>
         <os>
-          <type arch="x86_64" machine="pc-q35-10.1">hvm</type>
+          <type arch="x86_64" machine="pc-q35-9.0">hvm</type>
           <loader readonly='yes' type='pflash'>${pkgs.OVMFFull.fd}/FV/OVMF_CODE.ms.fd</loader>
           <nvram template='${pkgs.OVMFFull.fd}/FV/OVMF_VARS.ms.fd'>/var/lib/libvirt/qemu/nvram/win11-4_VARS.fd</nvram>
-          <boot dev="hd"/>
           <bootmenu enable="no"/>
         </os>
         <features>
@@ -48,24 +51,22 @@
             <spinlocks state="on" retries="8191"/>
             <vpindex state="on"/>
             <synic state="on"/>
-            <stimer state="on">
-              <direct state="on"/>
-            </stimer>
+            <stimer state="on"> <direct state="on"/> </stimer>
             <reset state="on"/>
             <frequencies state="on"/>
             <reenlightenment state="on"/>
+            <evmcs state="on"/>
             <tlbflush state="on"/>
             <ipi state="on"/>
           </hyperv>
-          <kvm>
-            <hidden state="on"/>
-          </kvm>
+          <kvm> <hidden state="on"/> </kvm>
           <vmport state="off"/>
           <smm state="on"/>
           <ioapic driver="kvm"/>
         </features>
-        <cpu mode="host-passthrough" check="partial" migratable="on">
-          <feature policy="disable" name="hypervisor"/>
+        <cpu mode='host-passthrough' check='none' migratable='off'>
+          <topology sockets='1' dies='1' cores='6' threads='2'/>
+          <cache mode='passthrough'/>
           <feature policy="require" name="vmx"/>
         </cpu>
         <clock offset="localtime">
@@ -78,19 +79,30 @@
         <on_poweroff>destroy</on_poweroff>
         <on_reboot>restart</on_reboot>
         <on_crash>destroy</on_crash>
-        <pm>
-          <suspend-to-mem enabled="no"/>
-          <suspend-to-disk enabled="no"/>
-        </pm>
+        <pm> <suspend-to-mem enabled="no"/> <suspend-to-disk enabled="no"/> </pm>
         <devices>
-          <emulator>/usr/bin/qemu-system-x86_64</emulator>
-          <disk type="file" device="disk">
-            <driver name="qemu" type="qcow2" discard="unmap"/>
-            <source file="/var/lib/libvirt/images/winvm.qcow2"/>
-            <target dev="vda" bus="virtio"/>
-            <address type="pci" domain="0x0000" bus="0x01" slot="0x00" function="0x0"/>
-          </disk>
-          <controller type="pci" index="0" model="pcie-root"/>
+        <emulator>/run/current-system/sw/bin/qemu-system-x86_64</emulator>
+        <disk type="file" device="cdrom">
+          <driver name="qemu" type="raw"/>
+          <target dev="sda" bus="sata"/>
+          <readonly/>
+          <address type="drive" controller="0" bus="0" target="0" unit="0"/>
+        </disk>
+        <disk type="block" device="disk">
+          <driver name="qemu" type="raw" cache="none" io="native" discard="unmap" iothread="1" queues="4"/>
+          <source dev="/dev/disk/by-id/nvme-APPLE_SSD_AP0512M_H280386002HJRT9CE"/>
+          <blockio logical_block_size="4096" physical_block_size="4096"/>
+          <target dev="vda" bus="virtio"/>
+          <boot order="1"/>
+        </disk>
+        <disk type="file" device="disk">
+          <driver name="qemu" type="qcow2" discard="unmap"/>
+          <source file="/var/lib/libvirt/images/Win.qcow2" index="1"/>
+          <backingStore/>
+          <target dev="vdb" bus="virtio"/>
+          <alias name="virtio-disk1"/>
+        </disk>
+        <controller type="pci" index="0" model="pcie-root"/>
           <controller type="pci" index="1" model="pcie-root-port">
             <model name="pcie-root-port"/>
             <target chassis="1" port="0x1"/>
@@ -153,6 +165,7 @@
           </filesystem>
           <interface type="network">
             <mac address="52:54:00:81:ff:44"/>
+            <driver name="vhost" queues="4"/>
             <source network="default"/>
             <model type="virtio"/>
             <address type="pci" domain="0x0000" bus="0x05" slot="0x00" function="0x0"/>
@@ -179,8 +192,6 @@
           <input type="keyboard" bus="virtio">
             <address type="pci" domain="0x0000" bus="0x07" slot="0x00" function="0x0"/>
           </input>
-          <input type="mouse" bus="ps2"/>
-          <input type="keyboard" bus="ps2"/>
           <tpm model="tpm-crb">
             <backend type="emulator" version="2.0">
               <profile name="default-v1"/>
@@ -201,7 +212,7 @@
           </video>
           <hostdev mode="subsystem" type="mdev" managed="no" model="vfio-pci" display="off">
             <source>
-              <address uuid="${uuidGpu}"/>
+              <address uuid="${gpu}"/>
             </source>
             <address type="pci" domain="0x0000" bus="0x08" slot="0x00" function="0x0"/>
           </hostdev>
