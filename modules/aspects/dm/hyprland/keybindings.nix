@@ -39,7 +39,7 @@
           (bind "${mod} + Y" (exec "kitty -e yazi"))
           (bind "${mod} + T" (exec "kitty"))
           (bind "${mod} + R" (exec "wofi --show drun"))
-          (bind "${mod} + SHIFT + L" (exec "wlogout"))
+          (bind "${mod} + SHIFT + L" (exec "wlogout-menu"))
 
           (bind "${mod} + Q" "hl.dsp.window.close()")
           (bind "${mod} + SHIFT + Q" "hl.dsp.window.kill()")

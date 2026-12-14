@@ -184,7 +184,7 @@
           network = {
             format-wifi = " {essid} ({signalStrength}%)";
             format-ethernet = "<span size='large'></span>";
-            format-linked = " (No IP) ";
+            format-linked = " (No IP)";
             format-disconnected = "";
             on-click = "nm-connection-editor";
             interval = 1;
@@ -295,7 +295,7 @@
             color: @base;
             font-size: 20px;
             margin-right: 10px;
-            padding: 0 0.50em 0 0.75em;
+            padding: 0 0.50em 0 0.35em;
             border-radius: 0 8px 8px 0;
           }
 

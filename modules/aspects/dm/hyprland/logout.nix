@@ -65,7 +65,7 @@ in
       }
 
       window {
-        background-color: alpha(${c "crust"}, 0.75);
+        background-color: alpha(${c "crust"}, 0.6);
       }
 
       button {
@@ -73,43 +73,33 @@ in
         background-color: ${c "mauve"};
         outline-style: none;
         border: none;
+        outline-style: none;
         border-radius: 0;
         box-shadow: none;
         text-shadow: none;
         background-repeat: no-repeat;
         background-position: center;
         background-size: 20%;
-        margin: 200px 0;
+        margin: 54px 0;
         transition: all 0.3s cubic-bezier(.55, 0.0, .28, 1.682);
       }
 
       button:focus {
         background-color: ${c "surface0"};
-        background-size: 30%;
       }
 
       button:hover {
         background-color: ${c "surface1"};
-        background-size: 40%;
+        background-size: 30%;
         border-radius: 30px;
-        margin: 170px 0;
+        margin: 0;
       }
 
       ${icons}
 
-      #lock {
-        border-radius: 20px 0 0 20px;
-        margin-left: 200px;
-      }
-
-      #reboot {
-        border-radius: 0 20px 20px 0;
-        margin-right: 200px;
-      }
-
-      #lock:hover, #reboot:hover {
-        border-radius: 30px;
-      }
+      #lock { border-radius: 50px 0 0 50px; }
+      #reboot { border-radius: 0 50px 50px 0; }
+      #lock:hover, #reboot:hover { border-radius: 50px; }
     '';
   };
 }
