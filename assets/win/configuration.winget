@@ -28,6 +28,13 @@ resources:
     metadata:
       description: Install PowerShell 7
   - type: Microsoft.WinGet/Package
+    name: WezTerm
+    properties:
+      id: wez.wezterm
+      source: winget
+    metadata:
+      description: Install WezTerm
+  - type: Microsoft.WinGet/Package
     name: SevenZip
     properties:
       id: 7zip.7zip
@@ -560,6 +567,48 @@ resources:
       winget:
         securityContext: elevated
       description: Disable System Protection on drive C
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: TaskbarPins
+    dependsOn:
+      - Zen
+      - WezTerm
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $apps = Get-StartApps
+          $zen = ($apps | Where-Object Name -like 'Zen*' | Select-Object -First 1).AppID
+          $wez = ($apps | Where-Object Name -eq 'WezTerm' | Select-Object -First 1).AppID
+          if (-not $zen -or -not $wez) { throw 'Zen or WezTerm not found' }
+          $pins = ('Microsoft.Windows.Explorer', $zen, $wez | ForEach-Object { "<taskbar:DesktopApp DesktopApplicationID='$_'/>" }) -join ''
+          $xml = "<LayoutModificationTemplate xmlns='http://schemas.microsoft.com/Start/2014/LayoutModification' xmlns:defaultlayout='http://schemas.microsoft.com/Start/2014/FullDefaultLayout' xmlns:taskbar='http://schemas.microsoft.com/Start/2014/TaskbarLayout' Version='1'><CustomTaskbarLayoutCollection PinListPlacement='Replace'><defaultlayout:TaskbarLayout><taskbar:TaskbarPinList>$pins</taskbar:TaskbarPinList></defaultlayout:TaskbarLayout></CustomTaskbarLayoutCollection></LayoutModificationTemplate>"
+          $file = "$env:ProgramData\TaskbarLayout.xml"
+          Set-Content -Path $file -Value $xml -Encoding UTF8
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer'
+          if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+          Set-ItemProperty -Path $key -Name StartLayoutFile -Value $file -Type ExpandString
+          Set-ItemProperty -Path $key -Name LockedStartLayout -Value 1 -Type DWord
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Pin only Explorer, Zen Browser and WezTerm to the taskbar
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: DefaultBrowserSettings
+    dependsOn:
+      - Zen
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Start-Process 'ms-settings:defaultapps'
+        treatAsArray: true
+    metadata:
+      description: Open Default Apps to set Zen Browser as default
   # Hooks
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: RestartExplorer
