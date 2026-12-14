@@ -35,12 +35,26 @@ resources:
     metadata:
       description: Install 7-Zip
   - type: Microsoft.WinGet/Package
+    name: SevenZip
+    properties:
+      id: 7zip.7zip
+      source: winget
+    metadata:
+      description: Install 7zip
+  - type: Microsoft.WinGet/Package
     name: GSudo
     properties:
       id: gerardog.gsudo
       source: winget
     metadata:
-      description: Install gsudo
+      description: Install GSudo
+  - type: Microsoft.WinGet/Package
+    name: Zen
+    properties:
+      id: Zen-Team.Zen-Browser
+      source: winget
+    metadata:
+      description: Install Zen
   - type: Microsoft.WinGet/Package
     name: NeoCowsay
     properties:
@@ -406,6 +420,153 @@ resources:
         treatAsArray: true
     metadata:
       description: Import ExplorerPatcher settings and restart Explorer
+  - type: Microsoft.Windows/Registry
+    name: ManualAccentColor
+    properties:
+      keyPath: HKCU\Control Panel\Desktop
+      valueName: AutoColorization
+      valueData:
+        DWord: 0
+    metadata:
+      description: Disable automatic accent color
+  - type: Microsoft.Windows/Registry
+    name: AccentPalette
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent
+      valueName: AccentPalette
+      valueData:
+        Binary: [196, 195, 239, 0, 166, 165, 230, 0, 137, 135, 222, 0, 107, 105, 214, 0, 86, 84, 171, 0, 70, 68, 139, 0, 48, 47, 96, 0, 136, 23, 152, 0]
+    metadata:
+      description: Set Iris Spring palette
+  - type: Microsoft.Windows/Registry
+    name: AccentColorMenu
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent
+      valueName: AccentColorMenu
+      valueData:
+        DWord: 4292241771
+    metadata:
+      description: Set Iris Spring accent color
+  - type: Microsoft.Windows/Registry
+    name: StartColorMenu
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent
+      valueName: StartColorMenu
+      valueData:
+        DWord: 4289418326
+    metadata:
+      description: Set Start menu accent shade
+  - type: Microsoft.Windows/Registry
+    name: DwmAccentColor
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\DWM
+      valueName: AccentColor
+      valueData:
+        DWord: 4292241771
+    metadata:
+      description: Set window accent color
+  - type: Microsoft.Windows/Registry
+    name: AccentOnTitleBars
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\DWM
+      valueName: ColorPrevalence
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show accent color on title bars and borders
+  - type: Microsoft.Windows/Registry
+    name: AccentOnStartAndTaskbar
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+      valueName: ColorPrevalence
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show accent color on Start and taskbar
+  - type: Microsoft.Windows/Registry
+    name: DarkAppsTheme
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+      valueName: AppsUseLightTheme
+      valueData:
+        DWord: 0
+    metadata:
+      description: Use dark mode for apps
+  - type: Microsoft.Windows/Registry
+    name: DarkSystemTheme
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+      valueName: SystemUsesLightTheme
+      valueData:
+        DWord: 0
+    metadata:
+      description: Use dark mode for Windows
+  - type: Microsoft.Windows/Registry
+    name: DisableGameBarController
+    properties:
+      keyPath: HKCU\Software\Microsoft\GameBar
+      valueName: UseNexusForGameBarEnabled
+      valueData:
+        DWord: 0
+    metadata:
+      description: Do not open Game Bar from a controller
+  - type: Microsoft.Windows/Registry
+    name: DisableGameCapture
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR
+      valueName: AppCaptureEnabled
+      valueData:
+        DWord: 0
+    metadata:
+      description: Disable game captures
+  - type: Microsoft.Windows/Registry
+    name: DisableGameDVRPolicy
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR
+      valueName: AllowGameDVR
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable game recording by policy
+  - type: Microsoft.Windows/Registry
+    name: EnableRemoteDesktop
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server
+      valueName: fDenyTSConnections
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Enable Remote Desktop
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: RemoteDesktopFirewall
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Enable-NetFirewallRule -Group '@FirewallAPI.dll,-28752'
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Allow Remote Desktop through the firewall
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: DisableSystemProtection
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Disable-ComputerRestore -Drive 'C:\'
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable System Protection on drive C
   # Hooks
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: RestartExplorer
