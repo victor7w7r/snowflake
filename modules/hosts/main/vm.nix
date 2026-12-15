@@ -55,7 +55,7 @@
             /*
               {
                 definition = pkgs.writeText "win.xml" (ain-domains.lib.macos {  });
-                active = null;
+                active = false;
                 restart = false;
               }
             */

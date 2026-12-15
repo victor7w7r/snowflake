@@ -18,6 +18,8 @@ resources:
       id: Git.Git
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install Git
   - type: Microsoft.WinGet/Package
     name: LazyGit
@@ -40,6 +42,13 @@ resources:
       source: winget
     metadata:
       description: Install Zoxide
+  - type: Microsoft.WinGet/Package
+    name: Fzf
+    properties:
+      id: junegunn.fzf
+      source: winget
+    metadata:
+      description: Install fzf, required by PSFzf
   - type: Microsoft.WinGet/Package
     name: Eza
     properties:
@@ -88,7 +97,35 @@ resources:
       id: Microsoft.PowerShell
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install PowerShell 7
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: PowerShellModules
+    dependsOn:
+      - PowerShell
+      - Fzf
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $pwsh = "$env:ProgramFiles\PowerShell\7\pwsh.exe"
+          if (-not (Test-Path $pwsh)) { throw 'PowerShell 7 not found' }
+          & $pwsh -NoProfile -Command {
+            $ErrorActionPreference = 'Stop'
+            foreach ($name in 'Terminal-Icons', 'PSFzf') {
+              if (-not (Get-Module -ListAvailable -Name $name)) {
+                Install-PSResource -Name $name -Scope CurrentUser -TrustRepository -Quiet
+              }
+            }
+          }
+          exit $LASTEXITCODE
+        treatAsArray: true
+    metadata:
+      description: Install the Terminal-Icons and PSFzf PowerShell modules
   # - type: Microsoft.WinGet/Package
   #  name: Wtop
   #  properties:
@@ -118,6 +155,8 @@ resources:
       id: 7zip.7zip
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install 7-Zip
   - type: Microsoft.WinGet/Package
     name: CrystalDiskInfo
@@ -125,6 +164,8 @@ resources:
       id: CrystalDewWorld.CrystalDiskInfo
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install CrystalDiskInfo
   - type: Microsoft.WinGet/Package
     name: SageThumbs
@@ -132,6 +173,8 @@ resources:
       id: CherubicSoftware.SageThumbs
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install SageThumbs
   - type: Microsoft.WinGet/Package
     name: GSudo
@@ -139,6 +182,8 @@ resources:
       id: gerardog.gsudo
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install GSudo
   - type: Microsoft.WinGet/Package
     name: Zen
@@ -209,6 +254,8 @@ resources:
       id: Microsoft.PowerToys
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install PowerToys
   - type: Microsoft.WinGet/Package
     name: EarTrumpet
@@ -223,6 +270,8 @@ resources:
       id: VideoLAN.VLC
       source: winget
     metadata:
+      winget:
+        securityContext: elevated
       description: Install VLC
   - type: Microsoft.WinGet/Package
     name: PhotoCraft
@@ -245,15 +294,15 @@ resources:
       source: winget
     metadata:
       description: Install VectorCraft
-  # - type: Microsoft.WinGet/Package
-  #  name: OpenZfs
-  #  properties:
-  #    id: OpenZFS.OpenZFS
-  #    source: winget
-  #  metadata:
-  #    winget:
-  #      securityContext: elevated
-  #    description: Install OpenZfs
+  - type: Microsoft.WinGet/Package
+    name: OpenZfs
+    properties:
+      id: OpenZFS.OpenZFS
+      source: winget
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Install OpenZfs
   - type: Microsoft.WinGet/Package
     name: WinBtrfs
     properties:

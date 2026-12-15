@@ -20,21 +20,21 @@
         <memory unit="KiB">${memoryKiB}</memory>
         <currentMemory unit="KiB">${memoryKiB}</currentMemory>
         <memoryBacking> <source type="memfd"/> <access mode="shared"/>  <!-- <hugepages/> --> </memoryBacking>
-        <vcpu placement="static">12</vcpu>
+        <vcpu placement="static">10</vcpu>
         <iothreads>1</iothreads>
         <cputune>
-          <vcpupin vcpu='0' cpuset='0'/>
-          <vcpupin vcpu='1' cpuset='6'/>
-          <vcpupin vcpu='2' cpuset='1'/>
-          <vcpupin vcpu='3' cpuset='7'/>
-          <vcpupin vcpu='4' cpuset='2'/>
-          <vcpupin vcpu='5' cpuset='8'/>
-          <vcpupin vcpu='6' cpuset='3'/>
-          <vcpupin vcpu='7' cpuset='9'/>
-          <vcpupin vcpu='8' cpuset='4'/>
-          <vcpupin vcpu='9' cpuset='10'/>
-          <vcpupin vcpu='10' cpuset='5'/>
-          <vcpupin vcpu='11' cpuset='11'/>
+          <vcpupin vcpu="0" cpuset="0"/>
+          <vcpupin vcpu="1" cpuset="6"/>
+          <vcpupin vcpu="2" cpuset="1"/>
+          <vcpupin vcpu="3" cpuset="7"/>
+          <vcpupin vcpu="4" cpuset="2"/>
+          <vcpupin vcpu="5" cpuset="8"/>
+          <vcpupin vcpu="6" cpuset="3"/>
+          <vcpupin vcpu="7" cpuset="9"/>
+          <vcpupin vcpu="8" cpuset="4"/>
+          <vcpupin vcpu="9" cpuset="10"/>
+          <emulatorpin cpuset="5,11"/>
+          <iothreadpin iothread="1" cpuset="5,11"/>
         </cputune>
         <os>
           <type arch="x86_64" machine="pc-q35-9.0">hvm</type>
@@ -65,7 +65,7 @@
           <ioapic driver="kvm"/>
         </features>
         <cpu mode='host-passthrough' check='none' migratable='off'>
-          <topology sockets='1' dies='1' cores='6' threads='2'/>
+          <topology sockets='1' dies='1' cores='5' threads='2'/>
           <cache mode='passthrough'/>
           <feature policy="require" name="vmx"/>
         </cpu>
@@ -98,7 +98,6 @@
         <disk type="file" device="disk">
           <driver name="qemu" type="qcow2" discard="unmap"/>
           <source file="/var/lib/libvirt/images/Win.qcow2" index="1"/>
-          <backingStore/>
           <target dev="vdb" bus="virtio"/>
           <alias name="virtio-disk1"/>
         </disk>
@@ -186,9 +185,6 @@
             <target type="virtio" name="org.qemu.guest_agent.0"/>
             <address type="virtio-serial" controller="0" bus="0" port="2"/>
           </channel>
-          <input type="mouse" bus="virtio">
-            <address type="pci" domain="0x0000" bus="0x06" slot="0x00" function="0x0"/>
-          </input>
           <input type="keyboard" bus="virtio">
             <address type="pci" domain="0x0000" bus="0x07" slot="0x00" function="0x0"/>
           </input>
@@ -208,7 +204,7 @@
           </sound>
           <audio id="1" type="spice"/>
           <video>
-            <model type="none"/>
+            <model type="none"/> <!-- qxl -->
           </video>
           <hostdev mode="subsystem" type="mdev" managed="no" model="vfio-pci" display="off">
             <source>
