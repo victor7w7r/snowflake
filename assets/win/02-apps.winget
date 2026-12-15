@@ -111,11 +111,7 @@ resources:
           $ErrorActionPreference = 'Stop'
           pwsh -NoProfile -Command {
             $ErrorActionPreference = 'Stop'
-            foreach ($name in 'Terminal-Icons', 'PSFzf') {
-              if (-not (Get-Module -ListAvailable -Name $name)) {
-                Install-PSResource -Name $name -Scope CurrentUser -TrustRepository -Quiet
-              }
-            }
+            Install-Module -Name Terminal-Icons, PSFzf, cd-extras -Scope CurrentUser -Force
           }
           exit $LASTEXITCODE
         treatAsArray: true
@@ -323,3 +319,22 @@ resources:
       winget:
         securityContext: elevated
       description: Install WinBtrfs
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: DownloadAtlasManager
+    dependsOn:
+      - Wget
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+          $wget = Get-Command wget2 -ErrorAction Stop
+          $out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'AtlasManager.exe'
+          & $wget.Source -O $out 'https://github.com/Atlas-OS/Atlas/releases/latest/download/AtlasManager.exe'
+          if ($LASTEXITCODE -ne 0) { throw "wget2 failed with code $LASTEXITCODE" }
+        treatAsArray: true
+    metadata:
+      description: Download Atlas Manager to the Desktop with wget2
