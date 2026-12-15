@@ -35,9 +35,9 @@
             {
               devices = {
                 eth0 = {
-                  "name" = "eth0";
-                  "parent" = "incusbr0";
-                  "type" = "nic";
+                  name = "eth0";
+                  network = "incusbr0";
+                  type = "nic";
                 };
                 root = {
                   path = "/";
