@@ -30,7 +30,13 @@
         victor7w7r
       ];
 
-      nixos.networking.hostName = "v7w7r-wsl";
+      nixos = {
+        wsl.wslConf.network.generateResolvConf = true;
+        networking = {
+          hostName = "v7w7r-wsl";
+          resolvconf.enable = false;
+        };
+      };
     };
   };
 }
