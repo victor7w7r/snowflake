@@ -1,6 +1,6 @@
 {
   den.default.nixos =
-    { pkgs, ... }:
+    { pkgs, isWsl, ... }:
     {
       environment.systemPackages = with pkgs; [
         #boxxy
@@ -35,7 +35,7 @@
 
       security = {
         apparmor = {
-          enable = true;
+          enable = !isWsl;
           enableCache = true;
         };
         #clamav-gui clamav-unofficial-sigs
