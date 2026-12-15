@@ -73,10 +73,7 @@
             firewall.allowedTCPPorts = [ 8888 ];
           };
 
-          virtualisation.incus = {
-            ui.enable = false;
-            agent.enable = false;
-          };
+          virtualisation.incus.agent.enable = false;
 
           boot = {
             initrd.services.lvm.enable = true;
