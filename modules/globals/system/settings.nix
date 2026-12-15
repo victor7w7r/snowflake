@@ -6,6 +6,7 @@
       lib,
       pkgs,
       options,
+      isWsl,
       ...
     }:
     {
@@ -100,7 +101,7 @@
       };
 
       systemd = {
-        enableEmergencyMode = true;
+        enableEmergencyMode = !isWsl;
         network.wait-online.enable = false;
         settings.Manager = {
           DefaultTimeoutStartSec = "15s";
