@@ -13,6 +13,7 @@
           isMainMac = host.name == "main-mac";
           isPhoneEnchilada = host.name == "phone-enchilada" || host.name == "phone-enchilada-tarball";
           isPhoneFajita = host.name == "phone-fajita" || host.name == "phone-fajita-tarball";
+          isWsl = host.name == "win-subsystem";
 
           isPiZero = host.name == "pizero" || host.name == "pizero-tarball";
           isServer = host.name == "server";
