@@ -7,6 +7,13 @@ metadata:
 resources:
   # Apps
   - type: Microsoft.WinGet/Package
+    name: OhMyPosh
+    properties:
+      id: JanDeDobbeleer.OhMyPosh
+      source: winget
+    metadata:
+      description: Install OhMyPosh
+  - type: Microsoft.WinGet/Package
     name: Git
     properties:
       id: Git.Git
@@ -262,7 +269,62 @@ resources:
       winget:
         securityContext: elevated
       description: Install ExplorerPatcher
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: CopyWezTermConfig
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:USERPROFILE 'Downloads\snowflake\assets\wezterm'
+          $dest = Join-Path $env:USERPROFILE '.local\share\wezterm'
+          if (-not (Test-Path -LiteralPath $source)) { throw "Source not found: $source" }
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          Get-ChildItem -LiteralPath $source -Force | Copy-Item -Destination $dest -Recurse -Force
+        treatAsArray: true
+    metadata:
+      description: Copy WezTerm configuration files
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: CopyPowerShellProfile
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:USERPROFILE 'Downloads\snowflake\assets\win'
+          $dest = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell'
+          $profilePath = Join-Path $dest 'Microsoft.PowerShell_profile.ps1'
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          if ((Test-Path $profilePath) -and -not (Test-Path "$profilePath.bak")) { Copy-Item $profilePath "$profilePath.bak" }
+          Copy-Item -LiteralPath (Join-Path $source 'user_profile.ps1') -Destination $profilePath -Force
+          Copy-Item -LiteralPath (Join-Path $source 'shell.omp.json') -Destination $dest -Force
+        treatAsArray: true
+    metadata:
+      description: Copy the PowerShell profile and Oh My Posh theme
   # WSL
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: EnableWSLFeatures
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          foreach ($feature in 'Microsoft-Windows-Subsystem-Linux', 'VirtualMachinePlatform') {
+            dism.exe /online /enable-feature /featurename:$feature /all /norestart
+            if ($LASTEXITCODE -notin 0, 3010) { exit $LASTEXITCODE }
+          }
+          bcdedit.exe /set hypervisorlaunchtype auto
+          exit $LASTEXITCODE
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Enable WSL, Virtual Machine Platform and the hypervisor
   - type: Microsoft.DSC.Transitional/RunCommandOnSet
     name: EnableWSL
     properties:
