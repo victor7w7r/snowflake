@@ -49,7 +49,6 @@
           podman
           plasma._
           victor7w7r
-          virt
           tools
           waydroid
           wofi
