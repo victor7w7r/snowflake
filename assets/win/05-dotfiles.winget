@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: CopyWezTermConfig
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:USERPROFILE 'Downloads\snowflake\assets\wezterm'
+          $dest = Join-Path $env:USERPROFILE '.local\share\wezterm'
+          if (-not (Test-Path -LiteralPath $source)) { throw "Source not found: $source" }
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          Get-ChildItem -LiteralPath $source -Force | Copy-Item -Destination $dest -Recurse -Force
+        treatAsArray: true
+    metadata:
+      description: Copy WezTerm configuration files
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: CopyPowerShellProfile
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:USERPROFILE 'Downloads\snowflake\assets\win'
+          $dest = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell'
+          $profilePath = Join-Path $dest 'Microsoft.PowerShell_profile.ps1'
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          if ((Test-Path $profilePath) -and -not (Test-Path "$profilePath.bak")) { Copy-Item $profilePath "$profilePath.bak" }
+          Copy-Item -LiteralPath (Join-Path $source 'user_profile.ps1') -Destination $profilePath -Force
+          Copy-Item -LiteralPath (Join-Path $source 'shell.omp.json') -Destination $dest -Force
+        treatAsArray: true
+    metadata:
+      description: Copy the PowerShell profile and Oh My Posh theme
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: WallpaperAndLockScreen
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:USERPROFILE 'Downloads\snowflake\assets\images\wallpaper.jpg'
+          $dest = Join-Path ([Environment]::GetFolderPath('MyPictures')) 'wallpaper.jpg'
+          Copy-Item -LiteralPath $source -Destination $dest -Force
+
+          # Desktop wallpaper (fill)
+          Set-ItemProperty 'HKCU:\Control Panel\Desktop' -Name WallpaperStyle -Value '10'
+          Set-ItemProperty 'HKCU:\Control Panel\Desktop' -Name TileWallpaper -Value '0'
+          $api = Add-Type -Name Wallpaper -Namespace Win32 -PassThru -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool SystemParametersInfo(int action, int param, string path, int flags);'
+          if (-not $api::SystemParametersInfo(20, 0, $dest, 3)) { throw 'Could not set the wallpaper' }
+
+          # Lock screen
+          Add-Type -AssemblyName System.Runtime.WindowsRuntime
+          $null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
+          $null = [Windows.System.UserProfile.LockScreen, Windows.System.UserProfile, ContentType = WindowsRuntime]
+          $methods = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
+          $asTask = $methods | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' } | Select-Object -First 1
+          $asAction = $methods | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' } | Select-Object -First 1
+          $operation = [Windows.Storage.StorageFile]::GetFileFromPathAsync($dest)
+          $task = $asTask.MakeGenericMethod([Windows.Storage.StorageFile]).Invoke($null, @($operation))
+          $task.Wait()
+          $action = [Windows.System.UserProfile.LockScreen]::SetImageFileAsync($task.Result)
+          $asAction.Invoke($null, @($action)).Wait()
+        treatAsArray: true
+    metadata:
+      description: Copy the image to Pictures and set it as wallpaper and lock screen

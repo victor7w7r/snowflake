@@ -1,0 +1,524 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.Windows/Registry
+    name: ShowExtensions
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: HideFileExt
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show extensions in files
+  - type: Microsoft.Windows/Registry
+    name: CustomPerformance
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects
+      valueName: VisualFXSetting
+      valueData:
+        DWord: 3
+    metadata:
+      description: Select custom preference
+  - type: Microsoft.Windows/Registry
+    name: DisableEffects
+    properties:
+      keyPath: HKCU\Control Panel\Desktop
+      valueName: UserPreferencesMask
+      valueData:
+        Binary: [144, 50, 3, 128, 16, 0, 0, 0]
+    metadata:
+      description: Mask mouse, animations and window shadows
+  - type: Microsoft.Windows/Registry
+    name: TaskbarAnimations
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: TaskbarAnimations
+      valueData:
+        DWord: 0
+    metadata:
+      description: No animations in taskbar
+  - type: Microsoft.Windows/Registry
+    name: WindowAnimations
+    properties:
+      keyPath: HKCU\Control Panel\Desktop\WindowMetrics
+      valueName: MinAnimate
+      valueData:
+        String: '0'
+    metadata:
+      description: No animations in windows for max and min
+  - type: Microsoft.Windows/Registry
+    name: Peek
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\DWM
+      valueName: EnableAeroPeek
+      valueData:
+        DWord: 0
+    metadata:
+      description: Disable Peek
+  - type: Microsoft.Windows/Registry
+    name: SaveThumbnails
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\DWM
+      valueName: AlwaysHibernateThumbnails
+      valueData:
+        DWord: 0
+    metadata:
+      description: No save thumbnails in taskbar
+  - type: Microsoft.Windows/Registry
+    name: DragFullWindows
+    properties:
+      keyPath: HKCU\Control Panel\Desktop
+      valueName: DragFullWindows
+      valueData:
+        String: '1'
+    metadata:
+      description: Show content in dragging
+  - type: Microsoft.Windows/Registry
+    name: AlphaSelect
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ListviewAlphaSelect
+      valueData:
+        DWord: 1
+    metadata:
+      description: Enable AlphaSelect
+  - type: Microsoft.Windows/Registry
+    name: ListviewShadow
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ListviewShadow
+      valueData:
+        DWord: 1
+    metadata:
+      description: Enable shadows in icons
+  - type: Microsoft.Windows/Registry
+    name: IconsOnly
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: IconsOnly
+      valueData:
+        DWord: 1
+    metadata:
+      description: Icons only
+  - type: Microsoft.Windows/Registry
+    name: FontSmoothing
+    properties:
+      keyPath: HKCU\Control Panel\Desktop
+      valueName: FontSmoothing
+      valueData:
+        String: '0'
+    metadata:
+      description: No font smoothing
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: IndexC
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": >-
+          $ErrorActionPreference = 'Stop'; Get-CimInstance Win32_Volume -Filter "DriveLetter='C:'" | Set-CimInstance -Property @{ IndexingEnabled = $false }
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable indexing in C disk
+  - type: Microsoft.Windows/Registry
+    name: DeveloperMode
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock
+      valueName: AllowDevelopmentWithoutDevLicense
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Enable Developer Mode
+  - type: Microsoft.Windows/Registry
+    name: DisableSpellingHighlight
+    properties:
+      keyPath: HKCU\Software\Microsoft\TabletTip\1.7
+      valueName: EnableSpellchecking
+      valueData:
+        DWord: 0
+    metadata:
+      description: Do not highlight misspelled words
+  - type: Microsoft.Windows/Registry
+    name: DisableAutocorrect
+    properties:
+      keyPath: HKCU\Software\Microsoft\TabletTip\1.7
+      valueName: EnableAutocorrection
+      valueData:
+        DWord: 0
+    metadata:
+      description: Do not autocorrect misspelled words
+  - type: Microsoft.Windows/Registry
+    name: DisableTouchKeyboardSounds
+    properties:
+      keyPath: HKCU\Software\Microsoft\TabletTip\1.7
+      valueName: EnableKeyAudioFeedback
+      valueData:
+        DWord: 0
+    metadata:
+      description: Disable touch keyboard key sounds
+  - type: Microsoft.Windows/Registry
+    name: DisableAutoCapitalization
+    properties:
+      keyPath: HKCU\Software\Microsoft\TabletTip\1.7
+      valueName: EnableAutoShiftEngage
+      valueData:
+        DWord: 0
+    metadata:
+      description: Do not capitalize the first letter of each sentence
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: ResetFolderViews
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": >-
+          $shell = 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell'; Remove-Item "$shell\Bags", "$shell\BagMRU" -Recurse -Force -ErrorAction SilentlyContinue; exit 0
+        treatAsArray: true
+    metadata:
+      description: Reset saved folder views
+  - type: Microsoft.Windows/Registry
+    name: GenericFolderTemplate
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: FolderType
+      valueData:
+        String: NotSpecified
+    metadata:
+      description: Use the generic template for all folders
+  - type: Microsoft.Windows/Registry
+    name: LargeIconsViewMode
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: LogicalViewMode
+      valueData:
+        DWord: 3
+    metadata:
+      description: Set the default view to icons
+  - type: Microsoft.Windows/Registry
+    name: LargeIconsMode
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: Mode
+      valueData:
+        DWord: 1
+    metadata:
+      description: Set the folder mode to icons
+  - type: Microsoft.Windows/Registry
+    name: LargeIconsSize
+    dependsOn:
+      - ResetFolderViews
+    properties:
+      keyPath: HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell
+      valueName: IconSize
+      valueData:
+        DWord: 96
+    metadata:
+      description: Set the icon size to large (96 px)
+  - type: Microsoft.Windows/Registry
+    name: ShowProtectedOSFiles
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ShowSuperHidden
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show protected operating system files
+  - type: Microsoft.Windows/Registry
+    name: ShowFolderMergeConflicts
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: HideMergeConflicts
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show folder merge conflicts
+  - type: Microsoft.Windows/Registry
+    name: ShowEmptyDrives
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: HideDrivesWithNoMedia
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show empty drives
+  - type: Microsoft.Windows/Registry
+    name: ColorCompressedEncryptedFiles
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ShowEncryptCompressedColor
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show encrypted or compressed NTFS files in color
+  - type: Microsoft.Windows/Registry
+    name: ControlPanelAllItems
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel
+      valueName: StartupPage
+      valueData:
+        DWord: 1
+    metadata:
+      description: Open Control Panel in icon view
+  - type: Microsoft.Windows/Registry
+    name: ControlPanelLargeIcons
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel
+      valueName: AllItemsIconView
+      valueData:
+        DWord: 0
+    metadata:
+      description: Use large icons in Control Panel
+  - type: Microsoft.Windows/Registry
+    name: DisablePointerPrecision
+    properties:
+      keyPath: HKCU\Control Panel\Mouse
+      valueName: MouseSpeed
+      valueData:
+        String: '0'
+    metadata:
+      description: Disable enhance pointer precision
+  - type: Microsoft.Windows/Registry
+    name: MouseThreshold1
+    properties:
+      keyPath: HKCU\Control Panel\Mouse
+      valueName: MouseThreshold1
+      valueData:
+        String: '0'
+    metadata:
+      description: Set first mouse acceleration threshold to zero
+  - type: Microsoft.Windows/Registry
+    name: MouseThreshold2
+    properties:
+      keyPath: HKCU\Control Panel\Mouse
+      valueName: MouseThreshold2
+      valueData:
+        String: '0'
+    metadata:
+      description: Set second mouse acceleration threshold to zero
+  - type: Microsoft.Windows/Registry
+    name: ControlPanelDesktopIcon
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel
+      valueName: '{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}'
+      valueData:
+        DWord: 0
+    metadata:
+      description: Show the Control Panel icon on the desktop
+  - type: Microsoft.Windows/Registry
+    name: DisableDesktopAutoArrange
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\Shell\Bags\1\Desktop
+      valueName: FFlags
+      valueData:
+        DWord: 1075839524
+    metadata:
+      description: Disable auto arrange and keep align to grid
+  - type: Microsoft.Windows/Registry
+    name: HideTaskbarSearch
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Search
+      valueName: SearchboxTaskbarMode
+      valueData:
+        DWord: 0
+    metadata:
+      description: Hide the search button on the taskbar
+  - type: Microsoft.Windows/Registry
+    name: HideTaskViewButton
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: ShowTaskViewButton
+      valueData:
+        DWord: 0
+    metadata:
+      description: Hide the Task View button
+  - type: Microsoft.Windows/Registry
+    name: AlwaysSmallTaskbarButtons
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+      valueName: IconSizePreference
+      valueData:
+        DWord: 0
+    metadata:
+      description: Always show smaller taskbar buttons
+  - type: Microsoft.Windows/Registry
+    name: ManualAccentColor
+    properties:
+      keyPath: HKCU\Control Panel\Desktop
+      valueName: AutoColorization
+      valueData:
+        DWord: 0
+    metadata:
+      description: Disable automatic accent color
+  - type: Microsoft.Windows/Registry
+    name: AccentPalette
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent
+      valueName: AccentPalette
+      valueData:
+        Binary: [196, 195, 239, 0, 166, 165, 230, 0, 137, 135, 222, 0, 107, 105, 214, 0, 86, 84, 171, 0, 70, 68, 139, 0, 48, 47, 96, 0, 136, 23, 152, 0]
+    metadata:
+      description: Set Iris Spring palette
+  - type: Microsoft.Windows/Registry
+    name: AccentColorMenu
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent
+      valueName: AccentColorMenu
+      valueData:
+        DWord: 4292241771
+    metadata:
+      description: Set Iris Spring accent color
+  - type: Microsoft.Windows/Registry
+    name: StartColorMenu
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent
+      valueName: StartColorMenu
+      valueData:
+        DWord: 4289418326
+    metadata:
+      description: Set Start menu accent shade
+  - type: Microsoft.Windows/Registry
+    name: DwmAccentColor
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\DWM
+      valueName: AccentColor
+      valueData:
+        DWord: 4292241771
+    metadata:
+      description: Set window accent color
+  - type: Microsoft.Windows/Registry
+    name: AccentOnTitleBars
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\DWM
+      valueName: ColorPrevalence
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show accent color on title bars and borders
+  - type: Microsoft.Windows/Registry
+    name: AccentOnStartAndTaskbar
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+      valueName: ColorPrevalence
+      valueData:
+        DWord: 1
+    metadata:
+      description: Show accent color on Start and taskbar
+  - type: Microsoft.Windows/Registry
+    name: DarkAppsTheme
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+      valueName: AppsUseLightTheme
+      valueData:
+        DWord: 0
+    metadata:
+      description: Use dark mode for apps
+  - type: Microsoft.Windows/Registry
+    name: DarkSystemTheme
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize
+      valueName: SystemUsesLightTheme
+      valueData:
+        DWord: 0
+    metadata:
+      description: Use dark mode for Windows
+  - type: Microsoft.Windows/Registry
+    name: DisableGameBarController
+    properties:
+      keyPath: HKCU\Software\Microsoft\GameBar
+      valueName: UseNexusForGameBarEnabled
+      valueData:
+        DWord: 0
+    metadata:
+      description: Do not open Game Bar from a controller
+  - type: Microsoft.Windows/Registry
+    name: DisableGameCapture
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR
+      valueName: AppCaptureEnabled
+      valueData:
+        DWord: 0
+    metadata:
+      description: Disable game captures
+  - type: Microsoft.Windows/Registry
+    name: DisableGameDVRPolicy
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR
+      valueName: AllowGameDVR
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable game recording by policy
+  - type: Microsoft.Windows/Registry
+    name: EnableRemoteDesktop
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server
+      valueName: fDenyTSConnections
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Enable Remote Desktop
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: RemoteDesktopFirewall
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Enable-NetFirewallRule -Group '@FirewallAPI.dll,-28752'
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Allow Remote Desktop through the firewall
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: DisableSystemProtection
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Disable-ComputerRestore -Drive 'C:\'
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable System Protection on drive C
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: RestartExplorer
+    dependsOn:
+      - ControlPanelAllItems
+      - ControlPanelLargeIcons
+      - ControlPanelDesktopIcon
+      - DisableDesktopAutoArrange
+      - AlwaysSmallTaskbarButtons
+      - HideTaskViewButton
+      - HideTaskbarSearch
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": Stop-Process -Name explorer -Force
+        treatAsArray: true
+    metadata:
+      description: Restart Explorer to apply changes

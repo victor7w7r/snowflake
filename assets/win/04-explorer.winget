@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+resources:
+  - type: Microsoft.WinGet/Package
+    name: ExplorerPatcher
+    properties:
+      id: valinet.ExplorerPatcher
+      source: winget
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Install ExplorerPatcher
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: ImportExplorerPatcherSettings
+    dependsOn:
+      - ExplorerPatcher
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": >-
+          reg.exe import "$env:USERPROFILE\Downloads\snowflake\assets\win\explorerpatcher.reg"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Stop-Process -Name explorer -Force
+        treatAsArray: true
+    metadata:
+      description: Import ExplorerPatcher settings and restart Explorer
