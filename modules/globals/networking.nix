@@ -31,14 +31,6 @@
         };
 
         networking = {
-          nameservers = [
-            "8.8.8.8"
-            "1.1.1.1"
-          ];
-          extraHosts = ''
-            192.168.100.11 passbolt.local
-            100.64.0.4 passbolt.local
-          '';
           dhcpcd = {
             enable = !isWsl;
             wait = "background";
@@ -63,7 +55,17 @@
             ];
             dhcp = "dhcpcd";
           };
-        };
+        }
+        // (lib.optionalAttrs (!isWsl) {
+          nameservers = [
+            "8.8.8.8"
+            "1.1.1.1"
+          ];
+          extraHosts = ''
+            192.168.100.11 passbolt.local
+            100.64.0.4 passbolt.local
+          '';
+        });
 
         programs = lib.optionalAttrs isPersistent {
           bandwhich.enable = true;
