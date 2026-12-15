@@ -245,10 +245,6 @@
       url = "https://aur.archlinux.org/cgit/aur.git/plain/darkknight?h=fortune-mod-darkknight";
       flake = false;
     };
-    fortune-mod-dhammapada = {
-      url = "https://gitlab.com/bodhi.zazen/display-dhammapada/-/archive/main/display-dhammapada-main.tar.gz";
-      flake = false;
-    };
     fortune-mod-doctorwho-classic-series = {
       url = "https://aur.archlinux.org/cgit/aur.git/plain/doctorwho-classic-series?h=fortune-mod-doctorwho-classic-series";
       flake = false;

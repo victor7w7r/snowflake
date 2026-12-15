@@ -20,7 +20,7 @@
           fortune-mod-canada-nctr
           fortune-mod-confucius
           fortune-mod-darkknight
-          fortune-mod-dhammapada
+          #fortune-mod-dhammapada
           fortune-mod-doctorwho-classic-series
           fortune-mod-doctorwho-new-series
           fortune-mod-es
@@ -42,9 +42,7 @@
     {
       home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         (pkgs.writeShellScriptBin "fortune" ''
-          exec ${
-            pkgs.fortune.override { withOffensive = true; }
-          }/bin/fortune -s "${cookies}/share/games/fortunes" "$@"
+          exec ${pkgs.fortune.override { withOffensive = true; }}/bin/fortune -s "${cookies}/share/games/fortunes" "$@"
         '')
       ];
     };
