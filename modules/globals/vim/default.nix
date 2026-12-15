@@ -14,6 +14,7 @@
     os = { pkgs, system, ... }: {
       programs.nixvim = {
         enable = true;
+        enableMan = false;
         package = pkgs.neovim-unwrapped;
         nixpkgs = {
           config.allowUnfree = true;
