@@ -5,6 +5,7 @@
         isPersistent,
         isPhone,
         isLive,
+        isWsl,
         lib,
         pkgs,
         self',
@@ -39,7 +40,7 @@
             100.64.0.4 passbolt.local
           '';
           dhcpcd = {
-            enable = true;
+            enable = !isWsl;
             wait = "background";
           };
           nftables = {
