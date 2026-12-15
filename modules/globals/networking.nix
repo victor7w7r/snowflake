@@ -48,7 +48,7 @@
           };
           modemmanager.enable = lib.mkForce isPhone;
           networkmanager = {
-            enable = true;
+            enable = !isWsl;
             insertNameservers = [
               "8.8.8.8"
               "1.1.1.1"
