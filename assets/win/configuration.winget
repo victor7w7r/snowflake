@@ -83,13 +83,13 @@ resources:
       source: winget
     metadata:
       description: Install PowerShell 7
-  - type: Microsoft.WinGet/Package
-    name: Wtop
-    properties:
-      id: lpl2103.wtop
-      source: winget
-    metadata:
-      description: Install Wtop
+  # - type: Microsoft.WinGet/Package
+  #  name: Wtop
+  #  properties:
+  #    id: lpl2103.wtop
+  #    source: winget
+  #  metadata:
+  #    description: Install Wtop
   - type: Microsoft.WinGet/Package
     name: WezTerm
     properties:
@@ -262,6 +262,384 @@ resources:
       winget:
         securityContext: elevated
       description: Install ExplorerPatcher
+  # WSL
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: EnableWSL
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": wsl.exe --install --no-distribution
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Enable Windows Subsystem for Linux
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: WslMemoryLimit
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $file = "$env:USERPROFILE\.wslconfig"
+          if (Test-Path $file) { Copy-Item $file "$file.bak" -Force }
+          Set-Content -Path $file -Value "[wsl2]`r`nmemory=1GB" -Encoding Ascii
+        treatAsArray: true
+    metadata:
+      description: Limit WSL 2 memory to 1 GB
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: InstallNixOS
+    dependsOn:
+      - EnableWSL
+      - WslMemoryLimit
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $env:WSL_UTF8 = '1'
+          if ((wsl.exe --list --quiet) -contains 'NixOS') { exit 0 }
+          $image = "$env:TEMP\nixos.wsl"
+          curl.exe -fL -o $image https://github.com/nix-community/NixOS-WSL/releases/latest/download/nixos.wsl
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          wsl.exe --install --from-file $image --no-launch
+          exit $LASTEXITCODE
+        treatAsArray: true
+    metadata:
+      description: Download and install NixOS on WSL
+  # Optimizations
+  - type: Microsoft.DSC.Transitional/RunCommandOnSet
+    name: BlankIcon
+    properties:
+      executable: powershell.exe
+      arguments:
+        "0": -NoProfile
+        "1": -Command
+        "2": |
+          $ErrorActionPreference = 'Stop'
+          $path = "$env:SystemRoot\Blank.ico"
+          if (Test-Path $path) { exit 0 }
+          $b = New-Object byte[] 1150
+          $values = @{2=1; 4=1; 6=16; 7=16; 10=1; 12=32; 14=104; 15=4; 18=22; 22=40; 26=16; 30=32; 34=1; 36=32}
+          foreach ($i in $values.Keys) { $b[$i] = $values[$i] }
+          for ($i = 1086; $i -lt 1150; $i++) { $b[$i] = 255 }
+          [IO.File]::WriteAllBytes($path, $b)
+        treatAsArray: true
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Create a transparent icon if missing
+  - type: Microsoft.Windows/Registry
+    name: PortableOS
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Control
+      valueName: 'PortableOperatingSystem'
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Flag Windows as a portable operating system
+  - type: Microsoft.Windows/Registry
+    name: NetEvents
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\BFE\Parameters\Policy\Options
+      valueName: 'CollectNetEvents'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable network event collection
+  - type: Microsoft.Windows/Registry
+    name: ReportBootOk
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon
+      valueName: 'ReportBootOk'
+      valueData:
+        String: '0'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable boot success reporting
+  - type: Microsoft.Windows/Registry
+    name: ComponentBackups
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SideBySide\Configuration
+      valueName: 'DisableComponentBackups'
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable component backups
+  - type: Microsoft.Windows/Registry
+    name: ErrorReporting
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting
+      valueName: 'Disabled'
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable Windows Error Reporting
+  - type: Microsoft.Windows/Registry
+    name: CbsLog
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing
+      valueName: 'EnableLog'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable CBS logging
+  - type: Microsoft.Windows/Registry
+    name: DpxLog
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing
+      valueName: 'EnableDpxLog'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable DPX logging
+  - type: Microsoft.Windows/Registry
+    name: NoMrtUpdates
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\MRT
+      valueName: 'DontOfferThroughWUAU'
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Do not offer MRT through Windows Update
+  - type: Microsoft.Windows/Registry
+    name: AUOptions
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+      valueName: 'AUOptions'
+      valueData:
+        DWord: 3
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Download updates and notify before installing
+  - type: Microsoft.Windows/Registry
+    name: NoAutoUpdate
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+      valueName: 'NoAutoUpdate'
+      _exist: false
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Ensure automatic updates are not fully disabled
+  - type: Microsoft.Windows/Registry
+    name: NoAutoReboot
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+      valueName: 'NoAutoRebootWithLoggedOnUsers'
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Do not reboot while users are logged on
+  - type: Microsoft.Windows/Registry
+    name: PhotoViewer_jpg
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations
+      valueName: '.jpg'
+      valueData:
+        String: 'PhotoViewer.FileAssoc.Tiff'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Register Photo Viewer for .jpg
+  - type: Microsoft.Windows/Registry
+    name: PhotoViewer_png
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations
+      valueName: '.png'
+      valueData:
+        String: 'PhotoViewer.FileAssoc.Tiff'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Register Photo Viewer for .png
+  - type: Microsoft.Windows/Registry
+    name: PhotoViewer_jpeg
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations
+      valueName: '.jpeg'
+      valueData:
+        String: 'PhotoViewer.FileAssoc.Tiff'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Register Photo Viewer for .jpeg
+  - type: Microsoft.Windows/Registry
+    name: TrkWks_Start
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\TrkWks
+      valueName: 'Start'
+      valueData:
+        DWord: 3
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Set TrkWks service to manual
+  - type: Microsoft.Windows/Registry
+    name: PcaSvc_Start
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\PcaSvc
+      valueName: 'Start'
+      valueData:
+        DWord: 4
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Set PcaSvc service to disabled
+  - type: Microsoft.Windows/Registry
+    name: WerSvc_Start
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\WerSvc
+      valueName: 'Start'
+      valueData:
+        DWord: 4
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Set WerSvc service to disabled
+  - type: Microsoft.Windows/Registry
+    name: DPS_Start
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\DPS
+      valueName: 'Start'
+      valueData:
+        DWord: 4
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Set DPS service to disabled
+  - type: Microsoft.Windows/Registry
+    name: DPS_DelayedStart
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\DPS
+      valueName: 'DelayedAutoStart'
+      _exist: false
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Remove DPS delayed start
+  - type: Microsoft.Windows/Registry
+    name: AutoShareServer
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+      valueName: 'AutoShareServer'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable administrative shares
+  - type: Microsoft.Windows/Registry
+    name: AutoShareWks
+    properties:
+      keyPath: HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+      valueName: 'AutoShareWks'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable administrative shares
+  - type: Microsoft.Windows/Registry
+    name: ShortcutArrow
+    dependsOn:
+      - BlankIcon
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Icons
+      valueName: '29'
+      valueData:
+        ExpandString: '%systemroot%\Blank.ico'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Hide the shortcut arrow overlay
+  - type: Microsoft.Windows/Registry
+    name: ShortcutSuffix
+    properties:
+      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer
+      valueName: 'Link'
+      valueData:
+        Binary: [0, 0, 0, 0]
+    metadata:
+      description: Do not add the shortcut suffix to new shortcuts
+  - type: Microsoft.Windows/Registry
+    name: Cortana
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search
+      valueName: 'AllowCortana'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable Cortana
+  - type: Microsoft.Windows/Registry
+    name: OneDriveSync
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive
+      valueName: 'DisableFileSyncNGSC'
+      valueData:
+        DWord: 1
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Disable OneDrive file sync
+  - type: Microsoft.Windows/Registry
+    name: SmartScreen
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer
+      valueName: 'SmartScreenEnabled'
+      valueData:
+        String: 'off'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: SECURITY RISK - Disable SmartScreen
+  - type: Microsoft.Windows/Registry
+    name: EdgePhishingFilter
+    properties:
+      keyPath: HKLM\SOFTWARE\Policies\Microsoft\MicrosoftEdge\PhishingFilter
+      valueName: 'EnabledV9'
+      valueData:
+        DWord: 0
+    metadata:
+      winget:
+        securityContext: elevated
+      description: SECURITY RISK - Disable legacy Edge phishing filter
+  - type: Microsoft.Windows/Registry
+    name: LowRiskTypes
+    properties:
+      keyPath: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Associations
+      valueName: 'ModRiskFileTypes'
+      valueData:
+        String: '.bat;.exe;.reg;.vbs;.chm;.msi;.js;.cmd'
+    metadata:
+      winget:
+        securityContext: elevated
+      description: SECURITY RISK - Skip open warnings for executable files
   # Config
   - type: Microsoft.Windows/Registry
     name: ShowExtensions
