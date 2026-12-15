@@ -9,7 +9,7 @@
   perSystem.packages.wsl-toplevel = inputs.self.nixosConfigurations.wsl.config.system.build.toplevel;
 
   den = {
-    hosts.x86_64-linux.wsl = {
+    hosts.x86_64-linux.win-subsystem = {
       wsl.enable = true;
       users.victor7w7r = { };
     };
