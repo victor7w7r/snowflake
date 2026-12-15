@@ -30,7 +30,7 @@
         isGraphicArm = isPhone || host.name == "superlab" || host.name == "superlab-tarball";
         isGraphic = isEfi || isGraphicArm;
         isLive = host.name == "minimal-live" || host.name == "graphical-live";
-        isPersistent = !isLive;
+        isPersistent = !isLive && !host.name == "wsl";
       in
       [
         (den.lib.policy.resolve {
