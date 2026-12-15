@@ -70,7 +70,11 @@
             hostName = "v7w7r-youyeetoox1";
             #interfaces."enp1s0".wakeOnLan.enable = true;
             nat.externalInterface = "enp1s0";
-            firewall.allowedTCPPorts = [ 8888 ];
+            firewall.allowedTCPPorts = [
+              8888
+              8443
+              8444
+            ];
           };
 
           virtualisation.incus.agent.enable = false;
