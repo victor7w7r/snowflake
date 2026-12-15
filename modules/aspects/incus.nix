@@ -1,5 +1,5 @@
 {
-  den.aspects.virt.nixos =
+  den.aspects.incus.nixos =
     {
       lib,
       pkgs,
@@ -8,7 +8,6 @@
     {
       environment = {
         systemPackages = with pkgs; [
-          distrobuilder
           lxcfs
         ];
         persistence."/nix/persist".directories = lib.mkAfter [
@@ -18,7 +17,8 @@
       };
 
       virtualisation.incus = {
-        enable = false;
+        enable = true;
+        ui.enable = true;
         preseed = {
           networks = [
             {

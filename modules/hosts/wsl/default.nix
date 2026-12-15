@@ -11,10 +11,7 @@
   den = {
     hosts.x86_64-linux.wsl = {
       wsl.enable = true;
-      users = {
-        #root = { };
-        victor7w7r = { };
-      };
+      users.victor7w7r = { };
     };
 
     aspects.wsl = {
@@ -33,9 +30,7 @@
         victor7w7r
       ];
 
-      nixos = {
-        networking.hostName = "v7w7r-wsl";
-      };
+      nixos.networking.hostName = "v7w7r-wsl";
     };
   };
 }

@@ -41,13 +41,13 @@
         emulation
         firewall
         games
+        incus
         kitty
         persistence
         remote
         root
         tools
         victor7w7r
-        virt
         zed
       ];
 
