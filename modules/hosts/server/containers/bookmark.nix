@@ -2,7 +2,6 @@
   den.aspects.server.containers.nixos = {
     networking.firewall.allowedTCPPorts = [ 9091 ];
     containers.bookmark = containers.lib.call {
-      hasOwnership = false;
       ip = "12";
       name = "bookmark";
 
@@ -22,8 +21,6 @@
       };
 
       rules = [ "d /opt/linkding 0755 1000 1000 -" ];
-
-      #docker exec -it linkding python manage.py createsuperuser --username=joe --email=joe@example.com
 
       containers = _: {
         linkding = {
