@@ -48,6 +48,7 @@
         secrets ? { },
         systemd ? config: pkgs: { },
         rules ? [ ],
+        hasOwnership ? true,
       }:
       {
         autoStart = true;
@@ -63,7 +64,8 @@
           "--system-call-filter=@network-io"
           "--system-call-filter=@system-service"
           "--capability=all"
-        ];
+        ]
+        ++ lib.optional hasOwnership "--private-users-ownership=chown";
         inherit forwardPorts;
         bindMounts = {
           "/etc/ssh" = {

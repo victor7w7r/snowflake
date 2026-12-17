@@ -1,8 +1,8 @@
 { containers, ... }: {
   den.aspects.server.containers.nixos = {
-    networking.firewall.allowedTCPPorts = [ 8004 ];
-
+    networking.firewall.allowedTCPPorts = [ 9091 ];
     containers.bookmark = containers.lib.call {
+      hasOwnership = false;
       ip = "12";
       name = "bookmark";
 
