@@ -21,6 +21,8 @@
         };
       };
 
+      rules = [ "d /opt/linkding 0755 1000 1000 -" ];
+
       #docker exec -it linkding python manage.py createsuperuser --username=joe --email=joe@example.com
 
       containers = _: {
