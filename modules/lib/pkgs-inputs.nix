@@ -12,6 +12,16 @@
       flake = false;
     };
 
+    aliens-eye = {
+      url = "github:arxhr007/Aliens_eye";
+      flake = false;
+    };
+
+    angryoxide = {
+      url = "git+https://github.com/Ragnt/AngryOxide?submodules=1";
+      flake = false;
+    };
+
     app-manager = {
       url = "github:ASHWIN990/app-manager";
       flake = false;
@@ -244,6 +254,11 @@
       flake = false;
     };
 
+    go-search = {
+      url = "github:ibnaleem/gosearch";
+      flake = false;
+    };
+
     helluva-beelzebub = {
       url = "https://aur.archlinux.org/cgit/aur.git/plain/beelzebub?h=fortune-mod-helluva";
       flake = false;
@@ -336,6 +351,11 @@
 
     frenzch = {
       url = "github:FrenzyExists/frenzch.sh";
+      flake = false;
+    };
+
+    fubar = {
+      url = "github:irishmaestro/fubar";
       flake = false;
     };
 
@@ -504,6 +524,11 @@
       flake = false;
     };
 
+    neurosploit = {
+      url = "github:JoasASantos/NeuroSploit";
+      flake = false;
+    };
+
     nitronx = {
       url = "github:UsiFX/OpenNitroN";
       flake = false;
@@ -656,6 +681,11 @@
 
     virtual-desktops-only-on-primary = {
       url = "github:Ubiquitine/virtual-desktops-only-on-primary";
+      flake = false;
+    };
+
+    vmkatz = {
+      url = "github:nikaiw/VMkatz";
       flake = false;
     };
 

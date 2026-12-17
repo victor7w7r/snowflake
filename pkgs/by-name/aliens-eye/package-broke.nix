@@ -1,13 +1,18 @@
 { inputs, pkgs }:
 pkgs.python3.pkgs.buildPythonApplication {
-  pname = "logcat-color3";
+  pname = "aliens-eye";
   version = "1.0";
   pyproject = true;
-  src = inputs.logcat-color3;
+  src = inputs.aliens-eye;
   build-system = with pkgs.python3.pkgs; [ setuptools-scm ];
   dependencies = with pkgs.python3.pkgs; [
-    colorama
-    pyasyncore
-    pyasynchat
+    hatchling
+    aiohttp-socks
+    aiohttp
+    brotli
+    curl-cffi
+    platformdirs
+    rich
+    selectolax
   ];
 }

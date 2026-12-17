@@ -47,6 +47,14 @@
       url = "github:mihaigalos/aim";
       flake = false;
     };
+    aliens-eye = {
+      url = "github:arxhr007/Aliens_eye";
+      flake = false;
+    };
+    angryoxide = {
+      url = "git+https://github.com/Ragnt/AngryOxide?submodules=1";
+      flake = false;
+    };
     app-manager = {
       url = "github:ASHWIN990/app-manager";
       flake = false;
@@ -305,9 +313,17 @@
       url = "github:FrenzyExists/frenzch.sh";
       flake = false;
     };
+    fubar = {
+      url = "github:irishmaestro/fubar";
+      flake = false;
+    };
     gestures.url = "github:ferstar/gestures";
     go-life = {
       url = "github:sachaos/go-life";
+      flake = false;
+    };
+    go-search = {
+      url = "github:ibnaleem/gosearch";
       flake = false;
     };
     gof-rs = {
@@ -386,15 +402,6 @@
       url = "github:nevimmu/hyprdvd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprfloat = {
-      url = "github:nevimmu/hyprfloat";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hyprpicker.url = "github:hyprwm/hyprpicker";
     impermanence.url = "github:nix-community/impermanence";
     import-tree.url = "github:denful/import-tree";
     jar-thumbnailer = {
@@ -525,6 +532,10 @@
       url = "github:tree-s/ncmatrix";
       flake = false;
     };
+    neurosploit = {
+      url = "github:JoasASantos/NeuroSploit";
+      flake = false;
+    };
     nimBytesized = {
       url = "gitlab:Maxb0tbeep/bytesized";
       flake = false;
@@ -604,7 +615,6 @@
       url = "github:napisani/procmux";
       flake = false;
     };
-    pyprland.url = "github:hyprland-community/pyprland";
     q6voiced = {
       url = "https://gitlab.postmarketos.org/postmarketOS/q6voiced/-/archive/0.3.1/q6voiced-0.3.1.tar.gz";
       flake = false;
@@ -748,6 +758,10 @@
     };
     virtual-desktops-only-on-primary = {
       url = "github:Ubiquitine/virtual-desktops-only-on-primary";
+      flake = false;
+    };
+    vmkatz = {
+      url = "github:nikaiw/VMkatz";
       flake = false;
     };
     wallpaper-effects = {

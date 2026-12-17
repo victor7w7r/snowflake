@@ -7,5 +7,6 @@
   inherit pkgs;
   pname = "angryoxide";
   src = inputs.angryoxide;
-  cargoHash = "sha256-Pkrg6EGGsrmz/zq27o9/plul5IAA8SuJVU8guoJHGzo=";
+  cargoHash = "sha256-dktJEcX4IbhwDyfptA6PZaAcvF6RRC+jWTspnHaof4s=";
+  nativeBuildInputs = with pkgs; [ sqlite ];
 })

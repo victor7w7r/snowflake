@@ -8,5 +8,5 @@
   pname = "neurosploit";
   src = inputs.neurosploit;
   sourceRoot = "source/neurosploit-rs";
-  cargoHash = "sha256-dktJEFF4gghwDyfptA6PZaAcvF6RRC+jWTspnHaof4s=";
+  cargoHash = "sha256-0TKRYExwpuW5QIj3MB8tsx9WhSAPeQ2zAu4xLtjtb/Y=";
 })

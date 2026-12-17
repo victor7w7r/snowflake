@@ -98,7 +98,6 @@
           inetutils
           lazyssh
           openresolv
-          rustscan
           speedtest-cli
           sshs
           tcpdump

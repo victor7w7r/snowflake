@@ -7,6 +7,5 @@
   inherit pkgs;
   pname = "vmkatz";
   src = inputs.vmkatz;
-  cargoHash = "sha256-cbJ3SSoxMTfEtjcqeFL8c76p8bMMf3lbcdGU3cGvRA=";
-  #nativeBuildInputs = with pkgs; [ pkg-config ];
+  cargoHash = "sha256-Pkrg6EGGsrmz/zq27o9/plul5Ij88SuJVU8guoJHGzo=";
 })
