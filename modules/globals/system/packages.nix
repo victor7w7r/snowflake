@@ -16,7 +16,6 @@
           inxi
           lemmeknow
           lsof
-          hexyl
           mommy
           p7zip
           phraze

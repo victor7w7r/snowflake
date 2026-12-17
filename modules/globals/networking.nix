@@ -97,7 +97,6 @@
           gping
           inetutils
           lazyssh
-          nmap
           openresolv
           rustscan
           speedtest-cli
