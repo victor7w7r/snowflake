@@ -24,7 +24,7 @@
       #docker exec -it linkding python manage.py createsuperuser --username=joe --email=joe@example.com
 
       containers = _: {
-        onedev = {
+        linkding = {
           image = "sissbruecker/linkding";
           autoStart = true;
           ports = [ "9090:9090" ];
