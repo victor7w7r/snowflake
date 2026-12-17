@@ -32,7 +32,7 @@
         "d /opt/resume 0755 1000 1000 -"
       ];
 
-      secrets.resume-env.file = ../../secrets/resume-env.age;
+      secrets.resume-env.file = ../../secrets/resume.age;
 
       containers = config: {
         postgres = {
