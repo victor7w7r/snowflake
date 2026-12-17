@@ -30,6 +30,7 @@ in
   "assets/secrets/seckey-d.age".publicKeys = keys;
   "assets/secrets/yabe.age".publicKeys = keys;
 
+  "modules/hosts/server/secrets/resume.age".publicKeys = keys;
   "modules/hosts/server/secrets/cloudflare-token.age".publicKeys = keys;
   "modules/hosts/server/secrets/copyparty-pass.age".publicKeys = keys;
   "modules/hosts/server/secrets/tailnet.age".publicKeys = keys;
