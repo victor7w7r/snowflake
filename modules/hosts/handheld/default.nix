@@ -45,7 +45,7 @@
           remote
           root
           persistence
-          podman
+          pods
           plasma._
           victor7w7r
           tools
