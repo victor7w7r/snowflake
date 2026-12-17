@@ -20,7 +20,6 @@
         gui._
         misc.comm
         misc.fetch
-        pentest._
 
         dev
         emulation

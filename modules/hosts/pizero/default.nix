@@ -58,7 +58,6 @@
             containers
             misc.fetch
             persistence
-            pentest._
 
             cockpit
             dev
@@ -158,9 +157,7 @@
                   grub.enable = false;
                   generic-extlinux-compatible.enable = true;
                 };
-                kernelPackages =
-                  (kernel.hosts.pizero pkgs "pizero" "aarch64-linux" pkgs.stdenv.hostPlatform.system)
-                  .pizero-kernelPackages;
+                kernelPackages = (kernel.hosts.pizero pkgs "pizero" "aarch64-linux" pkgs.stdenv.hostPlatform.system).pizero-kernelPackages;
               };
 
               services = {

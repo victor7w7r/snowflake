@@ -28,7 +28,6 @@
           cli._
           gui._
           misc._
-          pentest._
           zen._
 
           android

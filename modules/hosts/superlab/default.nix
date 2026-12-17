@@ -55,7 +55,6 @@
             #gui._
             misc.comm
             misc.fetch
-            pentest._
             #zen._
 
             #android
@@ -99,9 +98,7 @@
                   grub.enable = false;
                   generic-extlinux-compatible.enable = true;
                 };
-                kernelPackages =
-                  (kernel.hosts.superlab pkgs "superlab" "aarch64-linux" pkgs.stdenv.hostPlatform.system)
-                  .superlab-kernelPackages;
+                kernelPackages = (kernel.hosts.superlab pkgs "superlab" "aarch64-linux" pkgs.stdenv.hostPlatform.system).superlab-kernelPackages;
               };
             };
         };
