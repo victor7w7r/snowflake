@@ -46,7 +46,6 @@
         android
         containers
         bluetooth
-        #cockpit
         dev
         disks
         dolphin
@@ -61,7 +60,7 @@
         libvirt
         persistence
         plasma._
-        podman
+        pods
         remote
         root
         victor7w7r

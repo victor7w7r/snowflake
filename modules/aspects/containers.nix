@@ -1,6 +1,5 @@
 {
   den.aspects.containers = {
-
     nixos =
       { pkgs, ... }:
       {
@@ -25,7 +24,6 @@
           dockmate
           dive
           kompose
-          podman-tui
           #self'.packages.dockerfilegraph
           #self'.packages.dprs
           #self'.packages.supdock
