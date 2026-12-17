@@ -469,11 +469,11 @@
       flake = false;
     };
     linux-latest = {
-      url = "github:CachyOS/linux/cachyos-7.3.8-1";
+      url = "github:CachyOS/linux/cachyos-7.3.9-1";
       flake = false;
     };
     linux-lts = {
-      url = "github:CachyOS/linux/cachyos-6.18.67-1";
+      url = "github:CachyOS/linux/cachyos-6.18.68-1";
       flake = false;
     };
     linuxthemestore = {
