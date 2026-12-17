@@ -2,7 +2,6 @@
   den.aspects.podman =
     { lib, user, ... }:
     {
-
       nixos.environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
         ".local/share/containers"
       ];
