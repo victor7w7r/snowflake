@@ -33,9 +33,7 @@
               "${inputs.mobile-nixos}/overlay"
               |> (
                 route:
-                pkgs.callPackage "${route}/adbd" {
-                  libhybris = pkgs.callPackage "${route}/libhybris" { android-headers = pkgs.callPackage "${route}/android-headers" { }; };
-                }
+                pkgs.callPackage "${route}/adbd" { libhybris = pkgs.callPackage "${route}/libhybris" { android-headers = pkgs.callPackage "${route}/android-headers" { }; }; }
               )
               |> (adbd: "${adbd}/bin/adbd");
           };

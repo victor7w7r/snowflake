@@ -276,7 +276,7 @@
                   command = lib.getExe pkgs.nixfmt;
                   prepend_args = [
                     "--width"
-                    "150"
+                    "160"
                     "-s"
                   ];
                 };

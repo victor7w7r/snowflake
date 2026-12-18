@@ -15,31 +15,27 @@
       {
         isLts ? true,
       }:
-      map
-        (patch: "${inputs.bunker-patches}/patches/${lib.versions.majorMinor (if isLts then kernel-versions.lts else kernel-versions.latest)}/${patch}.patch")
-        [
-          "bunker/0008-disable-proc_kcore-by-default"
-          "clear/0001-net-dst-reduce-false-sharing-in-dst_entry"
-          "grapheneos/0001-disable-ldisc_autoload-by-default"
-          "grapheneos/0004-disable-memory_hotplug-by-default"
-          "xanmod/0003-block-set-rq_affinity-to-force-complete-I-O-on-same-"
-          "xanmod/0004-block-mq-deadline-disable-front_merges-by-default"
-          "xanmod/0005-block-mq-deadline-increase-write-priority-to-improve"
-          "xanmod/0006-vfs-decrease-rate-at-which-caches-are-reclaimed"
-          "xanmod/0008-wait-allow-__wake_up_pollfree-from-GPL-modules"
-          "xanmod/0009-file-export-file_close_fd-for-GPL-modules"
-          "xanmod/0010-binder-give-binder_alloc-its-own-debug-mask-file"
-          "xanmod/0011-binder-turn-into-loadable-module"
-          #"xanmod/0012-tcp-add-sysctl-to-skip-collapse-when-receive-buffer-"
-          "xanmod/0014-dm-crypt-Disable-workqueues-for-crypto-ops"
-          "zen/0009-mm-set-default-max-map-count-to-INT_MAX-5"
-        ];
+      map (patch: "${inputs.bunker-patches}/patches/${lib.versions.majorMinor (if isLts then kernel-versions.lts else kernel-versions.latest)}/${patch}.patch") [
+        "bunker/0008-disable-proc_kcore-by-default"
+        "clear/0001-net-dst-reduce-false-sharing-in-dst_entry"
+        "grapheneos/0001-disable-ldisc_autoload-by-default"
+        "grapheneos/0004-disable-memory_hotplug-by-default"
+        "xanmod/0003-block-set-rq_affinity-to-force-complete-I-O-on-same-"
+        "xanmod/0004-block-mq-deadline-disable-front_merges-by-default"
+        "xanmod/0005-block-mq-deadline-increase-write-priority-to-improve"
+        "xanmod/0006-vfs-decrease-rate-at-which-caches-are-reclaimed"
+        "xanmod/0008-wait-allow-__wake_up_pollfree-from-GPL-modules"
+        "xanmod/0009-file-export-file_close_fd-for-GPL-modules"
+        "xanmod/0010-binder-give-binder_alloc-its-own-debug-mask-file"
+        "xanmod/0011-binder-turn-into-loadable-module"
+        #"xanmod/0012-tcp-add-sysctl-to-skip-collapse-when-receive-buffer-"
+        "xanmod/0014-dm-crypt-Disable-workqueues-for-crypto-ops"
+        "zen/0009-mm-set-default-max-map-count-to-INT_MAX-5"
+      ];
 
     hardening =
       _:
-      map (patch: "${inputs.bunker-patches}/patches/${lib.versions.majorMinor kernel-versions.lts}/${patch}.patch") [
-        "bunker/0006-enable-kstack_erase-by-default"
-      ];
+      map (patch: "${inputs.bunker-patches}/patches/${lib.versions.majorMinor kernel-versions.lts}/${patch}.patch") [ "bunker/0006-enable-kstack_erase-by-default" ];
 
     latest-x86 =
       _:

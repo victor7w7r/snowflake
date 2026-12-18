@@ -77,8 +77,7 @@
     |> (base: {
       "${host}-kernel" = base;
       "${host}-allconfig" = base.configfile;
-      "${host}-kernelPackages" =
-        base |> pkgs.linuxPackagesFor |> (pkgs.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).kernelModuleLLVMOverride;
+      "${host}-kernelPackages" = base |> pkgs.linuxPackagesFor |> (pkgs.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).kernelModuleLLVMOverride;
 
       "${host}-config" = pkgs.runCommand "filtered-config" { } ''
         cp ${base.configfile} .config

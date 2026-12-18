@@ -21,8 +21,7 @@
     composite-host-guards =
       { host, ... }:
       let
-        isPhone =
-          host.name == "phone-enchilada" || host.name == "phone-fajita" || host.name == "phone-enchilada-tarball" || host.name == "phone-fajita-tarball";
+        isPhone = host.name == "phone-enchilada" || host.name == "phone-fajita" || host.name == "phone-enchilada-tarball" || host.name == "phone-fajita-tarball";
         isTpm = host.name == "server" || host.name == "handheld";
         isEfi = isTpm || host.name == "main" || host.name == "generic";
         isGraphicArm = isPhone || host.name == "superlab" || host.name == "superlab-tarball";
