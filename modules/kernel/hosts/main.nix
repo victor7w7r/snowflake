@@ -1,7 +1,6 @@
 { inputs, kernel, ... }:
 {
-  perSystem =
-    { pkgs, ... }: kernel.lib.package-gen pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system;
+  perSystem = { pkgs, ... }: kernel.lib.package-gen pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system;
 
   kernel.hosts.main =
     pkgs: host: arch: system:

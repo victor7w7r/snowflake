@@ -1,5 +1,4 @@
-{ disko, inputs, ... }:
-{
+{ disko, inputs, ... }: {
   den.aspects.generic.disks.nixos = {
     imports = [ inputs.disko.nixosModules.disko ];
     disko.devices = with disko; {

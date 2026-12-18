@@ -1,5 +1,4 @@
-{ kernel, ... }:
-{
+{ kernel, ... }: {
   kernel.patches.injector = pkgs: {
     asus = kernel.patches.asus pkgs;
     bunker = kernel.patches.bunker;

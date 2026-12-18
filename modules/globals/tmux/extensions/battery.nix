@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.battery = ''
+  tmux.ext.string.battery = /* sh */ ''
     linux_acpi() {
       arg=$1
       BAT=$(ls -d /sys/class/power_supply/*)

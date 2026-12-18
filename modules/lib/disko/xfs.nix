@@ -1,5 +1,4 @@
-{ disko, lib, ... }:
-{
+{ disko, lib, ... }: {
   disko.xfs = {
     call =
       {
@@ -55,9 +54,7 @@
           "-L"
           (if name != null then name else nameLvm)
           "-d"
-          "agcount=${
-            if isRaid || isVmStorage || isSolid then "4" else "2"
-          }${if isRaid then ",sunit=1024,swidth=4096" else ",cowextsize=64"}"
+          "agcount=${if isRaid || isVmStorage || isSolid then "4" else "2"}${if isRaid then ",sunit=1024,swidth=4096" else ",cowextsize=64"}"
         ];
       }
       |> (

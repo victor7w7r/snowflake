@@ -1,5 +1,4 @@
-{ kernel, lib, ... }:
-{
+{ kernel, lib, ... }: {
   kernel.config.features = with lib.kernel; {
     apply =
       with kernel.config.features;

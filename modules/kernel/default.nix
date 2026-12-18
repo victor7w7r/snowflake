@@ -1,5 +1,4 @@
-{ inputs, kernel-versions, ... }:
-{
+{ inputs, kernel-versions, ... }: {
   imports = [ (inputs.den.namespace "kernel" true) ];
 
   _module.args = {

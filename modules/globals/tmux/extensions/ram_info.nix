@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.ram-ping = ''
+  tmux.ext.string.ram-ping = /* sh */ ''
     get_ratio() {
       case $(uname -s) in
       Linux)

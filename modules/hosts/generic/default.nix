@@ -1,19 +1,14 @@
-{ den, inputs, ... }:
-{
+{ den, inputs, ... }: {
   perSystem.packages = {
     generic-x86-toplevel = inputs.self.nixosConfigurations.generic-x86.config.system.build.toplevel;
-    generic-x86-cross-toplevel =
-      inputs.self.nixosConfigurations.generic-x86-cross.config.system.build.toplevel;
+    generic-x86-cross-toplevel = inputs.self.nixosConfigurations.generic-x86-cross.config.system.build.toplevel;
     generic-arm-toplevel = inputs.self.nixosConfigurations.generic-arm.config.system.build.toplevel;
-    generic-arm-cross-toplevel =
-      inputs.self.nixosConfigurations.generic-arm-cross.config.system.build.toplevel;
+    generic-arm-cross-toplevel = inputs.self.nixosConfigurations.generic-arm-cross.config.system.build.toplevel;
 
     generic-x86-vm = inputs.self.nixosConfigurations.generic-x86.config.microvm.declaredRunner;
     generic-arm-vm = inputs.self.nixosConfigurations.generic-arm.config.microvm.declaredRunner;
-    generic-x86-cross-vm =
-      inputs.self.nixosConfigurations.generic-x86-cross.config.microvm.declaredRunner;
-    generic-arm-cross-vm =
-      inputs.self.nixosConfigurations.generic-arm-cross.config.microvm.declaredRunner;
+    generic-x86-cross-vm = inputs.self.nixosConfigurations.generic-x86-cross.config.microvm.declaredRunner;
+    generic-arm-cross-vm = inputs.self.nixosConfigurations.generic-arm-cross.config.microvm.declaredRunner;
   };
 
   den = {
@@ -78,11 +73,7 @@
           nixos = { pkgs, host, ... }: {
             nixpkgs.overlays = [ inputs.cachyos-kernel.overlays.pinned ];
             networking.hostName = "v7w7r-generic";
-            boot.kernelPackages =
-              if (host == "x86_64-linux") then
-                pkgs.cachyosKernels.linuxPackages.linux-cachyos-latest-lto
-              else
-                pkgs.linuxPackages_7_1;
+            boot.kernelPackages = if (host == "x86_64-linux") then pkgs.cachyosKernels.linuxPackages.linux-cachyos-latest-lto else pkgs.linuxPackages_7_1;
           };
         };
       };

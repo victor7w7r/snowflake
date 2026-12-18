@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.ssh = ''
+  tmux.ext.string.ssh = /* sh */ ''
     show_ssh_session_port=$1
 
     parse_ssh_port() {

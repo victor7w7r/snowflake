@@ -2,9 +2,7 @@
 {
   #inputs.nixpkgs-gcc11.url = "github:NixOS/nixpkgs/nixos-24.05";
 
-  perSystem =
-    { pkgs, ... }:
-    kernel.lib.package-gen pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system;
+  perSystem = { pkgs, ... }: kernel.lib.package-gen pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system;
 
   kernel.hosts.handheld =
     pkgs: host: arch: system:

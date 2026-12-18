@@ -1,5 +1,4 @@
-{ inputs, kernel, ... }:
-{
+{ inputs, kernel, ... }: {
   flake-file.inputs =
     "https://git.staropensource.de/StarOpenSource/Linux-Tachyon/archive"
     |> (url: {

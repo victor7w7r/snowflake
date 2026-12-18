@@ -48,14 +48,14 @@
       };
 
       stdenv =
-        pkgs.extend (_: prev: { llvmPackages = prev.llvmPackages_18; })
+        pkgs.extend (_: prev: { llvmPackages = prev.llvmPackages_19; })
         |> (pkgsLlvm16: (pkgsLlvm16.callPackage "${inputs.cachyos-kernel.outPath}/helpers.nix" { }).stdenvLLVM)
         |> (
           custStdenv:
           custStdenv.override {
             cc = pkgs.ccacheWrapper.override {
               inherit (custStdenv) cc;
-              extraConfig = ''
+              extraConfig = /* sh */ ''
                 export CCACHE_COMPRESS=1
                 export CCACHE_DIR="/var/cache/ccache"
                 export CCACHE_UMASK="007"

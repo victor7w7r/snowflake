@@ -1,47 +1,32 @@
-{
-  __findFile,
-  ...
-}:
+{ __findFile, ... }:
 {
   den.aspects.disks = {
-    includes = [
-      (<den/insecure> [
-        "ventoy-1.1.18"
-      ])
-    ];
+    includes = [ (<den/insecure> [ "ventoy-1.1.18" ]) ];
 
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          mtools
-        ];
-      };
+    os = { pkgs, ... }: { environment.systemPackages = [ pkgs.mtools ]; };
 
-    nixos =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          btdu
-          btrfs-progs
-          exfatprogs
-          f2fs-tools
-          ventoy
-          ntfs2btrfs
-          udiskie
-        ];
+    nixos = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        btdu
+        btrfs-progs
+        exfatprogs
+        f2fs-tools
+        ventoy
+        ntfs2btrfs
+        udiskie
+      ];
 
-        services = {
-          fstrim.enable = true;
-          btrfs.autoScrub = {
-            enable = false;
-            interval = "weekly";
-          };
-          snapper = {
-            snapshotRootOnBoot = true;
-            persistentTimer = true;
-          };
+      services = {
+        fstrim.enable = true;
+        btrfs.autoScrub = {
+          enable = false;
+          interval = "weekly";
+        };
+        snapper = {
+          snapshotRootOnBoot = true;
+          persistentTimer = true;
         };
       };
+    };
   };
 }

@@ -101,7 +101,7 @@
 
         ${pkgs.lib.optionalString removeLocalVersion "rm $out/localversion-next"}
 
-        ${pkgs.lib.optionalString (class != null) ''
+        ${pkgs.lib.optionalString (class != null) /* sh */ ''
           DTS_DIR="arch/${arch}/boot/dts"
 
           find "$DTS_DIR" -mindepth 1 -maxdepth 1 -type d ! -name "${class}" -exec rm -rf {} +

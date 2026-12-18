@@ -1,7 +1,6 @@
 {
   den.default.os = { pkgs, ... }: {
     programs.nixvim = {
-
       extraPackages = with pkgs; [ chafa ];
 
       extraConfigLua = ''

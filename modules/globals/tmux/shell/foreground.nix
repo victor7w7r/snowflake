@@ -1,6 +1,5 @@
-{ tmux, ... }:
-{
-  tmux.shell.string.foreground = ''
+{ tmux, ... }: {
+  tmux.shell.string.foreground = /* sh */ ''
     ${tmux.shell.string.palette}
     KAOMOJI=""
     ACTUALPROCESS=""

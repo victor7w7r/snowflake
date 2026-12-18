@@ -1,5 +1,4 @@
-{ kernel, ... }:
-{
+{ kernel, ... }: {
   den.aspects.phone.boot.nixos =
     {
       config,
@@ -40,9 +39,7 @@
           };
         };
 
-        kernelPackages =
-          (kernel.hosts.phone pkgs "phone" "aarch64-linux" pkgs.stdenv.hostPlatform.system)
-          .phone-kernelPackages;
+        kernelPackages = (kernel.hosts.phone pkgs "phone" "aarch64-linux" pkgs.stdenv.hostPlatform.system).phone-kernelPackages;
 
         kernelParams = [
           #"clk_ignore_unused"

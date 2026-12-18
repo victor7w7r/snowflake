@@ -1,7 +1,5 @@
-{ kernel, lib, ... }:
-{
+{ kernel, lib, ... }: {
   kernel.lib = {
-
     cross-calc =
       pkgs: arch: system:
       if arch == "x86_64-linux" && system == "aarch64-linux" then
@@ -38,7 +36,7 @@
                   flex
                 ];
 
-              shellHook = ''
+              shellHook = /* sh */ ''
                 TMP_DIR="/tmp/kconfig-${src."${host}-kernel".name}"
                 mkdir -p "$TMP_DIR"
                 cd "$TMP_DIR"

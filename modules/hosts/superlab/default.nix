@@ -76,31 +76,29 @@
             #xr
           ];
 
-          nixos =
-            { pkgs, self', ... }:
-            {
-              networking.hostName = "v7w7r-radxarock5b";
+          nixos = { pkgs, self', ... }: {
+            networking.hostName = "v7w7r-radxarock5b";
 
-              hardware = {
-                firmware = with self'.packages; [ armbian-firmware ];
-                deviceTree.name = "rockchip/rk3588-rock-5b.dtb";
-              };
-
-              systemd.tmpfiles.rules = [
-                "L+ /lib/firmware/rtl_nic - - - - /run/current-system/firmware/rtl_nic"
-                "L+ /lib/firmware/arm - - - - /run/current-system/firmware/arm"
-              ];
-
-              boot = {
-                kernelParams = [ "usbcore.autosuspend=-1" ];
-                extraModprobeConfig = "options usbcore autosuspend=-1";
-                loader = {
-                  grub.enable = false;
-                  generic-extlinux-compatible.enable = true;
-                };
-                kernelPackages = (kernel.hosts.superlab pkgs "superlab" "aarch64-linux" pkgs.stdenv.hostPlatform.system).superlab-kernelPackages;
-              };
+            hardware = {
+              firmware = with self'.packages; [ armbian-firmware ];
+              deviceTree.name = "rockchip/rk3588-rock-5b.dtb";
             };
+
+            systemd.tmpfiles.rules = [
+              "L+ /lib/firmware/rtl_nic - - - - /run/current-system/firmware/rtl_nic"
+              "L+ /lib/firmware/arm - - - - /run/current-system/firmware/arm"
+            ];
+
+            boot = {
+              kernelParams = [ "usbcore.autosuspend=-1" ];
+              extraModprobeConfig = "options usbcore autosuspend=-1";
+              loader = {
+                grub.enable = false;
+                generic-extlinux-compatible.enable = true;
+              };
+              kernelPackages = (kernel.hosts.superlab pkgs "superlab" "aarch64-linux" pkgs.stdenv.hostPlatform.system).superlab-kernelPackages;
+            };
+          };
         };
       };
     };

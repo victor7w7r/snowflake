@@ -1,84 +1,82 @@
 {
-  den.default.nixos =
-    { pkgs, isWsl, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        #boxxy
-        age
-        firejail
-        libfido2
-        luksmeta
-        pam_u2f
-        veracrypt
-        yubikey-manager
+  den.default.nixos = { pkgs, isWsl, ... }: {
+    environment.systemPackages = with pkgs; [
+      #boxxy
+      age
+      firejail
+      libfido2
+      luksmeta
+      pam_u2f
+      veracrypt
+      yubikey-manager
+      yubikey-personalization
+    ];
+
+    programs.yubikey-manager.enable = true;
+
+    services = {
+      fail2ban.enable = true;
+      pcscd.enable = true;
+      udev.packages = with pkgs; [
         yubikey-personalization
+        libfido2
+        libu2f-host
       ];
+      #opensnitch.enable = true;
+      #clamav = {
+      #  daemon.enable = true;
+      #  updater.enable = true;
+      #  scanner.enable = true;
+      #};
+      #
+    };
 
-      programs.yubikey-manager.enable = true;
-
-      services = {
-        fail2ban.enable = true;
-        pcscd.enable = true;
-        udev.packages = with pkgs; [
-          yubikey-personalization
-          libfido2
-          libu2f-host
-        ];
-        #opensnitch.enable = true;
-        #clamav = {
-        #  daemon.enable = true;
-        #  updater.enable = true;
-        #  scanner.enable = true;
-        #};
-        #
+    security = {
+      apparmor = {
+        enable = !isWsl;
+        enableCache = true;
       };
-
-      security = {
-        apparmor = {
-          enable = !isWsl;
-          enableCache = true;
+      #clamav-gui clamav-unofficial-sigs
+      pam = {
+        services = {
+          login.u2fAuth = true;
+          sudo.u2fAuth = true;
+          y2f.enable = true;
         };
-        #clamav-gui clamav-unofficial-sigs
-        pam = {
-          services = {
-            login.u2fAuth = true;
-            sudo.u2fAuth = true;
-            y2f.enable = true;
-          };
-          u2f = {
-            enable = true;
-            control = "sufficient";
-            settings = {
-              cue = true;
-              authFile = "/etc/u2f_keys";
-            };
-          };
-        };
-        polkit.enable = true;
-        rtkit.enable = true;
-        sudo-rs = {
+        u2f = {
           enable = true;
-          package = pkgs.sudo-rs;
-          execWheelOnly = true;
-          wheelNeedsPassword = false;
-          extraRules = [
-            {
-              users = [
-                "victor7w7r"
-                "snowflake"
-              ];
-              commands = [
-                {
-                  command = "ALL";
-                  options = [
-                    "NOPASSWD"
-                    "SETENV"
-                  ];
-                }
-              ];
-            }
-          ];
+          control = "sufficient";
+          settings = {
+            cue = true;
+            authFile = "/etc/u2f_keys";
+          };
         };
+      };
+      polkit.enable = true;
+      rtkit.enable = true;
+      sudo-rs = {
+        enable = true;
+        package = pkgs.sudo-rs;
+        execWheelOnly = true;
+        wheelNeedsPassword = false;
+        extraRules = [
+          {
+            users = [
+              "victor7w7r"
+              "snowflake"
+            ];
+            commands = [
+              {
+                command = "ALL";
+                options = [
+                  "NOPASSWD"
+                  "SETENV"
+                ];
+              }
+            ];
+          }
+        ];
       };
     };
+  };
 }

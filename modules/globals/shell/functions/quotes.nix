@@ -1,8 +1,7 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   den.default.provides.to-users.homeManager.programs =
     let
-      lolquotes = ''
+      lolquotes = /* sh */ ''
         case $((RANDOM % 90)) in
           0) echo "El amor por el teléfono ~~" ;;
           1) echo "Van dos en una moto y se cae el del medio jaja xddxd" ;;
@@ -99,7 +98,7 @@
           93) echo "picadura de la cobra gey" ;;
         esac
       '';
-      random-quote = ''
+      random-quote = /* sh */ ''
         if ! command -v fortune &>/dev/null; then
           case $(((RANDOM % 1) + 1)) in
           1) lolquotes ;;
@@ -118,14 +117,14 @@
       zsh.siteFunctions = {
         inherit lolquotes random-quote;
       };
-      bash.bashrcExtra = lib.mkOrder 750 ''
-          lolquotes() {
-            ${lolquotes}
-          }
+      bash.bashrcExtra = lib.mkOrder 750 /* sh */ ''
+        lolquotes() {
+          ${lolquotes}
+        }
 
-          random-quote() {
-            ${random-quote}
-          }
-        '';
+        random-quote() {
+          ${random-quote}
+        }
+      '';
     };
 }

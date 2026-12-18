@@ -1,5 +1,4 @@
-{ disko, inputs, ... }:
-{
+{ disko, inputs, ... }: {
   den.aspects =
     with disko;
     let

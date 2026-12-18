@@ -1,5 +1,4 @@
-{ disko, inputs, ... }:
-{
+{ disko, inputs, ... }: {
   den.aspects.pizero.disks.nixos = with disko; {
     imports = [ inputs.disko.nixosModules.disko ];
     fileSystems = {

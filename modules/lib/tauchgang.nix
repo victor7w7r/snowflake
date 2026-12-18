@@ -1,5 +1,4 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   _module.args.tauchgang =
     pkgs: isFajita:
     (pkgs.buildUBoot {
@@ -14,9 +13,7 @@
       };
 
       defconfig = "qcom_defconfig qcom-phone.config tauchgang.config";
-      extraConfig = ''CONFIG_DEFAULT_DEVICE_TREE="qcom/sdm845-oneplus-${
-        if isFajita then "fajita" else "enchilada"
-      }"'';
+      extraConfig = ''CONFIG_DEFAULT_DEVICE_TREE="qcom/sdm845-oneplus-${if isFajita then "fajita" else "enchilada"}"'';
 
       filesToInstall = [
         "u-boot-nodtb.bin"

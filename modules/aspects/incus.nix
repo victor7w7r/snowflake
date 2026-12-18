@@ -1,9 +1,7 @@
 {
   den.aspects.incus.nixos = { lib, pkgs, ... }: {
     environment = {
-      systemPackages = with pkgs; [
-        lxcfs
-      ];
+      systemPackages = [ pkgs.lxcfs ];
       persistence."/nix/persist".directories = lib.mkAfter [
         "/var/lib/incus"
         "/var/lib/lxc"

@@ -78,7 +78,7 @@
             flex
           ];
 
-        shellHook = ''
+        shellHook = /* sh */ ''
           TMP_DIR="/tmp/kconfig-${uboot.name}"
           mkdir -p "$TMP_DIR"
           cd "$TMP_DIR"

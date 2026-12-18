@@ -1,5 +1,4 @@
-{ disko, lib, ... }:
-{
+{ disko, lib, ... }: {
   disko.f2fs = {
     call =
       {

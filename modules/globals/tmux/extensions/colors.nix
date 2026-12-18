@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.colors = ''
+  tmux.ext.string.colors = /* sh */ ''
     if [ -d /dev/shm ]; then
       CACHE_FILE="/dev/shm/colors.exectmux"
     else

@@ -1,5 +1,4 @@
-{ disko, inputs, ... }:
-{
+{ disko, inputs, ... }: {
   den.aspects.handheld.disks.nixos = {
     imports = [ inputs.disko.nixosModules.disko ];
     fileSystems = {
@@ -8,12 +7,12 @@
     };
     boot.resumeDevice = "/dev/mapper/swapcrypt";
     swapDevices = [
-       {
-         device = "/dev/mapper/swapcrypt";
-         discardPolicy = "both";
-         options = [ "nofail" ];
-       }
-     ];
+      {
+        device = "/dev/mapper/swapcrypt";
+        discardPolicy = "both";
+        options = [ "nofail" ];
+      }
+    ];
     disko.devices.disk = with disko; {
       root = disk.root { };
       main = disk.gpt {

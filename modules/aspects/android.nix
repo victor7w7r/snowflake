@@ -1,17 +1,15 @@
 {
   den.aspects.android = {
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          androguard
-          android-file-transfer
-          android-tools
-          payload-dumper-go
-          scrcpy
-          spytrap-adb
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        androguard
+        android-file-transfer
+        android-tools
+        payload-dumper-go
+        scrcpy
+        spytrap-adb
+      ];
+    };
 
     nixos =
       {

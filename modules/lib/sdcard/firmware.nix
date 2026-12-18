@@ -1,5 +1,5 @@
 {
-  sdcard.lib.firmware = populateFirmwareCommands: ''
+  sdcard.lib.firmware = populateFirmwareCommands: /* sh */ ''
     echo "Creating and populate firmware..."
 
     eval $(partx boot.img -o START,SECTORS --nr 1 --pairs)

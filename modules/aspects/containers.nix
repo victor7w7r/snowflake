@@ -1,35 +1,31 @@
 {
   den.aspects.containers = {
-    nixos =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          distrobox
-          distrobox-tui
-          fuse-overlayfs
-          gomanagedocker
-          oxker
-          pods
-        ];
-      };
+    nixos = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        distrobox
+        distrobox-tui
+        fuse-overlayfs
+        gomanagedocker
+        oxker
+        pods
+      ];
+    };
 
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          arion
-          ctop
-          container2wasm
-          devbox
-          dockmate
-          dive
-          kompose
-          #self'.packages.dockerfilegraph
-          #self'.packages.dprs
-          #self'.packages.supdock
-          #self'.packages.runlike
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        arion
+        ctop
+        container2wasm
+        devbox
+        dockmate
+        dive
+        kompose
+        #self'.packages.dockerfilegraph
+        #self'.packages.dprs
+        #self'.packages.supdock
+        #self'.packages.runlike
+      ];
+    };
     provides.to-users.homeManager.programs.lazydocker.enable = true;
   };
 }

@@ -121,7 +121,7 @@
           postCreateHook = ''
             ${
               if isRoot then
-                ''
+                /* sh */ ''
                   zfs snapshot zroot/${preDataset}/root@empty
                   zfs snapshot zroot/${preDataset}/root@lastboot
                 ''
@@ -130,7 +130,7 @@
             }
             ${
               if enableSnap then
-                ''
+                /* sh */ ''
                   zfs list -t snapshot -H -o name \
                   | grep -E '^${pool}/${preDataset}/${name}@empty$' \
                   || zfs snapshot ${pool}/${preDataset}/${name}@empty

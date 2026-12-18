@@ -1,7 +1,6 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   den.default.provides.to-users.homeManager.programs =
-    ''
+    /* sh */ ''
       bofh_quotes=(
         "clock speed"
         "solar flares"

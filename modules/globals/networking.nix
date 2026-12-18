@@ -85,25 +85,23 @@
         };
       };
 
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          #ariang
-          screego
-          curlFull
-          doggo
-          #self'.packages.goto
-          gping
-          inetutils
-          lazyssh
-          openresolv
-          speedtest-cli
-          sshs
-          tcpdump
-          wget
-          wol
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        #ariang
+        screego
+        curlFull
+        doggo
+        #self'.packages.goto
+        gping
+        inetutils
+        lazyssh
+        openresolv
+        speedtest-cli
+        sshs
+        tcpdump
+        wget
+        wol
+      ];
+    };
   };
 }

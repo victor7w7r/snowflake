@@ -54,12 +54,5 @@
       };
     };
 
-  flake.overlays.default =
-    _: prev:
-    withSystem prev.stdenv.hostPlatform.system (
-      { config, ... }:
-      {
-        local = config.packages;
-      }
-    );
+  flake.overlays.default = _: prev: withSystem prev.stdenv.hostPlatform.system ({ config, ... }: { local = config.packages; });
 }

@@ -1,5 +1,4 @@
-{ lib, tmux, ... }:
-{
+{ lib, tmux, ... }: {
   den.default.provides.to-users.homeManager = { pkgs, ... }: {
     programs.tmux.extraConfig =
       let

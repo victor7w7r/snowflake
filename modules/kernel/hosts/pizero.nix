@@ -5,8 +5,7 @@
   ...
 }:
 {
-  perSystem =
-    { pkgs, ... }: kernel.lib.package-gen pkgs "pizero" "aarch64-linux" pkgs.stdenv.hostPlatform.system;
+  perSystem = { pkgs, ... }: kernel.lib.package-gen pkgs "pizero" "aarch64-linux" pkgs.stdenv.hostPlatform.system;
 
   kernel.hosts.pizero =
     pkgs: host: arch: system:

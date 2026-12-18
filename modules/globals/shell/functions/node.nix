@@ -29,7 +29,7 @@
           brf
           ;
       };
-      bash.bashrcExtra = lib.mkOrder 800 ''
+      bash.bashrcExtra = lib.mkOrder 800 /* sh */ ''
         bqq() {
           ${bqq}
         }

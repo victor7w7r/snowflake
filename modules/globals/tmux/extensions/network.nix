@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.network = ''
+  tmux.ext.string.network = /* sh */ ''
     get_ssid() {
       case $(uname -s) in
       Linux)

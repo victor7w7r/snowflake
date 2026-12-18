@@ -33,7 +33,6 @@
         sessionVariables.LIBVIRT_DEFAULT_URI = [ "qemu:///system" ];
 
         systemPackages = with pkgs; [
-          bridge-utils
           nemu
           netcat-openbsd
           OVMFFull

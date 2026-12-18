@@ -1,5 +1,4 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   den.default.provides.to-users.homeManager.programs =
     let
       s = ''sudo "$@"'';
@@ -10,13 +9,13 @@
       tka = "tmux ls | cut -d : -f 1 | xargs -I {} tmux kill-session -t {}";
       tna = ''tmux new-session -As "$(basename "$PWD" | tr . -)"'';
       bin = ''ln -sr "$(realpath "$1")" /usr/local/bin/'';
-      path_add = ''
+      path_add = /* sh */ ''
         if [[ ":$PATH:" != *":$1:"* ]]; then
           export PATH="$PATH:$1"
         fi
         echo "Updated PATH: $PATH"
       '';
-      compress = ''
+      compress = /* sh */ ''
         if [[ -n "$1" ]]; then
           local file=$1
           shift
@@ -33,7 +32,7 @@
           echo 'usage: compress <foo.tar.gz> ./foo ./bar'
         fi
       '';
-      fkill = ''
+      fkill = /* sh */ ''
         local pids
         if [ "$OS" = "Linux" ]; then
           pids=$(ps -f -u $USER | sed 1d | fzf | awk '{print $2}')
@@ -48,21 +47,21 @@
           echo "$pids" | xargs kill -9 "$@"
         fi
       '';
-      mux = ''
+      mux = /* sh */ ''
         if [ $# -eq 1 ] && [ "$1" = "stop" ]; then
           tmuxinator stop "$(tmux display-message -p '#S')"
         else
           tmuxinator "$@"
         fi
       '';
-      mvcd = ''
+      mvcd = /* sh */ ''
         if [ $# -gt 1 ]; then
           mkdir -p "$2"
           mv "$1" "$2"
           cd "$2"
         fi
       '';
-      cheat = ''
+      cheat = /* sh */ ''
         navi_command='navi --print --fzf-overrides "--no-multi --no-height --no-sort"'
         if [ $# -eq 0 ]; then
           eval $navi_command
@@ -70,7 +69,7 @@
           eval $navi_command --query "$@"
         fi
       '';
-      cwd = ''
+      cwd = /* sh */ ''
         if [ "$OS" = "Linux" ]; then
           echo -n "$(echo $PWD | sed "s|^$HOME|~|")" | tr -d "\r\n" | xclip -selection clipboard -i
         elif [ "$OS" = "Darwin" ]; then
@@ -80,7 +79,7 @@
           echo -n "$(echo $PWD | sed "s|^$HOME|~|")" | tr -d "\r\n" | tmux load-buffer -
         fi
       '';
-      bak = ''
+      bak = /* sh */ ''
         if [ $# -ne 1 ]; then
           echo "1 path must be supplied"
           return 1
@@ -104,7 +103,7 @@
           fi
         fi
       '';
-      ex = ''
+      ex = /* sh */ ''
         if [ -f "$1" ]; then
           filename=$(basename "$1")
           foldername=$(echo "$filename" | sed 's/\.[^.]*$//')
@@ -182,7 +181,7 @@
           ex
           ;
       };
-      bash.bashrcExtra = lib.mkOrder 650 ''
+      bash.bashrcExtra = lib.mkOrder 650 /* sh */ ''
         equals() {
           ${equals}
         }

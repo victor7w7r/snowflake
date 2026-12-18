@@ -1,5 +1,5 @@
 { lib, ... }: {
-  sdcard.lib.store = closureInfo: isHDD: storeLabel: isEntireDisk: ''
+  sdcard.lib.store = closureInfo: isHDD: storeLabel: isEntireDisk: /* sh */ ''
     mkdir -p repart.d
 
     useSubvols=${if isEntireDisk then "true" else "false"}
@@ -47,9 +47,7 @@
       echo "CopyFiles=$path:$targetPath" >> repart.d/10-store.conf
     done
 
-    export SYSTEMD_REPART_MKFS_OPTIONS_${
-      if isHDD then ''XFS="-f -m crc=1 -n size=64k"'' else ''BTRFS="-f"''
-    }
+    export SYSTEMD_REPART_MKFS_OPTIONS_${if isHDD then ''XFS="-f -m crc=1 -n size=64k"'' else ''BTRFS="-f"''}
 
     echo "Creating and compressing store partition..."
     faketime -f "1970-01-01 00:00:01" fakeroot \

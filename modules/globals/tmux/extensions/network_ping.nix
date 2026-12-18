@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.network-ping = ''
+  tmux.ext.string.network-ping = /* sh */ ''
     ping_function() {
       case $(uname -s) in
       Linux | Darwin)

@@ -1,25 +1,23 @@
 { den, ... }:
 {
   den.policies = {
-    host-guards =
-      { host, ... }:
-      [
-        (den.lib.policy.resolve {
-          isGeneric = host.name == "generic";
-          isHandheld = host.name == "handheld";
-          isMinimalLive = host.name == "minimal-live";
-          isGraphicalLive = host.name == "graphical-live";
-          isMain = host.name == "main";
-          isMainMac = host.name == "main-mac";
-          isPhoneEnchilada = host.name == "phone-enchilada" || host.name == "phone-enchilada-tarball";
-          isPhoneFajita = host.name == "phone-fajita" || host.name == "phone-fajita-tarball";
-          isWsl = host.name == "win-subsystem";
+    host-guards = { host, ... }: [
+      (den.lib.policy.resolve {
+        isGeneric = host.name == "generic";
+        isHandheld = host.name == "handheld";
+        isMinimalLive = host.name == "minimal-live";
+        isGraphicalLive = host.name == "graphical-live";
+        isMain = host.name == "main";
+        isMainMac = host.name == "main-mac";
+        isPhoneEnchilada = host.name == "phone-enchilada" || host.name == "phone-enchilada-tarball";
+        isPhoneFajita = host.name == "phone-fajita" || host.name == "phone-fajita-tarball";
+        isWsl = host.name == "win-subsystem";
 
-          isPiZero = host.name == "pizero" || host.name == "pizero-tarball";
-          isServer = host.name == "server";
-          isSuperlab = host.name == "superlab" || host.name == "superlab-tarball";
-        })
-      ];
+        isPiZero = host.name == "pizero" || host.name == "pizero-tarball";
+        isServer = host.name == "server";
+        isSuperlab = host.name == "superlab" || host.name == "superlab-tarball";
+      })
+    ];
 
     composite-host-guards =
       { host, ... }:
@@ -51,30 +49,26 @@
         })
       ];
 
-    sys-guards =
-      { host, ... }:
-      [
-        (den.lib.policy.resolve {
-          isX86 = host.system == "x86_64-linux";
-          isArm = host.system == "aarch64-linux";
-          isArmv7 = host.system == "armv7l-linux";
-          isNixos = host.class == "nixos";
-          isDarwin = host.class == "darwin";
-        })
-      ];
+    sys-guards = { host, ... }: [
+      (den.lib.policy.resolve {
+        isX86 = host.system == "x86_64-linux";
+        isArm = host.system == "aarch64-linux";
+        isArmv7 = host.system == "armv7l-linux";
+        isNixos = host.class == "nixos";
+        isDarwin = host.class == "darwin";
+      })
+    ];
 
-    sysctl-to-boot =
-      { host, ... }:
-      [
-        (den.lib.policy.route {
-          fromClass = "sysctl";
-          intoClass = host.class;
-          path = [
-            "boot"
-            "kernel"
-          ];
-        })
-      ];
+    sysctl-to-boot = { host, ... }: [
+      (den.lib.policy.route {
+        fromClass = "sysctl";
+        intoClass = host.class;
+        path = [
+          "boot"
+          "kernel"
+        ];
+      })
+    ];
   };
 
   den.default.includes = with den.policies; [

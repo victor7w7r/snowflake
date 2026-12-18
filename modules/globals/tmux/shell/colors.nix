@@ -1,6 +1,5 @@
-{ tmux, ... }:
-{
-  tmux.shell.string.colors = ''
+{ tmux, ... }: {
+  tmux.shell.string.colors = /* sh */ ''
     ${tmux.shell.string.palette}
 
     if [ -d /dev/shm ]; then CACHE_FILE="/dev/shm/colors.exectmux"; else CACHE_FILE="/tmp/colors.exectmux"; fi

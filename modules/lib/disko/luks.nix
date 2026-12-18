@@ -1,5 +1,4 @@
-{ disko, ... }:
-{
+{ disko, ... }: {
   disko.luks = {
     call =
       {

@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.mommy = ''
+  tmux.ext.string.mommy = /* sh */ ''
     commandexist() {
       command -v "$1" &>/dev/null
     }

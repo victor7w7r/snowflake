@@ -1,5 +1,4 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   den.default.provides.to-users.homeManager.programs.tmux.extraConfig = lib.mkOrder 200 ''
     set -ga terminal-overrides ",xterm-256color:Tc,xterm-kitty:cnorm=\e[?12h\e[?25h,kmscon:Tc,vt100:Tc,vt102:Tc"
     set -s copy-command 'wl-copy'

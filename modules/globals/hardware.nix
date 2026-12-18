@@ -1,15 +1,13 @@
 {
   den.default = {
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          cpulimit
-          cyme
-          pciutils
-          usbutils
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        cpulimit
+        cyme
+        pciutils
+        usbutils
+      ];
+    };
 
     nixos =
       {

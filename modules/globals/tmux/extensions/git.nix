@@ -1,5 +1,5 @@
 {
-  tmux.ext.string.git = ''
+  tmux.ext.string.git = /* sh */ ''
     getChanges() {
       declare -i added=0
       declare -i modified=0

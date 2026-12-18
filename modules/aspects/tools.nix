@@ -10,34 +10,32 @@
   };
 
   den.aspects.tools = {
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          alejandra
-          cached-nix-shell
-          comma
-          cachix
-          deadnix
-          lorri
-          manix
-          namaka
-          niv
-          nix-diff
-          nix-du
-          nix-health
-          nix-init
-          nix-melt
-          nix-output-monitor
-          nix-search-cli
-          nix-tree
-          nix-update
-          nvd
-          optnix
-          pkgtop
-          statix
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        alejandra
+        cached-nix-shell
+        comma
+        cachix
+        deadnix
+        lorri
+        manix
+        namaka
+        niv
+        nix-diff
+        nix-du
+        nix-health
+        nix-init
+        nix-melt
+        nix-output-monitor
+        nix-search-cli
+        nix-tree
+        nix-update
+        nvd
+        optnix
+        pkgtop
+        statix
+      ];
+    };
 
     nixos = {
       #imports = [ inputs.nix-search-tv.packages.x86_64-linux.default ];
@@ -46,25 +44,27 @@
       ];
     };
 
-    pprovides.to-users.homeManager =
+    provides.to-users.homeManager =
       { lib, pkgs, ... }:
       let
         isLinux = pkgs.stdenv.hostPlatform.isLinux;
       in
       {
-        imports = lib.optionals isLinux [
-          inputs.nix-index-database.homeModules.nix-index
-        ];
+        /*
+          imports = lib.optionals isLinux [
+            inputs.nix-index-database.homeModules.nix-index
+          ];
 
-        config = lib.mkIf isLinux {
-          programs = {
-            nix-index-database.comma.enable = true;
-            nix-index = {
-              enable = true;
-              enableZshIntegration = true;
+          config = lib.mkIf isLinux {
+            programs = {
+              nix-index-database.comma.enable = true;
+              nix-index = {
+                enable = true;
+                enableZshIntegration = true;
+              };
             };
           };
-        };
+        */
       };
   };
 }

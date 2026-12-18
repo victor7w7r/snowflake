@@ -29,7 +29,7 @@ let
 in
 rustBuild {
   inherit pkgs;
-  cargoHash = "sha256-GGkb8KWc2ZicSOKMErS+a97PT983weioDyE79HRxa4I=";
+  cargoHash = "sha256-T+fe7rQhThFMyZ8SdDQ8HwbnlUrO38jGk5NHpJrzxrY=";
   pname = "kmp-lsp";
   src = inputs.kmp-lsp;
 

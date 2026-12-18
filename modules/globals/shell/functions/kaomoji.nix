@@ -1,7 +1,6 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   den.default.provides.to-users.homeManager.programs =
-    ''
+    /* sh */ ''
       case $((RANDOM % 45)) in
         0) printf "〜⁠(⁠꒪⁠꒳⁠꒪⁠)⁠〜" ;;
         1) printf "∑( ºロº) !!" ;;
@@ -54,9 +53,9 @@
     |> (kaomoji: {
       zsh.siteFunctions.kaomoji = kaomoji;
       bash.bashrcExtra = lib.mkOrder 600 ''
-          kaomoji() {
-            ${kaomoji}
-          }
-        '';
+        kaomoji() {
+          ${kaomoji}
+        }
+      '';
     });
 }

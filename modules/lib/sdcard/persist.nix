@@ -2,7 +2,7 @@
   sdcard.lib.persist =
     persistLabel:
     ''faketime -f "1970-01-01 00:00:01" fakeroot''
-    |> (fakeInvoke: ''
+    |> (fakeInvoke: /* sh */ ''
       echo "Creating persist partition in f2fs..."
 
       persistSizeMB=2048

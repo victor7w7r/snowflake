@@ -1,6 +1,6 @@
 {
   den.default = {
-    nixos.programs.bash.interactiveShellInit = ''
+    nixos.programs.bash.interactiveShellInit = /* sh */ ''
       if [[ $- == *i* ]] && [ -z "$ZSH_VERSION" ]; then
         exec zsh
       fi
@@ -16,7 +16,7 @@
       {
         programs =
           let
-            tmux-init = ''
+            tmux-init = /* sh */ ''
               [[ $- != *i* ]] && return
               if [[ -z "$TMUX" \
                   && -z "$SSH_TTY" \
@@ -25,7 +25,7 @@
                   exec tmux new-session
               fi
             '';
-            kitty = ''
+            kitty = /* sh */ ''
               if [[ -n "$KITTY_PID" ]]; then
                 alias ssh="kitty +kitten ssh $@"
                 alias ssh-compat="TERM=xterm-256color \ssh"
@@ -39,7 +39,7 @@
               "$HOME/.emacs.d/bin"
             ''
             + (lib.optionalString (!pkgs.stdenv.hostPlatform.isLinux) "");
-            exports = ''
+            exports = /* sh */ ''
               if [[ "$TERM_PROGRAM" == "zed" ]]; then
                 export EDITOR="zed"
                 export VISUAL="zed --wait"
@@ -49,55 +49,56 @@
                 export TERM="xterm-kitty"
               fi
             '';
-            greetings = ''
-              commandexist() {
-                command -v "$1" &>/dev/null
-              }
+            greetings =
+              /* sh */ ''
+                commandexist() {
+                  command -v "$1" &>/dev/null
+                }
 
-              if [[ "$OSTYPE" == "darwin"* ]]; then
-                if commandexist clolcat; then
-                  uname -v | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  echo -e ""
+                if [[ "$OSTYPE" == "darwin"* ]]; then
+                  if commandexist clolcat; then
+                    uname -v | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    echo -e ""
+                  else
+                    uname -v
+                    kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    echo -e ""
+                  fi
                 else
-                  uname -v
-                  kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  echo -e ""
+                  if commandexist clolcat; then
+                    uname -s -m -v -r | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    echo -e ""
+                  elif commandexist meow; then
+                    uname -s -m -v -r | meow
+                    kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    echo -e ""
+                  else
+                    uname -s -m -v -r
+                    kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                    echo -e ""
+                  fi
                 fi
-              else
-                if commandexist clolcat; then
-                  uname -s -m -v -r | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  echo -e ""
-                elif commandexist meow; then
-                  uname -s -m -v -r | meow
-                  kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  echo -e ""
-                else
-                  uname -s -m -v -r
-                  kaomoji | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-                  echo -e ""
+
+                if commandexist cowsay && commandexist clolcat; then
+                  random-quote | cowthink "$(random-opts)" --random | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
+                elif commandexist cowsay && commandexist meow; then
+                  random-quote | cowsay "$(random-opts)" --random | meow
+                elif commandexist cowsay; then
+                  random-quote | cowsay "$(random-opts)" --random
                 fi
-              fi
 
-              if commandexist cowsay && commandexist clolcat; then
-                random-quote | cowthink "$(random-opts)" --random | clolcat -F 0.2 -S "$(( RANDOM % 21 ))"
-              elif commandexist cowsay && commandexist meow; then
-                random-quote | cowsay "$(random-opts)" --random | meow
-              elif commandexist cowsay; then
-                random-quote | cowsay "$(random-opts)" --random
-              fi
-
-            ''
-            + (lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
-              export HISTFILE="/nix/persist/home/victor7w7r/.zsh_history"
-            '');
+              ''
+              + (lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+                export HISTFILE="/nix/persist/home/victor7w7r/.zsh_history"
+              '');
           in
           {
             zsh.initContent = lib.mkMerge [
               (lib.mkOrder 450 tmux-init)
               (lib.mkOrder 500 kitty)
-              (lib.mkOrder 550 ''
+              (lib.mkOrder 550 /* sh */ ''
                 echo -ne '\e[?12h'
 
                 unsetopt BEEP
@@ -134,7 +135,7 @@
             bash.bashrcExtra = lib.mkMerge [
               (lib.mkOrder 450 tmux-init)
               (lib.mkOrder 500 kitty)
-              (lib.mkOrder 600 ''
+              (lib.mkOrder 600 /* sh */ ''
                 paths=(
                   ${paths}
                 )
@@ -150,7 +151,7 @@
                 fi
               '')
               (lib.mkOrder 1000 greetings)
-              (lib.mkOrder 1100 ''
+              (lib.mkOrder 1100 /* sh */ ''
                 post() {
                   local last_exit=$1
 

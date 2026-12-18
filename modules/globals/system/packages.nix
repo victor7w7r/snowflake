@@ -1,43 +1,41 @@
 {
   den.default = {
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          atool
-          brush
-          bunster
-          choose
-          clolcat
-          file
-          #self'.packages.hf
-          gnused
-          gnutar
-          inxi
-          lemmeknow
-          lsof
-          mommy
-          p7zip
-          phraze
-          progress
-          pv
-          ripgrep
-          rsyncy
-          sshfs
-          sd
-          sig
-          sqlite
-          #self'.packages.texoxide
-          tmux
-          tre-command
-          xz
-          (python3.withPackages (
-            ps: with ps; [
-              requests
-            ]
-          ))
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        atool
+        brush
+        bunster
+        choose
+        clolcat
+        file
+        #self'.packages.hf
+        gnused
+        gnutar
+        inxi
+        lemmeknow
+        lsof
+        mommy
+        p7zip
+        phraze
+        progress
+        pv
+        ripgrep
+        rsyncy
+        sshfs
+        sd
+        sig
+        sqlite
+        #self'.packages.texoxide
+        tmux
+        tre-command
+        xz
+        (python3.withPackages (
+          ps: with ps; [
+            requests
+          ]
+        ))
+      ];
+    };
 
     nixos =
       {

@@ -1,5 +1,4 @@
-{ disko, ... }:
-{
+{ disko, ... }: {
   disko.disk = {
     constants = {
       partlabel = "disk/by-partlabel";
