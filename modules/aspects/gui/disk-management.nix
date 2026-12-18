@@ -1,11 +1,6 @@
-{ __findFile, ... }:
-{
+{ __findFile, ... }: {
   den.aspects.gui.disk-management = {
-    includes = [
-      (<den/insecure> [
-        "electron-40.10.5"
-      ])
-    ];
+    includes = [ (<den/insecure> [ "electron-40.10.5" ]) ];
 
     provides.to-users.homeManager =
       {

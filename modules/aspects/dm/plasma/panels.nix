@@ -1,5 +1,4 @@
-{ self, ... }:
-{
+{ self, ... }: {
   den.aspects.plasma.panels = {
     nixos =
       { isPhone, lib, ... }:

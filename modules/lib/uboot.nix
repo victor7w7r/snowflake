@@ -1,5 +1,4 @@
-{ uboot, tauchgang, ... }:
-{
+{ uboot, tauchgang, ... }: {
   _module.args.uboot = {
     enchilada = pkgs: (tauchgang pkgs false);
     fajita = pkgs: (tauchgang pkgs true);

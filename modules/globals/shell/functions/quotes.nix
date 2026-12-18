@@ -114,9 +114,7 @@
       '';
     in
     {
-      zsh.siteFunctions = {
-        inherit lolquotes random-quote;
-      };
+      zsh.siteFunctions = { inherit lolquotes random-quote; };
       bash.bashrcExtra = lib.mkOrder 750 /* sh */ ''
         lolquotes() {
           ${lolquotes}

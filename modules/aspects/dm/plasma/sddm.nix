@@ -16,8 +16,7 @@
               users."${user.name}".directories = [ ".local/share/sddm" ];
             };
             etc."xdg/kwinrc".source = (pkgs.formats.ini { }).generate "kwinrc" {
-              Wayland."InputMethod[$e]" =
-                "${pkgs.maliit-keyboard}/share/applications/com.github.maliit.keyboard.desktop";
+              Wayland."InputMethod[$e]" = "${pkgs.maliit-keyboard}/share/applications/com.github.maliit.keyboard.desktop";
               Wayland.VirtualKeyboardEnabled = "true";
               "org.kde.kdecoration2".NoPlugin = "true";
             };
@@ -39,9 +38,7 @@
           };
         }
         (lib.mkIf isPhone {
-          environment.etc."xdg/kdeglobals".source = (pkgs.formats.ini { }).generate "kdeglobals" {
-            KDE.LookAndFeelPackage = "org.kde.plasma.phone";
-          };
+          environment.etc."xdg/kdeglobals".source = (pkgs.formats.ini { }).generate "kdeglobals" { KDE.LookAndFeelPackage = "org.kde.plasma.phone"; };
 
           services.displayManager = {
             sddm.settings.General.DisplayServer = "wayland";

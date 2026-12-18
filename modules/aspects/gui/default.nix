@@ -1,29 +1,27 @@
 {
   den.aspects.gui.default-config = {
-    nixos =
-      { lib, pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          libinput
-          evemu
-        ];
+    nixos = { lib, pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        libinput
+        evemu
+      ];
 
-        hardware.uinput.enable = true;
-        services = {
-          gvfs.enable = true;
-          xserver.enable = lib.mkForce true;
-          libinput = {
-            enable = true;
-            mouse.accelProfile = "flat";
-            touchpad = {
-              naturalScrolling = true;
-              accelProfile = "flat";
-              tapping = true;
-              accelSpeed = "0.75";
-            };
+      hardware.uinput.enable = true;
+      services = {
+        gvfs.enable = true;
+        xserver.enable = lib.mkForce true;
+        libinput = {
+          enable = true;
+          mouse.accelProfile = "flat";
+          touchpad = {
+            naturalScrolling = true;
+            accelProfile = "flat";
+            tapping = true;
+            accelSpeed = "0.75";
           };
         };
       };
+    };
 
     provides.to-users.homeManager = {
       xdg.configFile."xkb/symbols/custom".text = ''

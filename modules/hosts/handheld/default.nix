@@ -14,107 +14,103 @@
       victor7w7r = { };
     };
 
-    aspects.handheld =
-      { user, ... }:
-      {
-        includes = with den.aspects; [
-          (hosts.lib.zram {
-            value = "8G";
-            memoryPercent = 100;
-          })
-          handheld._
+    aspects.handheld = { user, ... }: {
+      includes = with den.aspects; [
+        (hosts.lib.zram {
+          value = "8G";
+          memoryPercent = 100;
+        })
+        handheld._
 
-          audio._
-          cli._
-          gui._
-          misc._
-          zen._
+        audio._
+        cli._
+        gui._
+        misc._
+        zen._
 
-          android
-          containers
-          bluetooth
-          dev
-          dolphin
-          disks
-          emulation
-          firewall
-          ide
-          games
-          kitty
-          libvirt
-          remote
-          root
-          persistence
-          pods
-          plasma._
-          victor7w7r
-          tools
-          waydroid
-          wofi
-          zed
-          #xr
-        ];
+        android
+        containers
+        bluetooth
+        dev
+        dolphin
+        disks
+        emulation
+        firewall
+        ide
+        games
+        kitty
+        libvirt
+        remote
+        root
+        persistence
+        pods
+        plasma._
+        victor7w7r
+        tools
+        waydroid
+        wofi
+        zed
+        #xr
+      ];
 
-        nixos =
-          {
-            config,
-            lib,
-            pkgs,
-            ...
-          }:
-          {
-            networking.hostName = "v7w7r-rc71l";
-            boot = {
-              kernelPackages = (kernel.hosts.handheld pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system).handheld-kernelPackages;
-              extraModprobeConfig = "options kvm-amd nested=1";
-              kernelParams = [
-                "mitigations=off"
-                "nospectre_v1"
-                "amdgpu.dcdebugmask=0x40010"
-                "nospectre_v2"
-                "spec_store_bypass_disable=off"
-                "amdgpu.sg_display=0"
-                "amd_iommu=on"
-                "amd_pstate=passive"
-                "resume=${config.boot.resumeDevice}"
-              ];
-            };
-
-            environment = {
-              persistence."/nix/persist" = {
-                directories = lib.mkAfter [
-                  "/etc/asusd"
-                  "/etc/hhd"
-                ];
-                users."${user.name}".directories = [ ".config/rog" ];
-              };
-              systemPackages = with pkgs; [
-                amdgpu_top
-                asusctl
-                bolt
-                brightnessctl
-                kdePackages.plasma-thunderbolt
-                qjoypad
-                radeontop
-                ryzenadj
-                tbtools
-                tbtools
-                thunderbolt
-              ];
-            };
-
-            programs.rog-control-center = {
-              enable = true;
-              #autoStart = true;
-            };
+      nixos =
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        {
+          networking.hostName = "v7w7r-rc71l";
+          boot = {
+            kernelPackages = (kernel.hosts.handheld pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system).handheld-kernelPackages;
+            extraModprobeConfig = "options kvm-amd nested=1";
+            kernelParams = [
+              "mitigations=off"
+              "nospectre_v1"
+              "amdgpu.dcdebugmask=0x40010"
+              "nospectre_v2"
+              "spec_store_bypass_disable=off"
+              "amdgpu.sg_display=0"
+              "amd_iommu=on"
+              "amd_pstate=passive"
+              "resume=${config.boot.resumeDevice}"
+            ];
           };
 
-        provides.to-users.homeManager =
-          { config, ... }:
-          {
-            programs.looking-glass-client.enable = true;
-            home.file."games".source = config.lib.file.mkOutOfStoreSymlink "/run/media/games";
+          environment = {
+            persistence."/nix/persist" = {
+              directories = lib.mkAfter [
+                "/etc/asusd"
+                "/etc/hhd"
+              ];
+              users."${user.name}".directories = [ ".config/rog" ];
+            };
+            systemPackages = with pkgs; [
+              amdgpu_top
+              asusctl
+              bolt
+              brightnessctl
+              kdePackages.plasma-thunderbolt
+              qjoypad
+              radeontop
+              ryzenadj
+              tbtools
+              tbtools
+              thunderbolt
+            ];
           };
+
+          programs.rog-control-center = {
+            enable = true;
+            #autoStart = true;
+          };
+        };
+
+      provides.to-users.homeManager = { config, ... }: {
+        programs.looking-glass-client.enable = true;
+        home.file."games".source = config.lib.file.mkOutOfStoreSymlink "/run/media/games";
       };
+    };
   };
 }

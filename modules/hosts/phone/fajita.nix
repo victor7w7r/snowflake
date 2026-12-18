@@ -12,11 +12,9 @@
   perSystem.packages = {
     phone-fajita-toplevel = inputs.self.nixosConfigurations.phone-fajita.config.system.build.toplevel;
 
-    phone-fajita-script =
-      inputs.self.nixosConfigurations.phone-fajita.config.system.build.diskoImagesScript;
+    phone-fajita-script = inputs.self.nixosConfigurations.phone-fajita.config.system.build.diskoImagesScript;
 
-    phone-fajita-mktarball =
-      inputs.self.nixosConfigurations.phone-fajita-tarball.config.system.build.tarball;
+    phone-fajita-mktarball = inputs.self.nixosConfigurations.phone-fajita-tarball.config.system.build.tarball;
   };
 
   den = {

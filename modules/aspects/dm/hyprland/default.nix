@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+{ inputs, self, ... }: {
   flake-file.inputs.hyprdvd = {
     url = "github:nevimmu/hyprdvd";
     inputs.nixpkgs.follows = "nixpkgs";

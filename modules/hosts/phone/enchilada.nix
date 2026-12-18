@@ -11,12 +11,9 @@
   #rm -rf /mnt/var && mv /mnt/store/nix-path-registration /mnt/ && mv /mnt/store/var /mnt/var && mv /mnt/store/store/* /mnt/store/ && rm -rf /mnt/store/store
 
   perSystem.packages = {
-    phone-enchilada-toplevel =
-      inputs.self.nixosConfigurations.phone-enchilada.config.system.build.toplevel;
-    phone-enchilada-script =
-      inputs.self.nixosConfigurations.phone-enchilada.config.system.build.diskoImagesScript;
-    phone-enchilada-mktarball =
-      inputs.self.nixosConfigurations.phone-enchilada-tarball.config.system.build.tarball;
+    phone-enchilada-toplevel = inputs.self.nixosConfigurations.phone-enchilada.config.system.build.toplevel;
+    phone-enchilada-script = inputs.self.nixosConfigurations.phone-enchilada.config.system.build.diskoImagesScript;
+    phone-enchilada-mktarball = inputs.self.nixosConfigurations.phone-enchilada-tarball.config.system.build.tarball;
   };
 
   den = {

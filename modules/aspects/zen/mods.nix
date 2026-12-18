@@ -84,8 +84,7 @@
       "mod.zentoast.border_opacity" = "0.3";
       "mod.zentoast.text_opacity" = "0.3";
 
-      "zen.mods.AudioIndicatorEnhanced.audioWave.colorMuted" =
-        "color-mix(in srgb, -moz-dialogtext 50%, rgb(129, 0, 0) 50%)";
+      "zen.mods.AudioIndicatorEnhanced.audioWave.colorMuted" = "color-mix(in srgb, -moz-dialogtext 50%, rgb(129, 0, 0) 50%)";
       "zen.mods.AudioIndicatorEnhanced.audioWave.colorPlaying" = "-moz-dialogtext";
       "zen.mods.AudioIndicatorEnhanced.audioWave.enabled" = true;
       "zen.mods.AudioIndicatorEnhanced.audioWave.opacity" = "0.2";

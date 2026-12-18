@@ -26,10 +26,8 @@
       };
 
       environment.etc = {
-        "alsa-card-profile/mixer/paths".source =
-          "${self'.packages.t2-audio}/share/apple-t2-better-audio/files/paths";
-        "alsa-card-profile/mixer/profile-sets-base".source =
-          "${self'.packages.t2-audio}/share/apple-t2-better-audio/files/profile-sets";
+        "alsa-card-profile/mixer/paths".source = "${self'.packages.t2-audio}/share/apple-t2-better-audio/files/paths";
+        "alsa-card-profile/mixer/profile-sets-base".source = "${self'.packages.t2-audio}/share/apple-t2-better-audio/files/profile-sets";
         "alsa-card-profile/mixer/profile-sets/apple-t2x1.conf".text = ''
           [General]
           auto-profiles = yes

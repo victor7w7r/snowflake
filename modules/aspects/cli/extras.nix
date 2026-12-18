@@ -17,22 +17,20 @@
       };
     };
 
-    os =
-      { pkgs, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          #anydesk
-          cheat
-          cmd-wrapped
-          freerdp
-          glow
-          jump
-          sampler
-          #viddy
-          vtm
-          wtfutil
-        ];
-      };
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        #anydesk
+        cheat
+        cmd-wrapped
+        freerdp
+        glow
+        jump
+        sampler
+        #viddy
+        vtm
+        wtfutil
+      ];
+    };
 
     provides.to-users.homeManager = {
       services.pueue.enable = true;

@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake-file.inputs.plasma-manager = {
     url = "github:nix-community/plasma-manager";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -77,37 +76,35 @@
       };
     };
 
-    provides.to-users.homeManager =
-      { pkgs, ... }:
-      {
-        imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
+    provides.to-users.homeManager = { pkgs, ... }: {
+      imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
 
-        programs.plasma = {
-          enable = true;
-          overrideConfig = true;
-          session = {
-            general.askForConfirmationOnLogout = false;
-            #sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
-          };
-          shortcuts."KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = "Meta+Space";
-          configFile = {
-            plasma-localerc.Formats.LANG = "es_ES.UTF-8";
-            kded5rc.Module-device_automounter.autoload = false;
-            baloofilerc."Basic Settings"."Indexing-Enabled" = false;
-            gwenviewrc.ThumbnailView.AutoplayVideos = true;
-          };
+      programs.plasma = {
+        enable = true;
+        overrideConfig = true;
+        session = {
+          general.askForConfirmationOnLogout = false;
+          #sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
         };
-
-        services = {
-          kdeconnect.enable = true;
-          gpg-agent = {
-            pinentry.package = pkgs.kwalletcli;
-            enableSshSupport = true;
-            defaultCacheTtl = 34560000;
-            maxCacheTtl = 34560000;
-            extraConfig = "pinentry-program ${pkgs.kwalletcli}/bin/pinentry-kwallet";
-          };
+        shortcuts."KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = "Meta+Space";
+        configFile = {
+          plasma-localerc.Formats.LANG = "es_ES.UTF-8";
+          kded5rc.Module-device_automounter.autoload = false;
+          baloofilerc."Basic Settings"."Indexing-Enabled" = false;
+          gwenviewrc.ThumbnailView.AutoplayVideos = true;
         };
       };
+
+      services = {
+        kdeconnect.enable = true;
+        gpg-agent = {
+          pinentry.package = pkgs.kwalletcli;
+          enableSshSupport = true;
+          defaultCacheTtl = 34560000;
+          maxCacheTtl = 34560000;
+          extraConfig = "pinentry-program ${pkgs.kwalletcli}/bin/pinentry-kwallet";
+        };
+      };
+    };
   };
 }

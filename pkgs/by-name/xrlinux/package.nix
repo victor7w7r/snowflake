@@ -13,9 +13,7 @@ cache-stdenv.mkDerivation (attrs: {
   version = "2.11.7";
   cargoRoot = "modules/xrealInterfaceLibrary/interface_lib/modules/xreal_one_driver";
 
-  cargoDeps = pkgs.rustPlatform.importCargoLock {
-    lockFile = "${attrs.src}/${attrs.cargoRoot}/Cargo.lock";
-  };
+  cargoDeps = pkgs.rustPlatform.importCargoLock { lockFile = "${attrs.src}/${attrs.cargoRoot}/Cargo.lock"; };
 
   src = pkgs.fetchFromGitHub {
     owner = "wheaney";
@@ -24,22 +22,22 @@ cache-stdenv.mkDerivation (attrs: {
     hash = "sha256-Hv+/jX7Qk9Mnx4WQhBX1z8jJH736lblU1C4qBPOeA54=";
     leaveDotGit = true;
     postFetch = ''
-        cd $out
+      cd $out
 
-        if [ -f .gitmodules ]; then
-            substituteInPlace .gitmodules \
-            --replace-quiet "git@github.com:" "https://github.com/" \
-            --replace-quiet "git@gitlab.com:" "https://gitlab.com/" \
-            --replace-quiet "ssh://git@" "https://" \
-            --replace-quiet "git@" "https://"
-        fi
+      if [ -f .gitmodules ]; then
+          substituteInPlace .gitmodules \
+          --replace-quiet "git@github.com:" "https://github.com/" \
+          --replace-quiet "git@gitlab.com:" "https://gitlab.com/" \
+          --replace-quiet "ssh://git@" "https://" \
+          --replace-quiet "git@" "https://"
+      fi
 
-        git -c url."https://github.com/".insteadOf="git@github.com:" \
-            -c url."https://gitlab.com/".insteadOf="git@gitlab.com:" \
-            -c url."https://".insteadOf="git@" \
-            submodule update --init --recursive
+      git -c url."https://github.com/".insteadOf="git@github.com:" \
+          -c url."https://gitlab.com/".insteadOf="git@gitlab.com:" \
+          -c url."https://".insteadOf="git@" \
+          submodule update --init --recursive
 
-        find . -name ".git" -exec rm -rf {} +
+      find . -name ".git" -exec rm -rf {} +
     '';
   };
 

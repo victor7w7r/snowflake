@@ -1,5 +1,4 @@
-{ __findFile, ... }:
-{
+{ __findFile, ... }: {
   den.aspects.disks = {
     includes = [ (<den/insecure> [ "ventoy-1.1.18" ]) ];
 

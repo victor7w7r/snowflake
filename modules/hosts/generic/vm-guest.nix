@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake-file.inputs.microvm = {
     url = "github:microvm-nix/microvm.nix";
     inputs.nixpkgs.follows = "nixpkgs";

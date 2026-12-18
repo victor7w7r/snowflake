@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake-file.inputs.catppuccin-refind = {
     url = "github:catppuccin/refind";
     flake = false;

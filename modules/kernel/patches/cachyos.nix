@@ -25,31 +25,17 @@
         selector ? "",
       }:
       pkgs.runCommand "cachyos-defconfig" { } ''
-        cp "${inputs.linux-config}/linux-cachyos${
-          if selector == "" then "" else "-${selector}"
-        }/config" $out
+        cp "${inputs.linux-config}/linux-cachyos${if selector == "" then "" else "-${selector}"}/config" $out
       '';
 
     cachyos = pkgs: {
       latest = {
-        bore =
-          map
-            (
-              patch:
-              "${inputs.cachyos-patches}/${lib.versions.majorMinor kernel-versions.latest}/sched/${patch}.patch"
-            )
-            [
-              #"0001-bore-cachy"
-            ];
-        std =
-          map
-            (
-              patch:
-              "${inputs.cachyos-patches}/${lib.versions.majorMinor kernel-versions.latest}/misc/${patch}.patch"
-            )
-            [
-              #"dkms-clang"
-            ];
+        bore = map (patch: "${inputs.cachyos-patches}/${lib.versions.majorMinor kernel-versions.latest}/sched/${patch}.patch") [
+          #"0001-bore-cachy"
+        ];
+        std = map (patch: "${inputs.cachyos-patches}/${lib.versions.majorMinor kernel-versions.latest}/misc/${patch}.patch") [
+          #"dkms-clang"
+        ];
         handheld =
           pkgs.runCommand "cachyos-patches-lts-diff"
             {

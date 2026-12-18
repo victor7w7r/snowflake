@@ -1,5 +1,4 @@
-{ den, hosts, ... }:
-{
+{ den, hosts, ... }: {
   flake-file.inputs = {
     disko-mobile = {
       url = "github:JuneStepp/disko/mobile";

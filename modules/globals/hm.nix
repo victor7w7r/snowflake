@@ -1,5 +1,4 @@
-{ stateVersion, lib, ... }:
-{
+{ stateVersion, lib, ... }: {
   flake-file.inputs.home-manager = {
     url = "github:nix-community/home-manager";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -52,14 +51,7 @@
         home = {
           packages = with pkgs; [ home-manager ];
         }
-        // (
-          if pkgs.stdenv.hostPlatform.isLinux then
-            {
-              file."repositories/snowflake".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos";
-            }
-          else
-            { }
-        );
+        // (if pkgs.stdenv.hostPlatform.isLinux then { file."repositories/snowflake".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos"; } else { });
       };
     };
   };

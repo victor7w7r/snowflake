@@ -1,5 +1,4 @@
-{ disko, inputs, ... }:
-{
+{ disko, inputs, ... }: {
   den.aspects.superlab.disks.nixos = with disko; {
     imports = [ inputs.disko.nixosModules.disko ];
     fileSystems = {

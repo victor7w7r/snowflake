@@ -4,7 +4,7 @@
   pkgs,
 }:
 cache-stdenv.mkDerivation {
-	pname = "q6voiced";
+  pname = "q6voiced";
   version = "0.2.1";
 
   src = inputs.q6voiced;
@@ -22,7 +22,7 @@ cache-stdenv.mkDerivation {
   ];
 
   preConfigure = ''
-      echo "=== Directorio actual: $(pwd) ==="
-      ls -la
-    '';
+    echo "=== Directorio actual: $(pwd) ==="
+    ls -la
+  '';
 }

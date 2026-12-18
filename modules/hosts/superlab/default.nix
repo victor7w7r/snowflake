@@ -31,9 +31,7 @@
     };
 
     aspects = {
-      superlab-sdimage.includes = with den.aspects; [
-        superlab.common
-      ];
+      superlab-sdimage.includes = with den.aspects; [ superlab.common ];
       superlab-tarball.includes = with den.aspects; [
         superlab.common
         (tarball.lib.call { })

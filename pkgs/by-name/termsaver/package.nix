@@ -10,9 +10,7 @@ python3.pkgs.buildPythonApplication {
       --replace-fail "reqs = subprocess.check_output([sys.executable, '-m', 'pip', 'freeze'])" 'reqs = b""'
   '';
 
-  nativeBuildInputs = with python3.pkgs; [
-    pdm-backend
-  ];
+  nativeBuildInputs = with python3.pkgs; [ pdm-backend ];
 
   build-system = with python3.pkgs; [
     hatchling

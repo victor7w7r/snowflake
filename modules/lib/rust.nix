@@ -1,5 +1,4 @@
-{ inputs, lib, ... }:
-{
+{ inputs, lib, ... }: {
   flake-file.inputs.rust-overlay = {
     url = "github:oxalica/rust-overlay";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -20,14 +19,12 @@
       ...
     }@args:
     let
-      customRustToolchain =
-        (pkgs.extend (import inputs.rust-overlay)).rust-bin.stable.latest.default.override
-          {
-            extensions = [
-              "rust-src"
-              "rust-analyzer"
-            ];
-          };
+      customRustToolchain = (pkgs.extend (import inputs.rust-overlay)).rust-bin.stable.latest.default.override {
+        extensions = [
+          "rust-src"
+          "rust-analyzer"
+        ];
+      };
 
       customRustPlatform = pkgs.makeRustPlatform {
         cargo = customRustToolchain;

@@ -62,11 +62,7 @@
         if entireDisk then
           content
         else
-          {
-            inherit size content;
-          }
-          // (if name != null then { inherit name; } else { })
-          // (if extraSetupDisk != null then extraSetupDisk else { })
+          { inherit size content; } // (if name != null then { inherit name; } else { }) // (if extraSetupDisk != null then extraSetupDisk else { })
       );
 
     lvm =

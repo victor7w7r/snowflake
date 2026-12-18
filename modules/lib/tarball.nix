@@ -1,5 +1,4 @@
-{ inputs, tarball, ... }:
-{
+{ inputs, tarball, ... }: {
   imports = [ (inputs.den.namespace "tarball" false) ];
 
   tarball.lib = {
@@ -155,20 +154,18 @@
           };
       };
 
-    postscript.nixos =
-      { config, ... }:
-      {
-        boot.postBootCommands = ''
-          set -euo pipefail
-          set -x
+    postscript.nixos = { config, ... }: {
+      boot.postBootCommands = ''
+        set -euo pipefail
+        set -x
 
-          REG_FILE="/nix/nix-path-registration"
+        REG_FILE="/nix/nix-path-registration"
 
-          ${config.nix.package.out}/bin/nix-store --load-db < "$REG_FILE"
-          touch /etc/NIXOS
-          ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
-          rm -f "$REG_FILE"
-        '';
-      };
+        ${config.nix.package.out}/bin/nix-store --load-db < "$REG_FILE"
+        touch /etc/NIXOS
+        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
+        rm -f "$REG_FILE"
+      '';
+    };
   };
 }

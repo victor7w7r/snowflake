@@ -1,5 +1,4 @@
-{ den, ... }:
-{
+{ den, ... }: {
   den.policies = {
     host-guards = { host, ... }: [
       (den.lib.policy.resolve {

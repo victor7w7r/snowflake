@@ -1,5 +1,4 @@
-{ inputs, sdcard, ... }:
-{
+{ inputs, sdcard, ... }: {
   imports = [ (inputs.den.namespace "sdcard" false) ];
 
   sdcard.lib.call =

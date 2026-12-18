@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake-file.inputs = {
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -11,58 +10,56 @@
     };
   };
 
-  den.aspects.zen.default =
-    { user, ... }:
-    {
-      nixos =
-        { lib, isPersistent, ... }:
-        lib.mkMerge [
-          {
-            #home-manager.users.root.programs.zen-browser.enable = lib.mkForce false;
-          }
-          (lib.optionalAttrs isPersistent {
-            environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
-              ".cache/zen"
-              ".config/zen"
-            ];
-          })
-        ];
+  den.aspects.zen.default = { user, ... }: {
+    nixos =
+      { lib, isPersistent, ... }:
+      lib.mkMerge [
+        {
+          #home-manager.users.root.programs.zen-browser.enable = lib.mkForce false;
+        }
+        (lib.optionalAttrs isPersistent {
+          environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
+            ".cache/zen"
+            ".config/zen"
+          ];
+        })
+      ];
 
-      provides.to-users.homeManager = { config, pkgs, ... }: {
-        imports = [ inputs.zen-browser.homeModules.beta ];
+    provides.to-users.homeManager = { config, pkgs, ... }: {
+      imports = [ inputs.zen-browser.homeModules.beta ];
 
-        home.file.".zen".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/zen";
+      home.file.".zen".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/zen";
 
-        programs.zen-browser = {
-          enable = true;
-          setAsDefaultBrowser = true;
-          nativeMessagingHosts = with pkgs; [ kdePackages.plasma-browser-integration ];
-          languagePacks = [ "es-ES" ];
-          profiles.default = {
-            id = 0;
-            isDefault = true;
-            name = "default";
-            spacesForce = true;
-            pinsForce = true;
-            spaces.Default = {
-              icon = "";
-              position = 1000;
-              theme = {
-                colors = [
-                  {
-                    red = 63;
-                    green = 3;
-                    blue = 10;
-                    algorithm = "floating";
-                    type = "explicit-lightness";
-                  }
-                ];
-                opacity = 0.9;
-                texture = 0.5;
-              };
+      programs.zen-browser = {
+        enable = true;
+        setAsDefaultBrowser = true;
+        nativeMessagingHosts = with pkgs; [ kdePackages.plasma-browser-integration ];
+        languagePacks = [ "es-ES" ];
+        profiles.default = {
+          id = 0;
+          isDefault = true;
+          name = "default";
+          spacesForce = true;
+          pinsForce = true;
+          spaces.Default = {
+            icon = "";
+            position = 1000;
+            theme = {
+              colors = [
+                {
+                  red = 63;
+                  green = 3;
+                  blue = 10;
+                  algorithm = "floating";
+                  type = "explicit-lightness";
+                }
+              ];
+              opacity = 0.9;
+              texture = 0.5;
             };
           };
         };
       };
     };
+  };
 }

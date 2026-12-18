@@ -29,11 +29,7 @@
         tmux
         tre-command
         xz
-        (python3.withPackages (
-          ps: with ps; [
-            requests
-          ]
-        ))
+        (python3.withPackages (ps: with ps; [ requests ]))
       ];
     };
 
@@ -85,68 +81,66 @@
         };
       };
 
-    provides.to-users.homeManager =
-      { lib, ... }:
-      {
-        programs = {
-          command-not-found.enable = lib.mkDefault false;
-          fd.enable = true;
-          fish.generateCompletions = lib.mkDefault false;
-          rclone.enable = true;
-          ripgrep-all.enable = true;
+    provides.to-users.homeManager = { lib, ... }: {
+      programs = {
+        command-not-found.enable = lib.mkDefault false;
+        fd.enable = true;
+        fish.generateCompletions = lib.mkDefault false;
+        rclone.enable = true;
+        ripgrep-all.enable = true;
 
-          bat = {
-            enable = true;
-            config = {
-              pager = "less -FR";
-              theme = "Dracula";
-              "italic-text" = "always";
-              style = "numbers";
-            };
-          };
-
-          btop = {
-            enable = true;
-            settings = {
-              color_theme = "dracula";
-              theme_background = false;
-              update_ms = 500;
-            };
-          };
-
-          eza = {
-            enable = true;
-            enableZshIntegration = true;
-            enableBashIntegration = true;
-            colors = "always";
-            extraOptions = [
-              "--group-directories-first"
-              "--header"
-              "--no-quotes"
-            ];
-          };
-
-          fzf = {
-            enable = true;
-            enableZshIntegration = true;
-            enableBashIntegration = true;
-            enableNushellIntegration = false;
-            defaultOptions = [
-              "--height 40%"
-              "--reverse"
-              "--border"
-              "--color=16"
-            ];
-            defaultCommand = "rg --files --hidden --glob=!.git/";
-          };
-
-          zoxide = {
-            enable = true;
-            enableZshIntegration = true;
-            enableBashIntegration = true;
-            options = [ "--cmd cd" ];
+        bat = {
+          enable = true;
+          config = {
+            pager = "less -FR";
+            theme = "Dracula";
+            "italic-text" = "always";
+            style = "numbers";
           };
         };
+
+        btop = {
+          enable = true;
+          settings = {
+            color_theme = "dracula";
+            theme_background = false;
+            update_ms = 500;
+          };
+        };
+
+        eza = {
+          enable = true;
+          enableZshIntegration = true;
+          enableBashIntegration = true;
+          colors = "always";
+          extraOptions = [
+            "--group-directories-first"
+            "--header"
+            "--no-quotes"
+          ];
+        };
+
+        fzf = {
+          enable = true;
+          enableZshIntegration = true;
+          enableBashIntegration = true;
+          enableNushellIntegration = false;
+          defaultOptions = [
+            "--height 40%"
+            "--reverse"
+            "--border"
+            "--color=16"
+          ];
+          defaultCommand = "rg --files --hidden --glob=!.git/";
+        };
+
+        zoxide = {
+          enable = true;
+          enableZshIntegration = true;
+          enableBashIntegration = true;
+          options = [ "--cmd cd" ];
+        };
       };
+    };
   };
 }

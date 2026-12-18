@@ -1,9 +1,7 @@
 {
   den.aspects.pods = { user, ... }: {
     nixos = { lib, pkgs, ... }: {
-      environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
-        ".local/share/containers"
-      ];
+      environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [ ".local/share/containers" ];
 
       virtualisation.podman = {
         enable = true;

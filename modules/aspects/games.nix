@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   flake-file.inputs.ponysay.url = "github:CrystalSplitter/ponysay-modern";
 
   den.aspects.games = {

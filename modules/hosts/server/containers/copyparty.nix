@@ -74,9 +74,7 @@
           user = "victor7w7r";
           group = "users";
           package = pkgs.copyparty.overridePythonAttrs (old: {
-            propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
-              pkgs.python3Packages.paramiko
-            ];
+            propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [ pkgs.python3Packages.paramiko ];
           });
           settings = {
             i = "0.0.0.0";

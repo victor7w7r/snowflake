@@ -1,5 +1,4 @@
-{ disko, inputs, ... }:
-{
+{ disko, inputs, ... }: {
   den.aspects.phone.disks.nixos = { pkgs, ... }: {
     fileSystems = {
       "/tmp" = {

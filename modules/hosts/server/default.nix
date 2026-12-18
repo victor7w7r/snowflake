@@ -151,27 +151,25 @@
           };
         };
 
-      provides.to-users.homeManager =
-        { config, ... }:
-        {
-          home.file = {
-            "shared".source = config.lib.file.mkOutOfStoreSymlink "/run/media/shared";
-            "cloud".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/cloud";
-          };
+      provides.to-users.homeManager = { config, ... }: {
+        home.file = {
+          "shared".source = config.lib.file.mkOutOfStoreSymlink "/run/media/shared";
+          "cloud".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/cloud";
+        };
 
-          programs.librewolf = {
-            enable = true;
-            settings = {
-              "gfx.webrender.software" = true;
-              "layers.acceleration.disabled" = true;
-              "general.smoothScroll" = false;
-              "toolkit.cosmeticAnimations.enabled" = false;
-              "browser.tabs.unloadOnLowMemory" = true;
-              "dom.ipc.processCount" = 2;
-              "browser.sessionstore.interval" = 60000;
-            };
+        programs.librewolf = {
+          enable = true;
+          settings = {
+            "gfx.webrender.software" = true;
+            "layers.acceleration.disabled" = true;
+            "general.smoothScroll" = false;
+            "toolkit.cosmeticAnimations.enabled" = false;
+            "browser.tabs.unloadOnLowMemory" = true;
+            "dom.ipc.processCount" = 2;
+            "browser.sessionstore.interval" = 60000;
           };
         };
+      };
     };
   };
 }

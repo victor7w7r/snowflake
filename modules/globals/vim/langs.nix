@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   den.default = {
     nixos = { self', ... }: {
       programs.nixvim = {
@@ -278,6 +277,7 @@
                   prepend_args = [
                     "--width"
                     "150"
+                    "-s"
                   ];
                 };
                 rustfmt.command = lib.getExe pkgs.rustfmt;

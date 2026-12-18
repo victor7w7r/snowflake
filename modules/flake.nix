@@ -1,5 +1,4 @@
-{ flake-config, ... }:
-{
+{ flake-config, ... }: {
   flake-file.nixConfig = flake-config // {
     lazy-trees = true;
     submodules = true;

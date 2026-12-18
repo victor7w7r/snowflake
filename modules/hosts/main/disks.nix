@@ -1,5 +1,4 @@
-{ inputs, disko, ... }:
-{
+{ inputs, disko, ... }: {
   den.aspects =
     with disko;
     let
@@ -129,15 +128,9 @@
         disko.devices = {
           disk = {
             inherit main;
-            mini-nvme = zfs.entireDisk {
-              device = "ata-Micron_2400_MTFDKBK512QFM_232240F15D36";
-            };
-            storage = zfs.entireDisk {
-              device = "ata-ST500LT012-1DG142_S3PMCMHT";
-            };
-            ssd = zfs.entireDisk {
-              device = "ata-Dahua_C800_2.5_inch_SATA_256GB_SSD_N9YM01A00A03658";
-            };
+            mini-nvme = zfs.entireDisk { device = "ata-Micron_2400_MTFDKBK512QFM_232240F15D36"; };
+            storage = zfs.entireDisk { device = "ata-ST500LT012-1DG142_S3PMCMHT"; };
+            ssd = zfs.entireDisk { device = "ata-Dahua_C800_2.5_inch_SATA_256GB_SSD_N9YM01A00A03658"; };
           };
 
           zpool = { inherit zmini zstorage zroot; };

@@ -12,17 +12,13 @@ let
     };
   };
 
-  selectedSource =
-    sources.${pkgs.stdenv.hostPlatform.system}
-      or (throw "Unsupported system: ${pkgs.stdenv.hostPlatform.system}");
+  selectedSource = sources.${pkgs.stdenv.hostPlatform.system} or (throw "Unsupported system: ${pkgs.stdenv.hostPlatform.system}");
 in
 stdenvNoCC.mkDerivation {
   pname = "kotlin-lsp";
   inherit version;
 
-  src = pkgs.fetchurl {
-    inherit (selectedSource) url sha256;
-  };
+  src = pkgs.fetchurl { inherit (selectedSource) url sha256; };
 
   nativeBuildInputs = with pkgs; [
     autoPatchelfHook

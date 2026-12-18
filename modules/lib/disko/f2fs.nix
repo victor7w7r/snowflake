@@ -10,9 +10,7 @@
         highEnd ? true,
         size ? null,
       }:
-      (disko.f2fs.args {
-        inherit name hasDefSectorSize highEnd;
-      })
+      (disko.f2fs.args { inherit name hasDefSectorSize highEnd; })
       |> (args: {
         inherit mountpoint;
         inherit (args) extraArgs mountOptions;

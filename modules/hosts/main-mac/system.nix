@@ -1,10 +1,6 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   den.aspects.main-mac.system.darwin =
-    {
-      pkgs,
-      ...
-    }:
+    { pkgs, ... }:
     let
       user = "victor7w7r";
     in

@@ -1,5 +1,4 @@
-{ main-domains, inputs, ... }:
-{
+{ main-domains, inputs, ... }: {
   imports = [ (inputs.den.namespace "main-domains" false) ];
 
   flake-file.inputs = {

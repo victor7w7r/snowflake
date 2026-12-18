@@ -12,23 +12,21 @@
   };
 
   den.aspects.misc.fetch = {
-    os =
-      { pkgs, self', ... }:
-      {
-        environment.systemPackages =
-          with pkgs;
-          with self'.packages;
-          [
-            countryfetch
-            freshfetch
-            macchina
-            nerdfetch
-            octofetch
-            onefetch
-            pfetch-rs
-            uwufetch
-          ];
-      };
+    os = { pkgs, self', ... }: {
+      environment.systemPackages =
+        with pkgs;
+        with self'.packages;
+        [
+          countryfetch
+          freshfetch
+          macchina
+          nerdfetch
+          octofetch
+          onefetch
+          pfetch-rs
+          uwufetch
+        ];
+    };
 
     nixos =
       {

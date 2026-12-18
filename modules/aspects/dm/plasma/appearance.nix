@@ -1,5 +1,4 @@
-{ self, ... }:
-{
+{ self, ... }: {
   den.aspects.plasma.appearance.provides.to-users.homeManager = {
     programs.plasma = {
       workspace = {

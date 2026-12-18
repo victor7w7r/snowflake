@@ -46,27 +46,29 @@
             };
           })
 
-        /*  (lib.mkIf (isArm || isArmv7) {
-            FEX-x86_64 = {
-              interpreter = "${pkgs.fex or "/usr/bin/FEXInterpreter"}/bin/FEXInterpreter";
-              recognitionType = "magic";
-              magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00'';
-              mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-              preserveArgvZero = true;
-              fixBinary = true;
-              wrapInterpreterInShell = false;
-            };
+          /*
+            (lib.mkIf (isArm || isArmv7) {
+             FEX-x86_64 = {
+               interpreter = "${pkgs.fex or "/usr/bin/FEXInterpreter"}/bin/FEXInterpreter";
+               recognitionType = "magic";
+               magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00'';
+               mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
+               preserveArgvZero = true;
+               fixBinary = true;
+               wrapInterpreterInShell = false;
+             };
 
-            FEX-i386 = {
-              interpreter = "${pkgs.fex or "/usr/bin/FEXInterpreter"}/bin/FEXInterpreter";
-              recognitionType = "magic";
-              magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00'';
-              mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-              preserveArgvZero = true;
-              fixBinary = true;
-              wrapInterpreterInShell = false;
-            };
-            })*/
+             FEX-i386 = {
+               interpreter = "${pkgs.fex or "/usr/bin/FEXInterpreter"}/bin/FEXInterpreter";
+               recognitionType = "magic";
+               magicOrExtension = ''\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00'';
+               mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
+               preserveArgvZero = true;
+               fixBinary = true;
+               wrapInterpreterInShell = false;
+             };
+             })
+          */
           {
             javascript-bun = {
               recognitionType = "extension";

@@ -1,7 +1,4 @@
-{
-  cache-stdenv,
-  pkgs,
-}:
+{ cache-stdenv, pkgs }:
 cache-stdenv.mkDerivation {
   pname = "kf6-servicemenus-rootactions";
   version = "latest";

@@ -1,5 +1,4 @@
-{ containers, ... }:
-{
+{ containers, ... }: {
   den.aspects.server.containers.nixos = {
     networking.firewall.allowedTCPPorts = [ 4000 ];
 

@@ -454,10 +454,8 @@
       "services.sync.prefs.sync.browser.uiCustomization.state" = true;
       "services.sync.prefs.sync-seen.browser.contentblocking.category" = true;
       "services.sync.prefs.sync-seen.browser.ctrlTab.sortByRecentlyUsed" = true;
-      "services.sync.prefs.sync-seen.browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons" =
-        lock-false;
-      "services.sync.prefs.sync-seen.browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features" =
-        lock-false;
+      "services.sync.prefs.sync-seen.browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons" = lock-false;
+      "services.sync.prefs.sync-seen.browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features" = lock-false;
       "services.sync.prefs.sync-seen.browser.startup.page" = true;
       "services.sync.prefs.sync-seen.browser.taskbar.previews.enable" = true;
       "services.sync.prefs.sync-seen.browser.urlbar.suggest.bookmark" = true;
@@ -474,8 +472,7 @@
       "services.sync.syncInterval" = 600000;
       "services.sync.syncThreshold" = 300;
       "sidebar.animation.enabled" = false;
-      "sidebar.backupState" =
-        "{\"command\":\"\",\"panelOpen\":false,\"launcherExpanded\":false,\"launcherVisible\":false}";
+      "sidebar.backupState" = "{\"command\":\"\",\"panelOpen\":false,\"launcherExpanded\":false,\"launcherVisible\":false}";
       "sidebar.visibility" = "hide-sidebar";
       "signon.rememberSignons" = lock-false;
       "signon.formlessCapture.enabled" = false;

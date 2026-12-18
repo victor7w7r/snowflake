@@ -162,24 +162,22 @@
           };
         };
 
-      provides.to-users.homeManager =
-        { config, ... }:
-        {
-          programs.looking-glass-client = {
-            enable = true;
-            settings = {
-              input = {
-                rawMouse = "yes";
-                escapeKey = "KEY_RIGHTCTRL";
-              };
-              spice = {
-                enable = "yes";
-                captureOnStart = "yes";
-              };
+      provides.to-users.homeManager = { config, ... }: {
+        programs.looking-glass-client = {
+          enable = true;
+          settings = {
+            input = {
+              rawMouse = "yes";
+              escapeKey = "KEY_RIGHTCTRL";
+            };
+            spice = {
+              enable = "yes";
+              captureOnStart = "yes";
             };
           };
-          home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage";
         };
+        home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage";
+      };
     };
   };
 }
