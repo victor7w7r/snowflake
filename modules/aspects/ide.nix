@@ -12,6 +12,11 @@
           systemPackages = with pkgs; [
             binutils
             gcc
+            protobuf
+            clang
+            pkg-config
+            sqlite
+            nodejs_24
             self'.packages.darling
           ];
 
