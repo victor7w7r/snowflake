@@ -33,6 +33,8 @@
               ".cache/konan"
               ".cache/copilot"
               ".cache/x86sim-appimage"
+              ".cache/omarchy-apple-dev"
+              ".cache/org.swift.swiftpm"
               ".config/bruno"
               ".config/JetBrains"
               ".java"
