@@ -86,24 +86,23 @@
             networkmanager.unmanaged = [ "enp2s0f1u1" ];
           };
 
-          systemd.tmpfiles.rules = [
-            "w /sys/devices/system/cpu/intel_pstate/no_turbo - - - - 1"
-            "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 80"
-          ];
+          systemd.tmpfiles.rules = [ "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 80" ];
 
           boot = {
             kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
-            kernelModules = [ "kvmfr" ];
             zfs = {
               package = pkgs.zfs_unstable;
               forceImportAll = false;
               forceImportRoot = true;
               requestEncryptionCredentials = false;
             };
-            supportedFilesystems = lib.mkAfter [ "zfs" ];
-            extraModulePackages = [
-              config.boot.kernelPackages.kvmfr
-              config.boot.kernelPackages.apfs
+            supportedFilesystems = lib.mkAfter [
+              "apfs"
+              "zfs"
+            ];
+            extraModulePackages = with config.boot.kernelPackages; [
+              kvmfr
+              apfs
             ];
             kernelParams =
               /*

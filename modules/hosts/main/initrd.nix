@@ -16,6 +16,8 @@
         "encrypted_keys"
         "kvm_intel"
         "uas"
+        "kvmfr"
+        "apfs"
         "uhci_hcd"
         "usb_storage"
         "usbhid"
