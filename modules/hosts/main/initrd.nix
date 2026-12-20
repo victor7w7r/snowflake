@@ -5,6 +5,7 @@
       kernelModules = [
         "aesni_intel"
         "ahci"
+        "apfs"
         "apple-bce"
         "brcmfmac"
         "brcmfmac_wcc"
@@ -15,9 +16,8 @@
         "ehci-hcd"
         "encrypted_keys"
         "kvm_intel"
-        "uas"
         "kvmfr"
-        "apfs"
+        "uas"
         "uhci_hcd"
         "usb_storage"
         "usbhid"

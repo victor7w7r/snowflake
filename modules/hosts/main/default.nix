@@ -139,9 +139,10 @@
             persistence."/nix/persist".directories = [ "/nix/var/nix" ];
 
             systemPackages = with pkgs; [
+              apfs-fuse
               bolt
-              freetype
               ffmpeg
+              freetype
               gnutls
               inputs'.nixpkgs-wine.legacyPackages.wineWow64Packages.staging
               kdePackages.plasma-thunderbolt
@@ -150,6 +151,11 @@
               nbd
               openssl
               picocom
+              pkgsi686Linux.freetype
+              pkgsi686Linux.glibc
+              pkgsi686Linux.gnutls
+              pkgsi686Linux.libxcrypt
+              pkgsi686Linux.stdenv.cc.cc.lib
               rkdeveloptool
               self'.packages.propertree
               sqlite
@@ -157,11 +163,6 @@
               tbtools
               thunderbolt
               winetricks
-              pkgsi686Linux.glibc
-              pkgsi686Linux.stdenv.cc.cc.lib
-              pkgsi686Linux.gnutls
-              pkgsi686Linux.freetype
-              pkgsi686Linux.libxcrypt
             ];
           };
         };
