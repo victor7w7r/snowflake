@@ -23,6 +23,7 @@
             pnpm
             protobuf
             sqlite
+            self'.packages.x86sim
           ];
 
           persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
@@ -34,6 +35,8 @@
             ".local/share/JetBrains"
           ];
         };
+
+        systemd.tmpfiles.rules = [ "d /opt 0755 root root -" ];
       };
 
     provides.to-users.homeManager = { pkgs, ... }: {
