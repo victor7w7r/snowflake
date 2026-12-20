@@ -38,6 +38,7 @@
               ".java"
               ".jb_run"
               ".local/share/x86sim"
+              ".local/share/x86sim-dev"
               ".local/share/JetBrains"
             ];
           };
