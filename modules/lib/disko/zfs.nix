@@ -58,6 +58,7 @@
         rootFsOptions = {
           acltype = "posixacl";
           atime = "off";
+          relatime = "off";
           mountpoint = "none";
           canmount = "off";
           checksum = "edonr";

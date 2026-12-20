@@ -50,8 +50,10 @@
         gc = {
           automatic = !isPiZero && !isSuperlab;
           dates = "weekly";
-          options = "--delete-older-than 7d";
+          options = "--delete-older-than 14d";
         };
+        daemonCPUSchedPolicy = "idle";
+        daemonIOSchedClass = "idle";
 
         optimise = {
           automatic = true;

@@ -73,10 +73,10 @@
     "net.ipv6.icmp.echo_ignore_all" = 1;
 
     "vm.dirty_background_bytes" = 67108864;
-    "vm.dirty_background_ratio" = 3;
+    "vm.dirty_background_ratio" = 5;
     "vm.dirty_bytes" = 268435456;
     "vm.dirty_expire_centisecs" = 3000;
-    "vm.dirty_ratio" = 3;
+    "vm.dirty_ratio" = 10;
     "vm.dirty_writeback_centisecs" = 1500;
     "vm.hugetlb_shm_group" = 0;
     "vm.max_map_count" = 2147483642;

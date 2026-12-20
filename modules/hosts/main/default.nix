@@ -29,7 +29,7 @@
       includes = with den.aspects; [
         (hosts.lib.static-network "enp4s0" "6")
         (hosts.lib.zram {
-          value = "32G";
+          value = "8G";
           memoryPercent = 25;
           includeRoot = false;
         })
@@ -124,6 +124,8 @@
                 "libahci.ignore_sss=1"
                 "pcie_ports=compat"
                 "video=DP-3:1600x900@60e"
+                "zfs.zfs_arc_max=${toString (12 * 1024 * 1024 * 1024)}"
+                "zfs.zfs_arc_min=${toString (2 * 1024 * 1024 * 1024)}"
                 #"default_hugepagesz=2M"
                 #"hugepagesz=2M"
                 #"hugepages=${toString hugePages}"
