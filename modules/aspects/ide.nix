@@ -9,15 +9,20 @@
       }:
       {
         environment = {
+          sessionVariables = {
+            LIBCLANG_PATH = "${pkgs.libclang.lib}/lib";
+            PROTOC = "${pkgs.protobuf}/bin/protoc";
+            PROTOC_INCLUDE = "${pkgs.protobuf}/include";
+          };
           systemPackages = with pkgs; [
             binutils
-            gcc
-            protobuf
             clang
-            pkg-config
-            sqlite
+            gcc
             nodejs_24
-            self'.packages.darling
+            pkg-config
+            pnpm
+            protobuf
+            sqlite
           ];
 
           persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
