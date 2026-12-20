@@ -26,14 +26,21 @@
             self'.packages.x86sim
           ];
 
-          persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
-            ".cache/JetBrains"
-            ".config/bruno"
-            ".config/JetBrains"
-            ".java"
-            ".jb_run"
-            ".local/share/JetBrains"
-          ];
+          persistence."/nix/persist" = {
+            directories = [ "/opt" ];
+            users."${user.name}".directories = lib.mkAfter [
+              ".cache/JetBrains"
+              ".cache/konan"
+              ".cache/copilot"
+              ".cache/x86sim-appimage"
+              ".config/bruno"
+              ".config/JetBrains"
+              ".java"
+              ".jb_run"
+              ".local/share/x86sim"
+              ".local/share/JetBrains"
+            ];
+          };
         };
 
         systemd.tmpfiles.rules = [ "d /opt 0755 root root -" ];

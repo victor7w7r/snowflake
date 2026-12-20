@@ -83,6 +83,7 @@ let
       stdenv.cc.cc.lib
       unzip
       usbmuxd
+      tesseract
       xz.dev
       zip
       zlib
