@@ -101,7 +101,10 @@
               requestEncryptionCredentials = false;
             };
             supportedFilesystems = lib.mkAfter [ "zfs" ];
-            extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
+            extraModulePackages = [
+              config.boot.kernelPackages.kvmfr
+              config.boot.kernelPackages.apfs
+            ];
             kernelParams =
               /*
                 let

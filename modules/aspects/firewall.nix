@@ -28,6 +28,7 @@
           22
           53
           67
+          7380
           8090
         ];
         allowedUDPPorts = [
