@@ -86,7 +86,10 @@
             networkmanager.unmanaged = [ "enp2s0f1u1" ];
           };
 
-          systemd.tmpfiles.rules = [ "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 80" ];
+          systemd.tmpfiles.rules = [
+            "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 80"
+            "w /sys/devices/system/cpu/intel_pstate/no_turbo - - - - 1"
+          ];
 
           boot = {
             kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;

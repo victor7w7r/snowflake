@@ -29,19 +29,26 @@
           persistence."/nix/persist" = {
             directories = [ "/opt" ];
             users."${user.name}".directories = lib.mkAfter [
-              ".cache/JetBrains"
-              ".cache/konan"
               ".cache/copilot"
-              ".cache/x86sim-appimage"
+              ".cache/JetBrains"
               ".cache/omarchy-apple-dev"
               ".cache/org.swift.swiftpm"
+              ".cache/pkg"
+              ".cache/x86sim"
+              ".cache/x86sim-appimage"
               ".config/bruno"
               ".config/JetBrains"
+              ".config/x86sim"
               ".java"
               ".jb_run"
+              ".konan"
+              ".local/lib/omarchy-apple-dev"
+              ".local/share/JetBrains"
+              ".local/share/omarchy-apple-dev"
               ".local/share/x86sim"
               ".local/share/x86sim-dev"
-              ".local/share/JetBrains"
+              ".swiftpm"
+              "pymobile3-venv"
             ];
           };
         };
