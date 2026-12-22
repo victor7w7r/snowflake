@@ -6,14 +6,6 @@
   ...
 }:
 {
-  flake-file.inputs = {
-    nixpkgs-wine.url = "github:NixOS/nixpkgs/a1945f760a8fe019a4d753808de424dcd4e5b3cf";
-    artcraft = {
-      url = "github:devitek/artcraft-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   perSystem.packages.main-toplevel = inputs.self.nixosConfigurations.main.config.system.build.toplevel;
 
   den = {
@@ -72,8 +64,6 @@
       ];
       nixos =
         {
-          config,
-          inputs',
           lib,
           pkgs,
           self',
@@ -87,7 +77,7 @@
           };
 
           systemd.tmpfiles.rules = [
-            "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 80"
+            "w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 90"
             "w /sys/devices/system/cpu/intel_pstate/no_turbo - - - - 1"
           ];
 
@@ -99,14 +89,7 @@
               forceImportRoot = true;
               requestEncryptionCredentials = false;
             };
-            supportedFilesystems = lib.mkAfter [
-              "apfs"
-              "zfs"
-            ];
-            extraModulePackages = with config.boot.kernelPackages; [
-              kvmfr
-              apfs
-            ];
+            supportedFilesystems = lib.mkAfter [ "zfs" ];
             kernelParams =
               /*
                 let
@@ -140,28 +123,18 @@
 
           environment = {
             persistence."/nix/persist".directories = [ "/nix/var/nix" ];
-
             systemPackages = with pkgs; [
               apfs-fuse
               bolt
               ffmpeg
-              freetype
-              gnutls
-              inputs'.nixpkgs-wine.legacyPackages.wineWow64Packages.staging
               kdePackages.plasma-thunderbolt
               libfido2
               libxcrypt
               nbd
               openssl
               picocom
-              pkgsi686Linux.freetype
-              pkgsi686Linux.glibc
-              pkgsi686Linux.gnutls
-              pkgsi686Linux.libxcrypt
-              pkgsi686Linux.stdenv.cc.cc.lib
               rkdeveloptool
               self'.packages.propertree
-              sqlite
               sunxi-tools
               tbtools
               thunderbolt
@@ -170,22 +143,7 @@
           };
         };
 
-      provides.to-users.homeManager = { config, ... }: {
-        programs.looking-glass-client = {
-          enable = true;
-          settings = {
-            input = {
-              rawMouse = "yes";
-              escapeKey = "KEY_RIGHTCTRL";
-            };
-            spice = {
-              enable = "yes";
-              captureOnStart = "yes";
-            };
-          };
-        };
-        home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage";
-      };
+      provides.to-users.homeManager = { config, ... }: { home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage"; };
     };
   };
 }

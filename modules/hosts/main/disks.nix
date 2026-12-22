@@ -101,6 +101,10 @@
         imports = [ inputs.disko.nixosModules.disko ];
         fileSystems = {
           "/nix/persist".neededForBoot = true;
+          "/nix/persist/storage" = {
+            options = [ "nofail" ];
+            neededForBoot = false;
+          };
         };
         disko.devices = {
           disk = {

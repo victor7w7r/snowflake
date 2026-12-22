@@ -1,5 +1,11 @@
 { inputs, ... }: {
-  flake-file.inputs.siyuan-nix.url = "github:mtul0729/siyuan-nix";
+  flake-file.inputs = {
+    siyuan-nix.url = "github:mtul0729/siyuan-nix";
+    artcraft = {
+      url = "github:devitek/artcraft-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   den.aspects.gui.extras = { user, ... }: {
     nixos =

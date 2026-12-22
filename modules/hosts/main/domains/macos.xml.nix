@@ -14,33 +14,33 @@
         <title>macOS</title>
         <memory unit="KiB">${memoryKiB}</memory>
         <currentMemory unit="KiB">${memoryKiB}</currentMemory>
-        <vcpu placement='static'>12</vcpu>
+        <vcpu placement='static'>10</vcpu>
         <iothreads>1</iothreads>
         <cputune>
-          <vcpupin vcpu='0' cpuset='0'/>
-          <vcpupin vcpu='1' cpuset='6'/>
-          <vcpupin vcpu='2' cpuset='1'/>
-          <vcpupin vcpu='3' cpuset='7'/>
-          <vcpupin vcpu='4' cpuset='2'/>
-          <vcpupin vcpu='5' cpuset='8'/>
-          <vcpupin vcpu='6' cpuset='3'/>
-          <vcpupin vcpu='7' cpuset='9'/>
-          <vcpupin vcpu='8' cpuset='4'/>
-          <vcpupin vcpu='9' cpuset='10'/>
-          <vcpupin vcpu='10' cpuset='5'/>
-          <vcpupin vcpu='11' cpuset='11'/>
+          <vcpupin vcpu="0" cpuset="0"/>
+          <vcpupin vcpu="1" cpuset="6"/>
+          <vcpupin vcpu="2" cpuset="1"/>
+          <vcpupin vcpu="3" cpuset="7"/>
+          <vcpupin vcpu="4" cpuset="2"/>
+          <vcpupin vcpu="5" cpuset="8"/>
+          <vcpupin vcpu="6" cpuset="3"/>
+          <vcpupin vcpu="7" cpuset="9"/>
+          <vcpupin vcpu="8" cpuset="4"/>
+          <vcpupin vcpu="9" cpuset="10"/>
+          <emulatorpin cpuset="5,11"/>
+          <iothreadpin iothread="1" cpuset="5,11"/>
         </cputune>
         <os>
           <type arch="x86_64" machine="pc-q35-4.2">hvm</type>
           <loader readonly="yes" type="pflash" format="raw">${inputs.osx-kvm}/OVMF_CODE_4M.fd</loader>
           <nvram template='${inputs.osx-kvm}/OVMF_VARS-1024x768.fd'>/var/lib/libvirt/qemu/nvram/Mac_VARS.fd</nvram>
-          <boot dev="hd"/>
         </os>
         <features> <acpi/> <apic/> </features>
-        <memoryBacking><hugepages/></memoryBacking>
+       <!-- <memoryBacking><hugepages/></memoryBacking> -->
         <cpu mode='host-passthrough' check='none' migratable='off'>
-          <topology sockets='1' dies='1' cores='6' threads='2'/>
+          <topology sockets='1' dies='1' cores='5' threads='2'/>
           <cache mode='passthrough'/>
+          <feature policy="require" name="vmx"/>
         </cpu>
         <clock offset="utc">
           <timer name="rtc" tickpolicy="catchup"/>
@@ -50,6 +50,7 @@
         <on_poweroff>destroy</on_poweroff>
         <on_reboot>restart</on_reboot>
         <on_crash>restart</on_crash>
+        <pm> <suspend-to-mem enabled="no"/> <suspend-to-disk enabled="no"/> </pm>
         <devices>
           <emulator>/run/current-system/sw/bin/qemu-system-x86_64</emulator>
           <disk type="file" device="disk">
@@ -57,13 +58,13 @@
             <source file="/var/lib/libvirt/images/OpenCore.qcow2"/>
             <target dev="sda" bus="sata"/>
             <address type="drive" controller="0" bus="0" target="0" unit="0"/>
+            <boot order="1"/>
           </disk>
           <disk type="block" device="disk">
             <driver name="qemu" type="raw" cache="none" io="native" discard="unmap" iothread="1" queues="4"/>
             <source dev="/dev/disk/by-id/nvme-APPLE_SSD_AP0512M_H280386002HJRT9CE"/>
             <blockio logical_block_size="4096" physical_block_size="4096"/>
             <target dev="vda" bus="virtio"/>
-            <address type="pci" domain="0x0000" bus="0x01" slot="0x00" function="0x0"/>
           </disk>
           <controller type="pci" index="0" model="pcie-root"/>
           <controller type="pci" index="1" model="pcie-root-port">
@@ -120,9 +121,6 @@
             <address type="virtio-serial" controller="0" bus="0" port="1"/>
           </channel>
           <input type="keyboard" bus="ps2"/>
-          <input type="mouse" bus="usb">
-            <address type="usb" bus="0" port="1"/>
-          </input>
           <graphics type="spice">
             <listen type="none"/>
             <gl enable="yes" rendernode="/dev/dri/by-path/pci-0000:00:02.0-render"/>
@@ -152,7 +150,7 @@
           <qemu:arg value="-device"/>
           <qemu:arg value="usb-kbd"/>
           <qemu:arg value="-cpu"/>
-          <qemu:arg value="host,migratable=off,vendor=GenuineIntel,+hypervisor,+invtsc,kvm=on,vmware-cpuid-freq=on,host-cache-info=on2"/>
+          <qemu:arg value="host,migratable=off,vendor=GenuineIntel,+hypervisor,+invtsc,kvm=on,vmware-cpuid-freq=on,host-cache-info=on"/>
         </qemu:commandline>
         <qemu:override>
           <qemu:device alias="hostdev0">

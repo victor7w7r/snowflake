@@ -73,7 +73,24 @@
               RemainAfterExit = true;
             };
             script = ''
-              echo "Toca la llave para desbloquear los dispositivos..." > /dev/console
+              zfs_unlock() {
+                zpool import -f -N -a -d /dev/disk/by-id
+                zfs rollback -r zroot/local/root@empty
+
+                cat /tmp/secret.key | zfs load-key zmini/safe/persist
+                cat /tmp/secret.key | zfs load-key zmini/safe/swap
+
+                if zpool list zstorage >/dev/null 2>&1; then
+                  zfs load-key zstorage/safe/storage < /tmp/secret.key || echo "zstorage is not available"
+                fi
+
+                rm -f /tmp/secret.key
+              }
+
+              if [ -s /tmp/secret.key ]; then
+                zfs_unlock && exit 0
+              fi
+
               for i in $(seq 1 60); do
                 for dev in $(fido2-token -L 2>/dev/null | grep -o '^/dev/hidraw[0-9]*'); do
                   for n in 1 2; do
@@ -83,21 +100,12 @@
                     P=$(openssl enc -d -aes-256-cbc -pbkdf2 -base64 -A -pass env:H -in /etc/zfs-fido/blob_$n 2>/dev/null) || continue
                     [ -n "$P" ] || continue
                     printf '%s' "$P" > /tmp/secret.key
-
-                    zpool import -f -N -a -d /dev/disk/by-id
-                    zfs rollback -r zroot/local/root@empty
-                
-                    cat /tmp/secret.key | zfs load-key zmini/safe/persist
-                    cat /tmp/secret.key | zfs load-key zmini/safe/swap
-                    cat /tmp/secret.key | zfs load-key zstorage/safe/storage
-                
-                    rm -f /tmp/secret.key
+                    zfs_unlock
                     exit 0
                   done
                 done
                 sleep 1
               done
-              echo "No se pudo desbloquear ZFS" > /dev/console
               exit 1
             '';
           };
