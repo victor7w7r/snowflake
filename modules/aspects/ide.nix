@@ -37,6 +37,7 @@
               ".cache/x86sim"
               ".cache/x86sim-appimage"
               ".config/bruno"
+              ".config/xtool"
               ".config/JetBrains"
               ".config/x86sim"
               ".java"
