@@ -18,6 +18,7 @@
             binutils
             clang
             gcc
+            llvm
             nodejs_24
             pkg-config
             pnpm
