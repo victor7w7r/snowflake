@@ -27,35 +27,35 @@
             self'.packages.x86sim
           ];
 
-          persistence."/nix/persist" = {
-            directories = [ "/opt" ];
-            users."${user.name}".directories = lib.mkAfter [
-              ".cache/copilot"
-              ".cache/JetBrains"
-              ".cache/omarchy-apple-dev"
-              ".cache/org.swift.swiftpm"
-              ".cache/pkg"
-              ".cache/x86sim"
-              ".cache/x86sim-appimage"
-              ".config/bruno"
-              ".config/JetBrains"
-              ".config/x86sim"
-              ".config/xtool"
-              ".java"
-              ".jb_run"
-              ".konan"
-              ".local/lib/omarchy-apple-dev"
-              ".local/share/JetBrains"
-              ".local/share/omarchy-apple-dev"
-              ".local/share/x86sim"
-              ".local/share/x86sim-dev"
-              ".swiftpm"
-              "pymobile3-venv"
-            ];
-          };
+          persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
+            ".cache/copilot"
+            ".cache/JetBrains"
+            ".cache/omarchy-apple-dev"
+            ".cache/org.swift.swiftpm"
+            ".cache/pkg"
+            ".cache/x86sim"
+            ".cache/x86sim-appimage"
+            ".config/bruno"
+            ".config/JetBrains"
+            ".config/x86sim"
+            ".config/xtool"
+            ".java"
+            ".jb_run"
+            ".local/lib/omarchy-apple-dev"
+            ".local/share/JetBrains"
+            ".local/share/omarchy-apple-dev"
+            ".local/share/x86sim"
+            ".local/share/x86sim-dev"
+            ".swiftpm"
+            "pymobile3-venv"
+          ];
         };
 
-        systemd.tmpfiles.rules = [ "d /opt 0755 root root -" ];
+        systemd.tmpfiles.rules = [
+          "d /opt 0755 root root -"
+          "d /home/${user.name}/.cache/omarchy-apple-dev/konan 0755 ${user.name} users -"
+          "L /home/${user.name}/.konan - - - - /home/${user.name}/.cache/omarchy-apple-dev/konan"
+        ];
       };
 
     provides.to-users.homeManager = { pkgs, ... }: {
