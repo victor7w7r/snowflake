@@ -29,6 +29,7 @@
 
           persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
             ".cache/copilot"
+            "/var/tmp"
             ".cache/JetBrains"
             ".cache/omarchy-apple-dev"
             ".cache/org.swift.swiftpm"
