@@ -68,7 +68,7 @@
       _:
       map (patch: "${inputs.tachyon-patches-lts}/patches/${patch}.patch") [
         #"0003-mm-stop-kswapd-early-when-nothings-wa"
-        "0050-Revert-ext4-do-not-create-EA-inode-under-buffer-lock"
+        #"0050-Revert-ext4-do-not-create-EA-inode-under-buffer-lock"
         "0117-xattr-allow-setting-user.-attributes-on-symlinks-by-"
         "0122-ata-libahci-ignore-staggered-spin-up"
         "0173-cpuidle-psd-add-power-sleep-demotion-prevention-for-"

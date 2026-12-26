@@ -18,7 +18,7 @@
         with self'.packages;
         [
           countryfetch
-          freshfetch
+          #freshfetch
           macchina
           nerdfetch
           octofetch

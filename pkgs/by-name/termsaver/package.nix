@@ -1,7 +1,7 @@
 { inputs, python3 }:
 python3.pkgs.buildPythonApplication {
   pname = "termsaver";
-  version = "latest";
+  version = "0.7";
   pyproject = true;
   src = inputs.termsaver;
 

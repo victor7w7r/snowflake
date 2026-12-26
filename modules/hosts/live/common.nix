@@ -41,7 +41,7 @@
               mdadm
               lm_sensors
               lshw
-              nix-du
+              #nix-du
               smartmontools
             ];
           variables.GC_INITIAL_HEAP_SIZE = "1M";

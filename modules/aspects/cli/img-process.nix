@@ -19,7 +19,7 @@
       environment.systemPackages = with pkgs; [
         jfbview
         jp2a
-        tuicam
+        #tuicam
       ];
     };
   };

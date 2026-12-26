@@ -338,6 +338,10 @@
       url = "github:abs3ntdev/gspot";
       flake = false;
     };
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     helluva-beelzebub = {
       url = "https://aur.archlinux.org/cgit/aur.git/plain/beelzebub?h=fortune-mod-helluva";
       flake = false;
@@ -469,11 +473,11 @@
       flake = false;
     };
     linux-latest = {
-      url = "github:CachyOS/linux/cachyos-7.3.9-1";
+      url = "github:CachyOS/linux/cachyos-7.3.10-1";
       flake = false;
     };
     linux-lts = {
-      url = "github:CachyOS/linux/cachyos-6.18.68-1";
+      url = "github:CachyOS/linux/cachyos-6.18.70-1";
       flake = false;
     };
     linuxthemestore = {
@@ -580,7 +584,6 @@
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     nixpkgs-gtk2.url = "github:NixOS/nixpkgs/48199e04590301db3a47603919037df65c828797";
     nixpkgs-qemu9.url = "github:NixOS/nixpkgs/fcb54ddcc974cff59bdfb7c1ac9e080299763d2d";
-    nixpkgs-wine.url = "github:NixOS/nixpkgs/a1945f760a8fe019a4d753808de424dcd4e5b3cf";
     nixvim.url = "github:nix-community/nixvim";
     nixvirt = {
       url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
@@ -635,6 +638,7 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rustyard.url = "github:rustyardorg/rustyard";
     sandscreen = {
       url = "github:frostyarchtide/sandscreen";
       flake = false;

@@ -320,7 +320,7 @@
               bash = [ "shellcheck" ];
               css = [ "oxlint" ];
               #dockerfile = [ "hadolint" ];
-              gitcommit = [ "gitlint" ];
+              #gitcommit = [ "gitlint" ];
               go = [ "golangcilint" ];
               javascript = [ "oxlint" ];
               json = [ "oxlint" ];
@@ -340,7 +340,7 @@
               yaml = [ "yamllint" ];
             };
             linters = {
-              gitlint.cmd = lib.getExe pkgs.gitlint;
+              #gitlint.cmd = lib.getExe pkgs.gitlint;
               #hadolint.cmd = lib.getExe pkgs.hadolint;
               pylint.cmd = lib.getExe pkgs.pylint;
               vale.cmd = lib.getExe pkgs.vale;

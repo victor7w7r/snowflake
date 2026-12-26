@@ -19,7 +19,7 @@
           ++ (lib.optionals (!isPhone) [
             self'.packages.repair-usb-disc-gtk4
             btrfs-assistant
-            snapper-gui
+            #snapper-gui
             testdisk-qt
             ddrescueview
             woeusb-ng # DEP python3.14-wxpython

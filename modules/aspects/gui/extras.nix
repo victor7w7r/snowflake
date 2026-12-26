@@ -5,6 +5,7 @@
       url = "github:devitek/artcraft-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rustyard.url = "github:rustyardorg/rustyard";
   };
 
   den.aspects.gui.extras = { user, ... }: {
@@ -66,6 +67,9 @@
             "photocraft"
             "vectorcraft"
             "wordcraft"
+            #"anicraft"
+            "figcraft"
+            #"boxcraft"
           ];
         };
 
@@ -81,9 +85,10 @@
             fclones-gui
             fzf-open
             media-downloader
-            mission-center
+            #mission-center
             mtr-gui
             rnote
+            inputs'.rustyard.packages.rustyard
             inputs'.siyuan-nix.packages.siyuan-client
             ytdl
           ]

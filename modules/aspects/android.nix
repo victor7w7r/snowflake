@@ -41,7 +41,7 @@
             #adebar
             app-manager
             audiosource
-            better-adb-sync
+            #better-adb-sync
             go-mtpfs
             gnirehtet
             qtscrcpy

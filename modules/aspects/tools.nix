@@ -21,7 +21,7 @@
         namaka
         niv
         nix-diff
-        nix-du
+        #nix-du
         nix-health
         nix-init
         nix-melt

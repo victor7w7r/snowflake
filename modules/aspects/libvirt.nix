@@ -40,7 +40,7 @@
     };
 
     programs = {
-      mdevctl.enable = true;
+      #mdevctl.enable = true;
       virt-manager.enable = true;
     };
 

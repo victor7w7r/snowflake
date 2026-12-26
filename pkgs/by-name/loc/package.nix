@@ -6,6 +6,6 @@
 (rustBuild {
   inherit pkgs;
   pname = "loc";
-  cargoHash = "sha256-3ebajlV0ONO2ggMCtfwWLnOlGDi7dx1iL+FpyG8OSI0=";
+  cargoHash = "sha256-3MtXTo3qvBfIFBWVVMUMqYBwCBq4jp78Qe2ZGk2KnGM=";
   src = inputs.loc;
 })

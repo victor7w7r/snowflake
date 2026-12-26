@@ -8,7 +8,7 @@
         duff
         dust
         dysk
-        fclones
+        #fclones
         fdupes
         gdu
         mmv-go

@@ -55,7 +55,7 @@
             inputs'.agenix.packages.default
             journalview
             killall
-            kmon
+            #kmon
             lazyjournal
             lazysys
             lnav
