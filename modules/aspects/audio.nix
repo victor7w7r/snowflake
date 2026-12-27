@@ -1,10 +1,55 @@
-{
-  den.aspects.audio.eq = { user, ... }: {
+{ lib, ... }: {
+  den.aspects.audio.default-config = { user, ... }: {
     nixos =
-      { isPersistent, lib, ... }:
-      lib.optionalAttrs isPersistent { environment.persistence."/nix/persist".users."${user.name}".directories = [ ".config/easyeffects/db" ]; };
+      { isPersistent, pkgs, ... }:
+      {
+        environment.systemPackages = with pkgs; [
+          alsa-plugins
+          alsa-ucm-conf
+          alsa-utils
+          linuxwave
+          musikcube
+          spotdl
+          sptlrx
+          ytfzf
+        ];
 
-    provides.to-users.homeManager = { lib, ... }: {
+        services.pipewire = {
+          enable = true;
+          extraConfig.pipewire = {
+            "10-clock-quantum"."context.properties"."default.clock.min-quantum" = 1024;
+            "99-allowed-rates"."context.properties"."default.clock.allowed-rates" = [
+              44100
+              48000
+              88200
+              96000
+              176400
+              192000
+            ];
+          };
+          alsa = {
+            enable = true;
+            support32Bit = true;
+          };
+          pulse.enable = true;
+          socketActivation = true;
+          wireplumber.enable = true;
+        };
+      }
+      // (lib.optionalAttrs isPersistent { environment.persistence."/nix/persist".users."${user.name}".directories = [ ".config/easyeffects" ]; });
+
+    provides.to-users.homeManager = { pkgs, ... }: {
+      home.packages = with pkgs; [
+        lsp-plugins
+        soundtouch
+        zita-convolver
+      ];
+
+      programs = {
+        cava.enable = true;
+        ncspot.enable = true;
+      };
+
       services.easyeffects.enable = true;
       home.activation.createEqFiles =
         let

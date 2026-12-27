@@ -27,7 +27,6 @@
         })
         main._
 
-        audio._
         cli._
         gui._
         misc.comm
@@ -35,6 +34,7 @@
         zen._
         pentest._
 
+        audio
         android
         containers
         bluetooth

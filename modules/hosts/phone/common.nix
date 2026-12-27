@@ -17,7 +17,7 @@
         value = "8G";
         memoryPercent = 100;
       })
-      audio._
+
       cli._
       gui._
       misc.comm
@@ -30,6 +30,7 @@
       #android
       bluetooth
       dev
+      audio
       disks
       emulation
       firewall

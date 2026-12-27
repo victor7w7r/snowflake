@@ -22,13 +22,13 @@
         })
         handheld._
 
-        audio._
         cli._
         gui._
         misc._
         zen._
 
         android
+        audio
         containers
         bluetooth
         dev
