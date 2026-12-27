@@ -35,6 +35,24 @@
             enable = !isWsl;
             wait = "background";
           };
+          firewall = {
+            enable = true;
+            allowPing = true;
+            checkReversePath = "loose";
+            logRefusedPackets = true;
+            logRefusedConnections = false;
+            logReversePathDrops = true;
+            allowedTCPPorts = [
+              22
+              53
+              67
+            ];
+            allowedUDPPorts = [
+              53
+              67
+            ];
+          };
+
           nftables = {
             enable = !isPhone;
             ruleset = ''
@@ -46,6 +64,7 @@
               }
             '';
           };
+          nat.enable = true;
           modemmanager.enable = lib.mkForce isPhone;
           networkmanager = {
             enable = !isWsl;

@@ -2,18 +2,42 @@
   den.aspects.disks = {
     includes = [ (<den/insecure> [ "ventoy-1.1.18" ]) ];
 
-    os = { pkgs, ... }: { environment.systemPackages = [ pkgs.mtools ]; };
-
-    nixos = { pkgs, ... }: {
+    os = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
-        btdu
-        btrfs-progs
-        exfatprogs
-        f2fs-tools
-        ventoy
-        ntfs2btrfs
-        udiskie
+        mtools
+        dua
+        dust
+        dysk
+        fdupes
+        gdu
+        rdfind
+        rnr
+        smartmontools
+        testdisk
       ];
+    };
+
+    nixos = { pkgs, self', ... }: {
+      environment.systemPackages =
+        with pkgs;
+        with self'.packages;
+        [
+          btdu
+          btrfs-progs
+          chkufsd
+          compsize
+          exfatprogs
+          f2fs-tools
+          httm
+          ntfs2btrfs
+          partclone
+          parted
+          repair-usb-disc
+          tparted
+          udiskie
+          ventoy
+          wipefreespace
+        ];
 
       services = {
         fstrim.enable = true;

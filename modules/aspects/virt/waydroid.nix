@@ -1,5 +1,5 @@
 {
-  den.aspects.waydroid = { user, ... }: {
+  den.aspects.virt.waydroid = { user, ... }: {
     nixos = { lib, pkgs, ... }: {
       virtualisation.waydroid.enable = true;
       environment = {

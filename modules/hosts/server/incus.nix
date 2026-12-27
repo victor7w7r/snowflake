@@ -5,9 +5,15 @@
       "/var/lib/lxc"
     ];
 
+    networking = {
+      nat.internalInterfaces = [ "incusbr0" ];
+      firewall.trustedInterfaces = [ "incusbr0" ];
+    };
+
     virtualisation.incus = {
       enable = true;
       ui.enable = true;
+      agent.enable = false;
       preseed = {
         networks = [
           {

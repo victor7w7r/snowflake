@@ -13,7 +13,6 @@
           nerd-fonts.ubuntu
           nerd-fonts.noto
           nerd-fonts.symbols-only
-          #openmoji-color
           open-sans
         ]
         ++ lib.optionals (!isPersistent) [

@@ -1,5 +1,5 @@
 {
-  den.aspects.pods = { user, ... }: {
+  den.aspects.virt.pods = { user, ... }: {
     os = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
         container2wasm

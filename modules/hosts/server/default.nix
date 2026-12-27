@@ -69,17 +69,22 @@
             hostName = "v7w7r-youyeetoox1";
             interfaces."enp1s0".wakeOnLan.enable = true;
             interfaces.tailscale0.allowedTCPPorts = [ 9090 ];
-            nat.externalInterface = "enp1s0";
-            firewall.allowedTCPPorts = [
-              8888
-              8443
-              8444
-              9090
-              9091
-            ];
+            nat = {
+              externalInterface = "enp1s0";
+              internalInterfaces = [ "ve-+" ];
+            };
+            firewall = {
+              trustedInterfaces = [ "ve-+" ];
+              extraInputRules = ''iifname "ve-+" accept'';
+              allowedTCPPorts = [
+                8888
+                8443
+                8444
+                9090
+                9091
+              ];
+            };
           };
-
-          virtualisation.incus.agent.enable = false;
 
           boot = {
             initrd.services.lvm.enable = true;

@@ -1,5 +1,5 @@
 {
-  den.aspects.ide = { user, ... }: {
+  den.aspects.idea = { user, ... }: {
     nixos =
       {
         lib,
@@ -27,9 +27,14 @@
             self'.packages.x86sim
           ];
 
+          networking.firewall.allowedTCPPorts = [
+            4004
+            7380
+          ];
+
           persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
-            ".cache/copilot"
             "/var/tmp"
+            ".cache/copilot"
             ".cache/JetBrains"
             ".cache/omarchy-apple-dev"
             ".cache/org.swift.swiftpm"

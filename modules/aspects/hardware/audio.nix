@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.aspects.audio.default-config = { user, ... }: {
+  den.aspects.hardware.audio = { user, ... }: {
     nixos =
       { isPersistent, pkgs, ... }:
       {

@@ -61,6 +61,7 @@
             fatrace
             fsarchiver
             gdown
+            fzf-open
             inputs'.agenix.packages.default
             journalview
             killall
@@ -74,7 +75,6 @@
             fman
             nchat
             stig
-
             tuifimanager
             s-tui
             self'.packages.loop

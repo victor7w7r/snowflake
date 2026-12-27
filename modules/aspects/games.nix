@@ -1,7 +1,7 @@
 { inputs, ... }: {
   flake-file.inputs.ponysay.url = "github:CrystalSplitter/ponysay-modern";
 
-  den.aspects.cli-games = {
+  den.aspects.games = {
     os =
       {
         isPersistent,
@@ -38,6 +38,9 @@
             terminaltexteffects
             # tmatrix
             toilet
+            countryfetch
+            macchina
+            onefetch
             # tty-solitaire
           ];
       };
@@ -56,27 +59,37 @@
           with pkgs;
           with self'.packages;
           lib.optionals isPersistent [
+            bestfetch
             bollywood
-            chalk-animation
             cemetery-escape
+            chalk-animation
             cli-of-life
+            clock-rs
+            cointop
             conway-screensaver
+            cpufetch
             dvdbounce
             dvdts
-            gof-rs
             go-life
+            gof-rs
+            hwfetch
             ncmatrix
             no-more-secrets
+            ramfetch
             rbonsai
-            termsaver
-            tuime
             sandscreen
             scope-tui
-            cointop
-            clock-rs
+            songfetch
+            termsaver
             ticker
+            treefetch
+            tuime
           ]
           ++ (lib.optionals isX86 [ inputs.ponysay.packages.x86_64-linux.default ]);
+
+        provides.to-users.homeManager.programs.fastfetch = {
+          enable = true;
+        };
       };
   };
 }

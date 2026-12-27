@@ -1,9 +1,9 @@
 {
   flake-file.inputs.nix-gaming.url = "github:fufexan/nix-gaming";
 
-  den.aspects.gaming = {
-    nixos = { lib, pkgs, ... }: {
-      environment.persistence."/nix/persist".directories = lib.mkAfter [ ".steam" ];
+  den.aspects.steam = {
+    nixos = { pkgs, ... }: {
+      environment.persistence."/nix/persist".directories = [ ".steam" ];
 
       hardware.steam-hardware.enable = true;
       programs = {
@@ -11,7 +11,7 @@
         steam = {
           enable = true;
           dedicatedServer.openFirewall = false;
-          extraCompatPackages = with pkgs; [ proton-ge-bin ];
+          extraCompatPackages = [ pkgs.proton-ge-bin ];
           extraPackages = with pkgs; [
             mangohud
             gamescope
@@ -26,9 +26,7 @@
 
     provides.to-users.homeManager = { pkgs, ... }: {
       services.ludusavi.enable = true;
-      programs = {
-        mangohud.enable = true;
-      };
+      programs.mangohud.enable = true;
       home.packages = with pkgs; [
         #bottles
         umu-launcher

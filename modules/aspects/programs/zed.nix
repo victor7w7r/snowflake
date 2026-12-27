@@ -1,7 +1,7 @@
 { inputs, ... }: {
   flake-file.inputs.nix-zed-extensions.url = "github:SwornSystems/nix-zed-extensions";
 
-  den.aspects.zed = { user, ... }: {
+  den.aspects.programs.zed = { user, ... }: {
     nixos = {
       nixpkgs.overlays = [ inputs.nix-zed-extensions.overlays.default ];
       environment.persistence."/nix/persist".users."${user.name}".directories = [ ".local/share/zed" ];

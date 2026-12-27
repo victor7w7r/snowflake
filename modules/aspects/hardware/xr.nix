@@ -1,5 +1,5 @@
 {
-  den.aspects.xr.nixos = { pkgs, self', ... }: {
+  den.aspects.hardware.xr.nixos = { pkgs, self', ... }: {
     boot.kernelModules = [ "uinput" ];
 
     environment.systemPackages = with self'.packages; [

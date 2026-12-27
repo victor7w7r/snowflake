@@ -8,7 +8,7 @@
     };
   };
 
-  den.aspects.tools = {
+  den.aspects.nix-tools = {
     os = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
         alejandra

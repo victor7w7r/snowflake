@@ -1,12 +1,5 @@
 {
   flake-file.inputs = {
-    /*
-      adebar = {
-        url = "https://codeberg.org/izzy/Adebar/archive/master.tar.gz";
-        flake = false;
-      };
-    */
-
     aim = {
       url = "github:mihaigalos/aim";
       flake = false;
@@ -67,11 +60,6 @@
       flake = false;
     };
 
-    breezy-desktop = {
-      url = "github:wheaney/breezy-desktop";
-      flake = false;
-    };
-
     btrfs-du = {
       url = "github:nachoparker/btrfs-du";
       flake = false;
@@ -99,11 +87,6 @@
 
     conway-screensaver = {
       url = "github:cdkw2/conway-screensaver";
-      flake = false;
-    };
-
-    davinci-video-converter = {
-      url = "github:tkmxqrdxddd/davinci-video-converter";
       flake = false;
     };
 
@@ -429,11 +412,6 @@
       flake = false;
     };
 
-    linuxthemestore = {
-      url = "github:debasish-patra-1987/linuxthemestore";
-      flake = false;
-    };
-
     loc = {
       url = "github:cgag/loc";
       flake = false;
@@ -526,11 +504,6 @@
 
     sandscreen = {
       url = "github:frostyarchtide/sandscreen";
-      flake = false;
-    };
-
-    scrcpy-wrapper = {
-      url = "github:Bluemangoo/scrcpy-wrapper";
       flake = false;
     };
 
@@ -649,14 +622,5 @@
       flake = false;
     };
 
-    ytdl = {
-      url = "github:codewithmoss/ytdl";
-      flake = false;
-    };
-
-    zilch = {
-      url = "github:lavafroth/zilch";
-      flake = false;
-    };
   };
 }
