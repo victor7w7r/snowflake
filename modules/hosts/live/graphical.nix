@@ -10,10 +10,11 @@
     aspects.graphical-live = {
       includes = with den.aspects; [
         live.common
-        gui._
+        disks
+        fonts
+        graphics
 
-        emergency
-        kitty
+        programs.kitty
         snowflake
         xfce
       ];

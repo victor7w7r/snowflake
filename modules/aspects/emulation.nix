@@ -3,24 +3,24 @@
     {
       isArm,
       isArmv7,
-      isPersistent,
       isX86,
       lib,
       pkgs,
       ...
     }:
     {
-      boot.binfmt = lib.optionalAttrs isPersistent {
+      boot.binfmt = {
         preferStaticEmulators = isX86;
+
         emulatedSystems = [
           "x86_64-windows"
         ]
         ++ (lib.optionals isX86 [
           "i686-windows"
           "aarch64-linux"
-          "armv7l-linux"
         ])
-        ++ (lib.optionals (isArm || isArmv7) [ "x86_64-linux" ]);
+        ++ (lib.optional (isArm || isArmv7) "x86_64-linux");
+
         registrations = lib.mkMerge [
           (lib.mkIf isX86 {
             aarch64-linux = {

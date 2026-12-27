@@ -54,20 +54,14 @@
             (hosts.lib.static-network "eth0" "11")
             pizero._
 
-            cli._
-            containers
-            misc.fetch
-            persistence
-
             dev
             disks
-            misc.comm
             emulation
-            firewall
             games
-            remote
+            nix-tools
+            persistence
             root
-            tools
+            tailscale
             victor7w7r
           ];
 

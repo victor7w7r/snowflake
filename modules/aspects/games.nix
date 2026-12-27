@@ -25,23 +25,21 @@
             ternimal
           ]
           ++ lib.optionals isPersistent [
-            aalib
             astroterm
             chess-tui
             figlet
             #clidle
-            # cfonts
-            # nbsdgames
+            #cfonts
+            #nbsdgames
             neo
-            # paclear
-            # sxtetris
+            #sxtetris
             terminaltexteffects
-            # tmatrix
+            #tmatrix
             toilet
             countryfetch
             macchina
             onefetch
-            # tty-solitaire
+            #tty-solitaire
           ];
       };
 
@@ -65,7 +63,6 @@
             chalk-animation
             cli-of-life
             clock-rs
-            cointop
             conway-screensaver
             cpufetch
             dvdbounce
@@ -83,7 +80,6 @@
             termsaver
             ticker
             treefetch
-            tuime
           ]
           ++ (lib.optionals isX86 [ inputs.ponysay.packages.x86_64-linux.default ]);
 

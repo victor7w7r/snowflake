@@ -27,27 +27,23 @@
         })
         server._
         server.containers
-
-        cli._
-        disks
-        gui._
-        misc.comm
-        misc.fetch
         pentest._
 
-        bspwm
+        programs.kitty
+        programs.zed
+
         dev
+        disks
+        bspwm
         emulation
-        firewall
+        fonts
         games
-        incus
-        kitty
+        graphics
+        nix-tools
         persistence
-        remote
         root
-        tools
+        tailscale
         victor7w7r
-        zed
       ];
 
       nixos =

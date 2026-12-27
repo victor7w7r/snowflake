@@ -26,44 +26,32 @@
           includeRoot = false;
         })
         main._
-
-        cli._
-        gui._
-        misc.comm
-        misc.fetch
-        zen._
         pentest._
+        plasma._
+        programs._
+        virt._
+        zen._
 
-        audio
-        android
-        containers
-        bluetooth
+        hardware.android
+        hardware.audio
+        hardware.bluetooth
+
         dev
         disks
-        dolphin
-        #emacs
         emulation
-        firewall
-        ide
+        fonts
         games
-        #gestures
+        graphics
         hyprland
-        kitty
         kmscon
-        libvirt
         ly
+        nix-tools
         persistence
-        plasma._
-        pods
-        remote
         root
+        tailscale
         victor7w7r
-        tools
-        waydroid
-        wofi
-        #xr
-        zed
       ];
+
       nixos =
         {
           lib,

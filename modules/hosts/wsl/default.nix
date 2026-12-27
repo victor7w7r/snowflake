@@ -15,16 +15,19 @@
 
     aspects.wsl = {
       includes = with den.aspects; [
-        cli._
-        gui._
-        misc.comm
-        misc.fetch
+        pentest._
+        virt.pods
 
         dev
+        disks
         emulation
+        fonts
         games
+        graphics
+        nix-tools
+        persistence
         root
-        tools
+        tailscale
         victor7w7r
       ];
 

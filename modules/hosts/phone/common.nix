@@ -17,34 +17,28 @@
         value = "8G";
         memoryPercent = 100;
       })
-
-      cli._
-      gui._
-      misc.comm
-      misc.fetch
-      #zen._
-
       phone._
       phone.services._
 
-      #android
-      bluetooth
+      plasma._
+      programs
+
+      virt.pods
+      virt.waydroid
+      hardware.audio
+      hardware.bluetooth
+
       dev
-      audio
       disks
       emulation
-      firewall
+      fonts
       games
-      #kitty
-      #libvirt
+      graphics
+      nix-tools
       persistence
-      plasma._
-      remote
       root
-      tools
+      tailscale
       victor7w7r
-      #virt
-      #waydroid
     ];
 
     nixos =

@@ -54,18 +54,25 @@
         common = {
           includes = with den.aspects; [
             #generic.disks
-
-            cli._
-            dev
-            gui._
-            misc.comm
-            misc.fetch
             zen._
 
+            hardware.android
+            hardware.audio
+            hardware.bluetooth
+
+            programs.kitty
+            programs.zed
+
+            dev
+            disks
+            emulation
+            fonts
             games
-            kitty
+            graphics
+            kmscon
+            ly
+            nix-tools
             persistence
-            plasma._
             root
             snowflake
           ];

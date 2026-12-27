@@ -472,11 +472,6 @@
       flake = false;
     };
 
-    paclear = {
-      url = "github:orangekame3/paclear";
-      flake = false;
-    };
-
     procmux = {
       url = "github:napisani/procmux";
       flake = false;
@@ -589,11 +584,6 @@
 
     treefetch = {
       url = "github:angelofallars/treefetch";
-      flake = false;
-    };
-
-    tuime = {
-      url = "github:nthnd/tuime";
       flake = false;
     };
 

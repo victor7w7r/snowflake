@@ -47,31 +47,15 @@
             (hosts.lib.static-network "enP4p65s0" "12")
             superlab._
 
-            audio._
-            cli._
-            disks
-            #gui._
-            misc.comm
-            misc.fetch
-            #zen._
-
-            #android
-            bluetooth
             dev
+            disks
             emulation
-            firewall
             games
-            #kitty
-            #virt
-            #libvirt
-            #plasma._
+            nix-tools
             persistence
-            remote
-            victor7w7r
             root
-            tools
-            #waydroid
-            #xr
+            tailscale
+            victor7w7r
           ];
 
           nixos = { pkgs, self', ... }: {

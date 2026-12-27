@@ -21,37 +21,28 @@
           memoryPercent = 100;
         })
         handheld._
-
-        cli._
-        gui._
-        misc._
+        plasma._
+        programs._
+        virt._
         zen._
 
-        android
-        audio
-        containers
-        bluetooth
+        hardware.android
+        hardware.audio
+        hardware.bluetooth
+
         dev
-        dolphin
         disks
         emulation
-        firewall
-        ide
+        fonts
         games
-        kitty
+        graphics
+        hyprland
         kmscon
-        libvirt
-        remote
-        root
+        nix-tools
         persistence
-        pods
-        plasma._
+        root
+        tailscale
         victor7w7r
-        tools
-        waydroid
-        wofi
-        zed
-        #xr
       ];
 
       nixos =

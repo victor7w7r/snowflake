@@ -24,16 +24,16 @@
     };
     aspects.main-mac = {
       includes = with den.aspects; [
-        android
         main-mac._
-        cli._
-        containers
+
+        hardware.android
+        virt.pods
+        programs.kitty
+
         dev
         disks
         games
-        misc.fetch
-        kitty
-        tools
+        nix-tools
       ];
     };
 

@@ -9,6 +9,8 @@
     aspects.minimal-live = {
       includes = with den.aspects; [
         live.common
+        disks
+
         snowflake
       ];
       nixos = { lib, ... }: {
