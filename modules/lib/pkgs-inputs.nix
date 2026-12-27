@@ -102,11 +102,6 @@
       flake = false;
     };
 
-    cliwrap = {
-      url = "github:islemci/cliwrap";
-      flake = false;
-    };
-
     compress = {
       url = "github:benapetr/compress";
       flake = false;
@@ -371,11 +366,6 @@
 
     goto = {
       url = "github:grafviktor/goto";
-      flake = false;
-    };
-
-    gspot = {
-      url = "github:abs3ntdev/gspot";
       flake = false;
     };
 
