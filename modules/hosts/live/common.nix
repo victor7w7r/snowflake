@@ -7,10 +7,8 @@
 {
   den.aspects.live.common = {
     includes = with den.aspects; [
-      cli._
       disks
       snowflake
-      tools
     ];
 
     nixos =

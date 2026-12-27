@@ -82,10 +82,10 @@
             treefetch
           ]
           ++ (lib.optionals isX86 [ inputs.ponysay.packages.x86_64-linux.default ]);
-
-        provides.to-users.homeManager.programs.fastfetch = {
-          enable = true;
-        };
       };
+
+    provides.to-users.homeManager.programs.fastfetch = {
+      enable = true;
+    };
   };
 }

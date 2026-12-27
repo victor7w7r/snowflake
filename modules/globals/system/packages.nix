@@ -90,13 +90,18 @@
         programs = {
           less.enable = true;
           nano.enable = false;
+          gnupg.agent = {
+            enable = true;
+            enableSSHSupport = true;
+            pinentryPackage = pkgs.pinentry-tty;
+          };
           #bash.blesh.enable = true;
           pay-respects.enable = true;
           skim.enable = true;
         };
       };
 
-    provides.to-users.homeManager = { lib, pkgs, ... }: {
+    provides.to-users.homeManager = { lib, ... }: {
       services.pueue.enable = true;
       programs = {
         bottom.enable = true;
@@ -127,12 +132,6 @@
             theme_background = false;
             update_ms = 500;
           };
-        };
-
-        gnupg.agent = {
-          enable = true;
-          enableSSHSupport = true;
-          pinentryPackage = pkgs.pinentry-tty;
         };
 
         eza = {

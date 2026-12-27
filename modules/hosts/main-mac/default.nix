@@ -33,7 +33,6 @@
         dev
         disks
         games
-        nix-tools
       ];
     };
 

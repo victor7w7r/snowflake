@@ -79,20 +79,12 @@
       url = "gitlab:asus-linux/linux-g14/c95c77b20d794c1c962fcccc9735348bdb7d4e76";
       flake = false;
     };
-    batfetch = {
-      url = "github:ashish-kus/batfetch";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     bestfetch = {
       url = "gitlab:Maxb0tbeep/bestfetch";
       flake = false;
     };
     bollywood = {
       url = "github:abloch/bollywood";
-      flake = false;
-    };
-    breezy-desktop = {
-      url = "github:wheaney/breezy-desktop";
       flake = false;
     };
     btrfs-du = {
@@ -137,17 +129,9 @@
       flake = false;
     };
     copyparty.url = "github:9001/copyparty";
-    customfetch = {
-      url = "github:Toni500github/customfetch";
-      flake = false;
-    };
     darwin = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
-    };
-    davinci-video-converter = {
-      url = "github:tkmxqrdxddd/davinci-video-converter";
-      flake = false;
     };
     dbee = {
       url = "github:kndndrj/nvim-dbee";
@@ -182,10 +166,6 @@
     };
     elia-chat = {
       url = "github:darrenburns/elia";
-      flake = false;
-    };
-    envfetch = {
-      url = "github:ankddev/envfetch";
       flake = false;
     };
     ffmpeg-audio-thumbnailer = {
@@ -297,10 +277,6 @@
       url = "http://ftp.es.debian.org/debian/pool/main/f/fortunes-es/fortunes-es_1.36+nmu1.tar.xz";
       flake = false;
     };
-    frenzch = {
-      url = "github:FrenzyExists/frenzch.sh";
-      flake = false;
-    };
     fubar = {
       url = "github:irishmaestro/fubar";
       flake = false;
@@ -340,10 +316,6 @@
     };
     helluva-moxxie = {
       url = "https://aur.archlinux.org/cgit/aur.git/plain/moxxie?h=fortune-mod-helluva";
-      flake = false;
-    };
-    hexfetch = {
-      url = "github:hexisXz/hexfetch";
       flake = false;
     };
     hf = {
@@ -408,10 +380,6 @@
       url = "github:51n7/kMenu";
       flake = false;
     };
-    kat-oh = {
-      url = "github:aryvector/kat-oh";
-      flake = false;
-    };
     kde-control-station = {
       url = "github:EliverLara/kde-control-station";
       flake = false;
@@ -460,10 +428,6 @@
       url = "github:CachyOS/linux/cachyos-6.18.70-1";
       flake = false;
     };
-    linuxthemestore = {
-      url = "github:debasish-patra-1987/linuxthemestore";
-      flake = false;
-    };
     loc = {
       url = "github:cgag/loc";
       flake = false;
@@ -482,10 +446,6 @@
     };
     m4-utils = {
       url = "gitlab:nobodyinperson/m4-utils";
-      flake = false;
-    };
-    mabel = {
-      url = "github:smmr-software/mabel";
       flake = false;
     };
     macos-kvm = {
@@ -541,10 +501,6 @@
       flake = false;
     };
     nix-alien.url = "https://flakehub.com/f/thiagokokada/nix-alien/0.1";
-    nix-doom-emacs-unstraightened = {
-      url = "github:marienz/nix-doom-emacs-unstraightened";
-      inputs.nixpkgs.follows = "";
-    };
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-index-database = {
@@ -579,10 +535,6 @@
     };
     osx-kvm = {
       url = "github:kholia/OSX-KVM";
-      flake = false;
-    };
-    paclear = {
-      url = "github:orangekame3/paclear";
       flake = false;
     };
     pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
@@ -623,10 +575,6 @@
       url = "github:frostyarchtide/sandscreen";
       flake = false;
     };
-    scrcpy-wrapper = {
-      url = "github:Bluemangoo/scrcpy-wrapper";
-      flake = false;
-    };
     sdm845-alsa = {
       url = "gitlab:sdm845-mainline/alsa-ucm-conf/aaa7889f7a6de640b4d78300e118457335ad16c0";
       flake = false;
@@ -656,10 +604,6 @@
       url = "github:segersniels/supdock";
       flake = false;
     };
-    swiftfetch = {
-      url = "github:ly-sec/swiftfetch";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     sxtetris = {
       url = "github:shixinhuang99/sxtetris";
       flake = false;
@@ -686,10 +630,6 @@
     };
     termsaver = {
       url = "github:brunobraga/termsaver";
-      flake = false;
-    };
-    tewi = {
-      url = "github:anlar/tewi";
       flake = false;
     };
     texoxide = {
@@ -732,10 +672,6 @@
       url = "github:angelofallars/treefetch";
       flake = false;
     };
-    tuime = {
-      url = "github:nthnd/tuime";
-      flake = false;
-    };
     uwe5622 = {
       url = "github:armbian/uwe5622";
       flake = false;
@@ -760,21 +696,9 @@
       url = "github:yurihs/waybar-media";
       flake = false;
     };
-    ytdl = {
-      url = "github:codewithmoss/ytdl";
-      flake = false;
-    };
-    zeitfetch = {
-      url = "github:nidnogg/zeitfetch";
-      flake = false;
-    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    zilch = {
-      url = "github:lavafroth/zilch";
-      flake = false;
     };
   };
 }

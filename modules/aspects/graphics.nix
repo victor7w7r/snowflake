@@ -71,7 +71,7 @@
             '';
           };
           mimeApps.enable = true;
-          configFile.userDirs = {
+          userDirs = {
             enable = true;
             createDirectories = true;
             download = "${config.home.homeDirectory}/Descargas";

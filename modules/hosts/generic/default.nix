@@ -71,7 +71,6 @@
             graphics
             kmscon
             ly
-            nix-tools
             persistence
             root
             snowflake

@@ -45,7 +45,6 @@
         hyprland
         kmscon
         ly
-        nix-tools
         persistence
         root
         tailscale

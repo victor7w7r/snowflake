@@ -24,7 +24,6 @@
         fonts
         games
         graphics
-        nix-tools
         persistence
         root
         tailscale

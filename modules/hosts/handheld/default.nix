@@ -38,7 +38,6 @@
         graphics
         hyprland
         kmscon
-        nix-tools
         persistence
         root
         tailscale

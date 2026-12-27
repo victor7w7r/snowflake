@@ -51,7 +51,6 @@
             disks
             emulation
             games
-            nix-tools
             persistence
             root
             tailscale

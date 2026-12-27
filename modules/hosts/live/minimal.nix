@@ -7,12 +7,7 @@
   den = {
     hosts.x86_64-linux.minimal-live.users.snowflake = { };
     aspects.minimal-live = {
-      includes = with den.aspects; [
-        live.common
-        disks
-
-        snowflake
-      ];
+      includes = with den.aspects; [ live.common ];
       nixos = { lib, ... }: {
         isoImage.edition = lib.mkOverride 500 "minimal";
         fonts.fontconfig.enable = lib.mkOverride 500 false;

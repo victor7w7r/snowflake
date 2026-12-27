@@ -1,7 +1,12 @@
-{ lib, ... }: {
+{
   den.aspects.hardware.audio = { user, ... }: {
     nixos =
-      { isPersistent, pkgs, ... }:
+      {
+        isPersistent,
+        lib,
+        pkgs,
+        ...
+      }:
       {
         environment.systemPackages = with pkgs; [
           alsa-plugins
@@ -38,7 +43,7 @@
       }
       // (lib.optionalAttrs isPersistent { environment.persistence."/nix/persist".users."${user.name}".directories = [ ".config/easyeffects" ]; });
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    provides.to-users.homeManager = { lib, pkgs, ... }: {
       home.packages = with pkgs; [
         lsp-plugins
         soundtouch
