@@ -1,0 +1,46 @@
+{
+  den.aspects.xfce.nixos = { pkgs, self', ... }: {
+    environment = {
+      pathsToLink = [ "/share/backgrounds" ];
+      sessionVariables.ADW_DEBUG_COLOR_SCHEME = "prefer-dark";
+      xfce.excludePackages = with pkgs; [
+        gnome-themes-extra
+        ristretto
+        xfce4-notifyd
+        xfce4-screenshooter
+      ];
+      systemPackages =
+        with pkgs;
+        with self'.packages;
+        [
+          blueman
+          catfish
+          deja-dup
+          gigolo
+          #thunar-custom-actions
+          thunar-shares-plugin
+          xarchiver
+          xclip
+          xfce4-appfinder
+          xfce4-clipman-plugin
+          xfce4-cpufreq-plugin
+          xfce4-cpugraph-plugin
+          xfce4-diskperf-plugin
+          xfce4-fsguard-plugin
+          xfce4-genmon-plugin
+          xfce4-mount-plugin
+          xfce4-netload-plugin
+          xfce4-panel
+          xfce4-panel-profiles
+          xfce4-sensors-plugin
+          xfce4-session
+          xfce4-systemload-plugin
+          xfce4-taskmanager
+          xfce4-whiskermenu-plugin
+          xfce4-xkb-plugin
+          xfdashboard
+          xsel
+        ];
+    };
+  };
+}

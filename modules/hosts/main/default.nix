@@ -49,7 +49,9 @@
         #gestures
         hyprland
         kitty
+        kmscon
         libvirt
+        ly
         persistence
         plasma._
         pods

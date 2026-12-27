@@ -77,11 +77,6 @@
       flake = false;
     };
 
-    btrfsd = {
-      url = "github:ximion/btrfsd";
-      flake = false;
-    };
-
     cemetery-escape = {
       url = "github:tom-on-the-internet/cemetery-escape";
       flake = false;
@@ -102,18 +97,8 @@
       flake = false;
     };
 
-    compress = {
-      url = "github:benapetr/compress";
-      flake = false;
-    };
-
     conway-screensaver = {
       url = "github:cdkw2/conway-screensaver";
-      flake = false;
-    };
-
-    customfetch = {
-      url = "github:Toni500github/customfetch";
       flake = false;
     };
 
@@ -154,11 +139,6 @@
 
     elia-chat = {
       url = "github:darrenburns/elia";
-      flake = false;
-    };
-
-    envfetch = {
-      url = "github:ankddev/envfetch";
       flake = false;
     };
 
@@ -344,11 +324,6 @@
       flake = false;
     };
 
-    frenzch = {
-      url = "github:FrenzyExists/frenzch.sh";
-      flake = false;
-    };
-
     fubar = {
       url = "github:irishmaestro/fubar";
       flake = false;
@@ -366,11 +341,6 @@
 
     goto = {
       url = "github:grafviktor/goto";
-      flake = false;
-    };
-
-    hexfetch = {
-      url = "github:hexisXz/hexfetch";
       flake = false;
     };
 
@@ -411,11 +381,6 @@
 
     jwt-ui = {
       url = "github:jwt-rs/jwt-ui";
-      flake = false;
-    };
-
-    kat-oh = {
-      url = "github:aryvector/kat-oh";
       flake = false;
     };
 
@@ -486,11 +451,6 @@
 
     lyricstify = {
       url = "github:lyricstify/lyricstify";
-      flake = false;
-    };
-
-    mabel = {
-      url = "github:smmr-software/mabel";
       flake = false;
     };
 
@@ -634,11 +594,6 @@
       flake = false;
     };
 
-    tewi = {
-      url = "github:anlar/tewi";
-      flake = false;
-    };
-
     texoxide = {
       url = "github:arxari-archive/texoxide";
       flake = false;
@@ -696,11 +651,6 @@
 
     ytdl = {
       url = "github:codewithmoss/ytdl";
-      flake = false;
-    };
-
-    zeitfetch = {
-      url = "github:nidnogg/zeitfetch";
       flake = false;
     };
 

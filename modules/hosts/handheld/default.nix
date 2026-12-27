@@ -39,6 +39,7 @@
         ide
         games
         kitty
+        kmscon
         libvirt
         remote
         root

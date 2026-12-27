@@ -99,10 +99,6 @@
       url = "github:nachoparker/btrfs-du";
       flake = false;
     };
-    btrfsd = {
-      url = "github:ximion/btrfsd";
-      flake = false;
-    };
     bunker-patches = {
       url = "github:amaanq/bunker-patches";
       flake = false;
@@ -134,14 +130,6 @@
     };
     clidle = {
       url = "github:ajeetdsouza/clidle";
-      flake = false;
-    };
-    cliwrap = {
-      url = "github:islemci/cliwrap";
-      flake = false;
-    };
-    compress = {
-      url = "github:benapetr/compress";
       flake = false;
     };
     conway-screensaver = {
@@ -333,14 +321,6 @@
     goto = {
       url = "github:grafviktor/goto";
       flake = false;
-    };
-    gspot = {
-      url = "github:abs3ntdev/gspot";
-      flake = false;
-    };
-    helium-flake = {
-      url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     helluva-beelzebub = {
       url = "https://aur.archlinux.org/cgit/aur.git/plain/beelzebub?h=fortune-mod-helluva";

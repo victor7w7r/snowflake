@@ -1,7 +1,27 @@
 {
   den.aspects.pods = { user, ... }: {
-    nixos = { lib, pkgs, ... }: {
-      environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [ ".local/share/containers" ];
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        container2wasm
+        ctop
+        devbox
+        dockmate
+        podman-tui
+        skopeo
+        #self'.packages.dockerfilegraph
+        #self'.packages.dprs
+        #self'.packages.supdock
+        #self'.packages.runlike
+      ];
+    };
+
+    nixos = { pkgs, ... }: {
+      environment.persistence."/nix/persist".users."${user.name}".directories = [ ".local/share/containers" ];
+
+      environment.systemPackages = with pkgs; [
+        distrobox-tui
+        fuse-overlayfs
+      ];
 
       virtualisation.podman = {
         enable = true;
@@ -10,18 +30,15 @@
         dockerSocket.enable = true;
         defaultNetwork.settings.dns_enabled = true;
         extraPackages = with pkgs; [
-          conmon
-          crun
-          iptables
-          nftables
           podman-compose
-          podman-tui
-          slirp4netns
-          skopeo
+          youki
         ];
       };
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: { home.packages = [ pkgs.distroshelf ]; };
+    provides.to-users.homeManager = { pkgs, ... }: {
+      programs.distrobox.enable = true;
+      home.packages = [ pkgs.distroshelf ];
+    };
   };
 }

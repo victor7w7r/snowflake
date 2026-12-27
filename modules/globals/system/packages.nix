@@ -2,13 +2,16 @@
   den.default = {
     os = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
+        #self'.packages.hf
+        #self'.packages.texoxide
+        (python3.withPackages (ps: with ps; [ requests ]))
         atool
         brush
         bunster
         choose
         clolcat
+        cmd-wrapped
         file
-        #self'.packages.hf
         gnused
         gnutar
         inxi
@@ -21,15 +24,21 @@
         pv
         ripgrep
         rsyncy
-        sshfs
+        sampler
+        chafa
+        dipc
         sd
         sig
         sqlite
-        #self'.packages.texoxide
+        sshfs
         tmux
         tre-command
+        viddy
+        superfile
+        termscp
+        walk
+        wtfutil
         xz
-        (python3.withPackages (ps: with ps; [ requests ]))
       ];
     };
 
@@ -55,12 +64,18 @@
             inputs'.agenix.packages.default
             journalview
             killall
+            jfbview
             #kmon
             lazyjournal
             lazysys
             lnav
             modprobed-db
             pik
+            fman
+            nchat
+            stig
+
+            tuifimanager
             s-tui
             self'.packages.loop
             self'.packages.open
@@ -81,13 +96,19 @@
         };
       };
 
-    provides.to-users.homeManager = { lib, ... }: {
+    provides.to-users.homeManager = { lib, pkgs, ... }: {
+      services.pueue.enable = true;
       programs = {
+        bottom.enable = true;
         command-not-found.enable = lib.mkDefault false;
         fd.enable = true;
         fish.generateCompletions = lib.mkDefault false;
+        navi.enable = true;
         rclone.enable = true;
         ripgrep-all.enable = true;
+        tealdeer.enable = true;
+
+        yazi.enable = true;
 
         bat = {
           enable = true;
@@ -106,6 +127,12 @@
             theme_background = false;
             update_ms = 500;
           };
+        };
+
+        gnupg.agent = {
+          enable = true;
+          enableSSHSupport = true;
+          pinentryPackage = pkgs.pinentry-tty;
         };
 
         eza = {

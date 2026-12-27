@@ -36,7 +36,6 @@
         pentest._
 
         bspwm
-        cockpit
         dev
         emulation
         firewall
@@ -68,12 +67,14 @@
           # wol aa:bb:cc:dd:ee:ff
           networking = {
             hostName = "v7w7r-youyeetoox1";
-            #interfaces."enp1s0".wakeOnLan.enable = true;
+            interfaces."enp1s0".wakeOnLan.enable = true;
+            interfaces.tailscale0.allowedTCPPorts = [ 9090 ];
             nat.externalInterface = "enp1s0";
             firewall.allowedTCPPorts = [
               8888
               8443
               8444
+              9090
               9091
             ];
           };
@@ -134,7 +135,6 @@
             lvm.boot.thin.enable = true;
             rustdesk-server.enable = false;
             xserver.displayManager.lightdm.enable = lib.mkForce false;
-            fwupd.enable = true;
             xrdp = {
               enable = true;
               defaultWindowManager = "${pkgs.writeShellScript "xrdp-session" ''
@@ -142,12 +142,29 @@
               ''}";
               openFirewall = true;
             };
-            cockpit.allowed-origins = [
-              "https://192.168.100.10:9090"
-              "http://192.168.100.10:9090"
-              "https://100.64.0.1:9090"
-              "http://100.64.0.1:9090"
-            ];
+            cockpit = {
+              enable = true;
+              showBanner = false;
+              openFirewall = true;
+              plugins = with pkgs; [
+                cockpit-files
+                cockpit-machines
+                cockpit-podman
+              ];
+              allowed-origins = [
+                "https://192.168.100.10:9090"
+                "http://192.168.100.10:9090"
+                "https://100.64.0.1:9090"
+                "http://100.64.0.1:9090"
+              ];
+              settings.WebService = {
+                ProtocolHeader = "X-Forwarded-Proto";
+                ForwardedForHeader = "X-Forwarded-For";
+                AllowUnencrypted = true;
+                LoginTo = true;
+                AllowMultiHost = true;
+              };
+            };
           };
         };
 

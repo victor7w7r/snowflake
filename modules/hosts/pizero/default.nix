@@ -59,7 +59,6 @@
             misc.fetch
             persistence
 
-            cockpit
             dev
             disks
             misc.comm

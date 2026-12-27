@@ -39,7 +39,6 @@
       xdg.configFile."xkb/rules/evdev".text = ''
         ! option                  = symbols
           custom:caps_lock_instant = +custom(caps_lock_instant)
-
         ! include %S/evdev
       '';
     };
