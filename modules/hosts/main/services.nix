@@ -3,8 +3,10 @@
     services = {
       scx-loader = {
         enable = true;
-        default_sched = "scx_bpfland";
-        default_mode = "Auto";
+        config = {
+          default_sched = "scx_bpfland";
+          default_mode = "Auto";
+        };
       };
       fwupd.enable = true;
       cockpit.allowed-origins = [

@@ -139,8 +139,10 @@
             xserver.displayManager.lightdm.enable = lib.mkForce false;
             scx-loader = {
               enable = true;
-              default_sched = "scx_bpfland";
-              default_mode = "Auto";
+              config = {
+                default_sched = "scx_bpfland";
+                default_mode = "Auto";
+              };
             };
             xrdp = {
               enable = true;

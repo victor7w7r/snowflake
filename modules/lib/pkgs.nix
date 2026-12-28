@@ -27,15 +27,14 @@
         config = {
           allowUnfree = true;
           allowUnsupportedSystem = false;
-          problems.handlers = {
-            arrow-cpp.broken = "warn";
-          };
+          problems.handlers.arrow-cpp.broken = "warn";
         };
         overlays = [
           (_: __: {
             inherit self;
             inherit ((kernel.hosts.superlab pkgs "superlab" "aarch64-linux" pkgs.stdenv.hostPlatform.system)) superlab-kernel;
             superlab-version = kernel-versions.lts;
+            rustBuild = rustCall;
             cache-stdenv = pkgs.overrideCC pkgs.stdenv (
               pkgs.ccacheWrapper.override {
                 cc = pkgs.stdenv.cc;
@@ -48,7 +47,6 @@
                 '';
               }
             );
-            rustBuild = rustCall;
           })
         ];
       };

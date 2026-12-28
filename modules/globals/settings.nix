@@ -1,52 +1,72 @@
 {
-  den.default = {
-    nixos = { pkgs, options, ... }: {
-      environment = {
-        enableAllTerminfo = false;
-        pathsToLink = [ "/share/applications" ];
-        sessionVariables.NIXOS_OZONE_WL = "1";
-        variables = {
-          LANG = "es_ES.UTF-8";
-          LC_ALL = "es_ES.UTF-8";
+  den = {
+    default = {
+      nixos = { pkgs, options, ... }: {
+        environment = {
+          enableAllTerminfo = false;
+          pathsToLink = [ "/share/applications" ];
+          sessionVariables.NIXOS_OZONE_WL = "1";
+          variables = {
+            LANG = "es_ES.UTF-8";
+            LC_ALL = "es_ES.UTF-8";
+          };
+        };
+
+        time = {
+          hardwareClockInLocalTime = false;
+          timeZone = "America/Guayaquil";
+        };
+
+        console = {
+          packages = options.console.packages.default ++ [ pkgs.terminus_font ];
+          keyMap = "us-acentos";
+        };
+
+        users.groups.i2c = { };
+
+        i18n = {
+          defaultLocale = "es_ES.UTF-8";
+          extraLocales = [ "en_US.UTF-8/UTF-8" ];
+          extraLocaleSettings = {
+            LC_ADDRESS = "es_ES.UTF-8";
+            LC_IDENTIFICATION = "es_ES.UTF-8";
+            LC_MEASUREMENT = "es_ES.UTF-8";
+            LC_MONETARY = "es_ES.UTF-8";
+            LC_NAME = "es_ES.UTF-8";
+            LC_NUMERIC = "es_ES.UTF-8";
+            LC_PAPER = "es_ES.UTF-8";
+            LC_TELEPHONE = "es_ES.UTF-8";
+            LC_TIME = "es_ES.UTF-8";
+          };
+        };
+
+        security = {
+          polkit.enable = true;
+          sudo-rs = {
+            enable = true;
+            execWheelOnly = true;
+            wheelNeedsPassword = false;
+          };
         };
       };
 
-      time = {
-        hardwareClockInLocalTime = false;
-        timeZone = "America/Guayaquil";
-      };
-
-      console = {
-        packages = options.console.packages.default ++ [ pkgs.terminus_font ];
-        keyMap = "us-acentos";
-      };
-
-      users.groups.i2c = { };
-
-      i18n = {
-        defaultLocale = "es_ES.UTF-8";
-        extraLocales = [ "en_US.UTF-8/UTF-8" ];
-        extraLocaleSettings = {
-          LC_ADDRESS = "es_ES.UTF-8";
-          LC_IDENTIFICATION = "es_ES.UTF-8";
-          LC_MEASUREMENT = "es_ES.UTF-8";
-          LC_MONETARY = "es_ES.UTF-8";
-          LC_NAME = "es_ES.UTF-8";
-          LC_NUMERIC = "es_ES.UTF-8";
-          LC_PAPER = "es_ES.UTF-8";
-          LC_TELEPHONE = "es_ES.UTF-8";
-          LC_TIME = "es_ES.UTF-8";
+      provides.to-users.user =
+        { lib, pkgs, ... }:
+        lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+          linger = true;
+          extraGroups = [
+            "dialout"
+            "feedbackd"
+            "gamemode"
+            "i2c"
+            "incus-admin"
+            "input"
+            "kvm"
+            "libvirtd"
+            "podman"
+            "video"
+          ];
         };
-      };
-
-      security = {
-        polkit.enable = true;
-        sudo-rs = {
-          enable = true;
-          execWheelOnly = true;
-          wheelNeedsPassword = false;
-        };
-      };
     };
 
     aspects = {
@@ -76,23 +96,5 @@
 
         });
     };
-
-    provides.to-users.user =
-      { lib, pkgs, ... }:
-      lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        linger = true;
-        extraGroups = [
-          "dialout"
-          "feedbackd"
-          "gamemode"
-          "i2c"
-          "incus-admin"
-          "input"
-          "kvm"
-          "libvirtd"
-          "podman"
-          "video"
-        ];
-      };
   };
 }
