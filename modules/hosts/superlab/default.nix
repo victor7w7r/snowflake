@@ -1,5 +1,6 @@
 {
   den,
+  lib,
   inputs,
   network,
   tarball,
@@ -8,27 +9,15 @@
 }:
 {
   perSystem.packages = {
-    superlab-toplevel = inputs.self.nixosConfigurations.superlab.config.system.build.toplevel;
     superlab-image = inputs.self.nixosConfigurations.superlab-sdimage.config.system.build.sdImage;
     superlab-mktarball = inputs.self.nixosConfigurations.superlab-tarball.config.system.build.tarball;
     superlab-boot = inputs.self.nixosConfigurations.superlab-tarball.config.system.build.bootFiles;
   };
 
   den = {
-    hosts.aarch64-linux = {
-      superlab.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-      superlab-sdimage.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-      superlab-tarball.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-    };
+    hosts.aarch64-linux = lib.genAttrs [ "superlab" "superlab-sdimage" "superlab-tarball" ] (_: {
+      users.victor7w7r = { };
+    });
 
     aspects = {
       superlab-sdimage.includes = with den.aspects; [ superlab.common ];
@@ -44,18 +33,12 @@
               value = "4G";
               memoryPercent = 100;
             })
+            (kernelFor "superlab")
             (network "enP4p65s0" "12")
             superlab._
 
-            dev
-            disks
-            emulation
-            games
-            persistence
-            root
+            role-base
             security
-            tailscale
-            victor7w7r
           ];
 
           nixos = { self', ... }: {

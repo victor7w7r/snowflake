@@ -1,12 +1,10 @@
 {
   den,
-  inputs,
+  kernelFor,
   zram,
   ...
 }:
 {
-  perSystem.packages.handheld-toplevel = inputs.self.nixosConfigurations.handheld.config.system.build.toplevel;
-
   den = {
     hosts.x86_64-linux.handheld.users = {
       #root = { };
@@ -19,6 +17,7 @@
           value = "8G";
           memoryPercent = 100;
         })
+        (kernelFor "handheld")
         handheld._
         plasma._
         programs._
@@ -29,20 +28,14 @@
         hardware.audio
         hardware.bluetooth
 
-        dev
-        disks
+        role-base
+
         efi
-        emulation
         fonts
-        games
         graphics
         hyprland
         kmscon
-        persistence
-        root
         security
-        tailscale
-        victor7w7r
       ];
 
       nixos.networking.hostName = "v7w7r-rc71l";

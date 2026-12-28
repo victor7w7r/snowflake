@@ -1,4 +1,4 @@
-{
+{ lib, ... }: {
   flake-file.inputs = {
     aliens-eye = {
       url = "github:arxhr007/Aliens_eye";

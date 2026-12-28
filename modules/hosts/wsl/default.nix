@@ -1,11 +1,9 @@
-{ den, inputs, ... }: {
+{ den, ... }: {
   flake-file.inputs.nixos-wsl = {
     url = "github:nix-community/nixos-wsl";
     inputs.nixpkgs.follows = "nixpkgs";
     inputs.flake-compat.follows = "";
   };
-
-  perSystem.packages.wsl-toplevel = inputs.self.nixosConfigurations.wsl.config.system.build.toplevel;
 
   den = {
     hosts.x86_64-linux.win-subsystem = {
@@ -17,17 +15,11 @@
       includes = with den.aspects; [
         pentest._
 
+        role-base
+
         virt.pods
-        dev
-        disks
-        emulation
         fonts
-        games
         graphics
-        persistence
-        root
-        tailscale
-        victor7w7r
       ];
 
       nixos = {

@@ -1,5 +1,6 @@
 {
   den,
+  lib,
   inputs,
   network,
   sdcard,
@@ -12,27 +13,15 @@
   #mount -o noatime,nodiratime,lazytime,discard=async,compress-force=zstd:3,subvol=@nix /dev/sde2 /mnt && rm -rf /mnt/store/* && tar --zstd -xvf store.tar.zst -C /mnt/store/ && sync && umount /dev/sde2 && udisksctl power-off -b /dev/sde
 
   perSystem.packages = {
-    pizero-toplevel = inputs.self.nixosConfigurations.pizero.config.system.build.toplevel;
     pizero-image = inputs.self.nixosConfigurations.pizero-sdimage.config.system.build.sdImage;
     pizero-mktarball = inputs.self.nixosConfigurations.pizero-tarball.config.system.build.tarball;
     pizero-boot = inputs.self.nixosConfigurations.pizero-tarball.config.system.build.bootFiles;
   };
 
   den = {
-    hosts.aarch64-linux = {
-      pizero.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-      pizero-sdimage.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-      pizero-tarball.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-    };
+    hosts.aarch64-linux = lib.genAttrs [ "pizero" "pizero-sdimage" "pizero-tarball" ] (_: {
+      users.victor7w7r = { };
+    });
 
     aspects = {
       pizero-sdimage.includes = with den.aspects; [
@@ -52,16 +41,9 @@
               memoryPercent = 100;
             })
             (network "eth0" "11")
+            (kernelFor "pizero")
             pizero._
-
-            dev
-            disks
-            emulation
-            games
-            persistence
-            root
-            tailscale
-            victor7w7r
+            role-base
           ];
 
           nixos = { lib, ... }: {

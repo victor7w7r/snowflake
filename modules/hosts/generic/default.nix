@@ -1,4 +1,10 @@
-{ den, inputs, ... }: {
+{
+  den,
+  lib,
+  inputs,
+  ...
+}:
+{
   perSystem.packages = {
     generic-x86-toplevel = inputs.self.nixosConfigurations.generic-x86.config.system.build.toplevel;
     generic-x86-cross-toplevel = inputs.self.nixosConfigurations.generic-x86-cross.config.system.build.toplevel;
@@ -13,22 +19,12 @@
 
   den = {
     hosts = {
-      x86_64-linux.generic-x86.users = {
-        #root = { };
-        snowflake = { };
-      };
-      x86_64-linux.generic-arm-cross.users = {
-        #root = { };
-        snowflake = { };
-      };
-      aarch64-linux.generic-arm.users.users = {
-        #root = { };
-        snowflake = { };
-      };
-      aarch64-linux.generic-x86-cross.users.users = {
-        #root = { };
-        snowflake = { };
-      };
+      x86_64-linux = lib.genAttrs [ "generic-x86" "generic-arm-cross" ] (_: {
+        users.victor7w7r = { };
+      });
+      aarch64-linux = lib.genAttrs [ "generic-arm" "generic-x86-cross" ] (_: {
+        users.victor7w7r = { };
+      });
     };
 
     aspects = {

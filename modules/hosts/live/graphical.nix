@@ -1,6 +1,5 @@
 { den, inputs, ... }: {
   perSystem.packages = {
-    graphical-live-toplevel = inputs.self.nixosConfigurations.graphical-live.config.system.build.toplevel;
     graphical-live-image = inputs.self.nixosConfigurations.graphical-live.config.system.build.isoImage;
     emergency = inputs.self.nixosConfigurations.graphical-live.config.system.build.emergency-erofs;
   };

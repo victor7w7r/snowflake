@@ -1,22 +1,16 @@
 {
   den,
+  lib,
   inputs,
   network,
   zram,
   ...
 }:
 {
-  perSystem.packages.server-toplevel = inputs.self.nixosConfigurations.server.config.system.build.toplevel;
-
   den = {
-    hosts.x86_64-linux = {
-      server-physical-chroot.users.victor7w7r = { };
-      server-logical-chroot.users.victor7w7r = { };
-      server.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-    };
+    hosts.x86_64-linux = lib.genAttrs [ "server-physical-chroot" "server-logical-chroot" "server" ] (_: {
+      users.victor7w7r = { };
+    });
 
     aspects.server = {
       includes = with den.aspects; [
@@ -25,6 +19,7 @@
           value = "8G";
           memoryPercent = 70;
         })
+        (kernelFor "server")
         server._
         server.containers
         pentest._
@@ -32,19 +27,13 @@
         programs.kitty
         programs.zed
 
-        dev
-        disks
+        role-base
+
         efi
         bspwm
-        emulation
         fonts
-        games
         graphics
-        persistence
-        root
         security
-        tailscale
-        victor7w7r
       ];
 
       nixos = { pkgs, ... }: {

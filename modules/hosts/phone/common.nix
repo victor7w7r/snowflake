@@ -1,4 +1,10 @@
-{ den, zram, ... }: {
+{
+  den,
+  kernelFor,
+  zram,
+  ...
+}:
+{
   flake-file.inputs = {
     disko-mobile = {
       url = "github:JuneStepp/disko/mobile";
@@ -17,6 +23,7 @@
         value = "8G";
         memoryPercent = 100;
       })
+      (kernelFor "phone")
       phone._
       phone.services._
 
@@ -28,17 +35,11 @@
       hardware.audio
       hardware.bluetooth
 
-      dev
-      disks
-      emulation
+      role-base
+
       fonts
-      games
       graphics
-      persistence
-      root
       security
-      tailscale
-      victor7w7r
     ];
 
     nixos =

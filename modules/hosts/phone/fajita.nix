@@ -1,5 +1,6 @@
 {
   den,
+  lib,
   inputs,
   tarball,
   ...
@@ -9,24 +10,15 @@
   #mount -o lazytime,noatime,inline_xattr,inline_data,inline_dentry,flush_merge,checkpoint_merge,gc_merge,atgc,age_extent_cache,compress_chksum,compress_algorithm=zstd,compress_extension=bin,compress_extension=so /dev/sdi17 /mnt && rm -rf /mnt/store/* && tar --zstd -xvf store-fajita.tar.zst -C /mnt/store/
 
   perSystem.packages = {
-    phone-fajita-toplevel = inputs.self.nixosConfigurations.phone-fajita.config.system.build.toplevel;
-
     phone-fajita-script = inputs.self.nixosConfigurations.phone-fajita.config.system.build.diskoImagesScript;
-
     phone-fajita-mktarball = inputs.self.nixosConfigurations.phone-fajita-tarball.config.system.build.tarball;
   };
 
   den = {
-    hosts.aarch64-linux = {
-      phone-fajita.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-      phone-fajita-tarball.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-    };
+    hosts.aarch64-linux = lib.genAttrs [ "phone-fajita" "phone-fajita-tarball" ] (_: {
+      users.victor7w7r = { };
+    });
+
     aspects = {
       phone-fajita-tarball.includes = with den.aspects; [
         phone.common

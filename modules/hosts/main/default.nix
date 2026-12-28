@@ -1,21 +1,16 @@
 {
   den,
-  inputs,
+  lib,
+  kernelFor,
   network,
   zram,
   ...
 }:
 {
-  perSystem.packages.main-toplevel = inputs.self.nixosConfigurations.main.config.system.build.toplevel;
-
   den = {
-    hosts.x86_64-linux = {
-      main-chroot.users.victor7w7r = { };
-      main.users = {
-        #root = { };
-        victor7w7r = { };
-      };
-    };
+    hosts.x86_64-linux = lib.genAttrs [ "main" "main-chroot" ] (_: {
+      users.victor7w7r = { };
+    });
 
     aspects.main = {
       includes = with den.aspects; [
@@ -25,6 +20,7 @@
           memoryPercent = 25;
           includeRoot = false;
         })
+        (kernelFor "main")
         main._
         pentest._
         plasma._
@@ -36,21 +32,15 @@
         hardware.audio
         hardware.bluetooth
 
-        dev
-        disks
-        emulation
+        role-base
+
         efi
         fonts
-        games
         graphics
         hyprland
         kmscon
         ly
-        persistence
-        root
         security
-        tailscale
-        victor7w7r
       ];
 
       nixos = { pkgs, ... }: {

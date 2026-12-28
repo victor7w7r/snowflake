@@ -1,7 +1,6 @@
-{ kernel, ... }: {
-  den.aspects.handheld.boot.nixos = { config, pkgs, ... }: {
+{
+  den.aspects.handheld.boot.nixos = { config, ... }: {
     boot = {
-      kernelPackages = (kernel.hosts.handheld pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system).handheld-kernelPackages;
       extraModprobeConfig = "options kvm-amd nested=1";
       kernelParams = [
         "mitigations=off"

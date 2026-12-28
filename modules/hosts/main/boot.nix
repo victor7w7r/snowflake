@@ -1,4 +1,4 @@
-{ kernel, self, ... }: {
+{ self, ... }: {
   den.aspects.main.boot.nixos =
     {
       config,
@@ -8,7 +8,6 @@
     }:
     {
       boot = {
-        kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
         supportedFilesystems = lib.mkAfter [ "zfs" ];
         zfs = {
           package = pkgs.zfs_unstable;
