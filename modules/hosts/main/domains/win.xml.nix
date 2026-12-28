@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  main-domains.lib.win =
+  _module.args.win-domain =
     {
       gpu,
       pkgs,

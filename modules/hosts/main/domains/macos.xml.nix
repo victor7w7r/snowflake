@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  main-domains.lib.macos =
+  _module.args.macos-domain =
     {
       gpu,
       memory ? 16384,

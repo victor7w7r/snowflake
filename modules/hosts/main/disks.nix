@@ -136,7 +136,6 @@
             storage = zfs.entireDisk { device = "ata-ST500LT012-1DG142_S3PMCMHT"; };
             ssd = zfs.entireDisk { device = "ata-Dahua_C800_2.5_inch_SATA_256GB_SSD_N9YM01A00A03658"; };
           };
-
           zpool = { inherit zmini zstorage zroot; };
         };
       };

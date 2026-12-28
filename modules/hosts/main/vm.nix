@@ -1,6 +1,10 @@
-{ main-domains, inputs, ... }: {
-  imports = [ (inputs.den.namespace "main-domains" false) ];
-
+{
+  inputs,
+  win-domain,
+  macos-domain,
+  ...
+}:
+{
   flake-file.inputs = {
     nixvirt = {
       url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
@@ -59,12 +63,16 @@
             swtpm.enable = true;
             connections."qemu:///system".domains = [
               {
-                definition = pkgs.writeText "win.xml" (main-domains.lib.win { inherit pkgs gpu; });
+                definition = pkgs.writeText "win.xml" (win-domain {
+                  inherit pkgs gpu;
+                });
                 active = false;
                 restart = false;
               }
               {
-                definition = pkgs.writeText "win.xml" (main-domains.lib.macos { inherit gpu; });
+                definition = pkgs.writeText "win.xml" (macos-domain {
+                  inherit gpu;
+                });
                 active = false;
                 restart = false;
               }

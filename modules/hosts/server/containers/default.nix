@@ -5,9 +5,7 @@
   ...
 }:
 {
-  imports = [ (inputs.den.namespace "containers" false) ];
-
-  containers.lib = {
+  _module.args.containers.lib = {
     funnel =
       {
         pkgs,

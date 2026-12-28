@@ -7,11 +7,6 @@
       ...
     }:
     {
-      systemd = {
-        units."systemd-boot-random-seed.service".enable = false;
-        services.systemd-boot-random-seed.enable = false;
-      };
-
       boot = {
         loader = {
           efi.canTouchEfiVariables = false;
@@ -166,6 +161,11 @@
                 ];
           };
         };
+      };
+
+      systemd = {
+        units."systemd-boot-random-seed.service".enable = false;
+        services.systemd-boot-random-seed.enable = false;
       };
     };
 }
