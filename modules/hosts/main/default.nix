@@ -19,7 +19,7 @@
 
     aspects.main = {
       includes = with den.aspects; [
-        (hosts.lib.static-network "enp4s0" "6")
+        (hosts.lib.network "enp4s0" "6")
         (hosts.lib.zram {
           value = "8G";
           memoryPercent = 25;

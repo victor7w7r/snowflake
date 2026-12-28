@@ -20,7 +20,7 @@
 
     aspects.server = {
       includes = with den.aspects; [
-        (hosts.lib.static-network "enp1s0" "10")
+        (hosts.lib.network "enp1s0" "10")
         (hosts.lib.zram {
           value = "8G";
           memoryPercent = 70;

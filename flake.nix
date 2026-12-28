@@ -43,8 +43,28 @@
 
   inputs = {
     agenix.url = "github:ryantm/agenix";
+    aliens-eye = {
+      url = "github:arxhr007/Aliens_eye";
+      flake = false;
+    };
+    angryoxide = {
+      url = "git+https://github.com/Ragnt/AngryOxide?submodules=1";
+      flake = false;
+    };
+    app-manager = {
+      url = "github:ASHWIN990/app-manager";
+      flake = false;
+    };
+    appimage-thumbnailer = {
+      url = "github:realmazharhussain/appimage-thumbnailer";
+      flake = false;
+    };
     armbian = {
       url = "github:armbian/build";
+      flake = false;
+    };
+    armbian-firmware = {
+      url = "github:armbian/firmware";
       flake = false;
     };
     artcraft = {
@@ -53,6 +73,18 @@
     };
     asus = {
       url = "gitlab:asus-linux/linux-g14/c95c77b20d794c1c962fcccc9735348bdb7d4e76";
+      flake = false;
+    };
+    bestfetch = {
+      url = "gitlab:Maxb0tbeep/bestfetch";
+      flake = false;
+    };
+    bollywood = {
+      url = "github:abloch/bollywood";
+      flake = false;
+    };
+    btrfs-du = {
+      url = "github:nachoparker/btrfs-du";
       flake = false;
     };
     bunker-patches = {
@@ -72,10 +104,34 @@
       url = "github:catppuccin/refind";
       flake = false;
     };
+    cemetery-escape = {
+      url = "github:tom-on-the-internet/cemetery-escape";
+      flake = false;
+    };
+    chalk-animation = {
+      url = "github:bokub/chalk-animation";
+      flake = false;
+    };
+    cli-of-life = {
+      url = "github:gabe565/cli-of-life";
+      flake = false;
+    };
+    clidle = {
+      url = "github:ajeetdsouza/clidle";
+      flake = false;
+    };
+    conway-screensaver = {
+      url = "github:cdkw2/conway-screensaver";
+      flake = false;
+    };
     copyparty.url = "github:9001/copyparty";
     darwin = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    dbee = {
+      url = "github:kndndrj/nvim-dbee";
+      flake = false;
     };
     den.url = "github:denful/den";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
@@ -83,6 +139,30 @@
     disko-mobile = {
       url = "github:JuneStepp/disko/mobile";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dockerfilegraph = {
+      url = "github:patrickhoefler/dockerfilegraph";
+      flake = false;
+    };
+    dprs = {
+      url = "github:durableprogramming/dprs";
+      flake = false;
+    };
+    dunst-timer = {
+      url = "github:bitSheriff/dunst-timer";
+      flake = false;
+    };
+    dvdbounce = {
+      url = "github:George-lewis/DVDBounce";
+      flake = false;
+    };
+    dvdts = {
+      url = "github:ForumPlayer/dvdts";
+      flake = false;
+    };
+    ffmpeg-audio-thumbnailer = {
+      url = "github:saltedcoffii/ffmpeg-audio-thumbnailer";
+      flake = false;
     };
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
@@ -93,10 +173,174 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    fman = {
+      url = "github:nore-dev/fman";
+      flake = false;
+    };
+    fortune-anti-jokes = {
+      url = "github:dh-nunes/fortune-anti-jokes";
+      flake = false;
+    };
+    fortune-mod-anarchism = {
+      url = "http://deb.debian.org/debian/pool/main/b/blag-fortune/blag-fortune_1.9.0.orig.tar.gz";
+      flake = false;
+    };
+    fortune-mod-archlinux = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/archlinux?h=fortune-mod-archlinux";
+      flake = false;
+    };
+    fortune-mod-billwurtz = {
+      url = "github:Ev1lbl0w/fortune-mod-billwurtz";
+      flake = false;
+    };
+    fortune-mod-bofh-excuses = {
+      url = "http://pages.cs.wisc.edu/~ballard/bofh/excuses";
+      flake = false;
+    };
+    fortune-mod-calvin = {
+      url = "http://www.netmeister.org/misc.html";
+      flake = false;
+    };
+    fortune-mod-canada-nctr = {
+      url = "github:mikebirdgeneau/fortune-mod-canada-nctr";
+      flake = false;
+    };
+    fortune-mod-confucius = {
+      url = "https://billy.wolfe.casa/fortunes/confucius";
+      flake = false;
+    };
+    fortune-mod-darkknight = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/darkknight?h=fortune-mod-darkknight";
+      flake = false;
+    };
+    fortune-mod-doctorwho-classic-series = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/doctorwho-classic-series?h=fortune-mod-doctorwho-classic-series";
+      flake = false;
+    };
+    fortune-mod-doctorwho-new-series = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/doctorwho-new-series?h=fortune-mod-doctorwho-new-series";
+      flake = false;
+    };
+    fortune-mod-futurama = {
+      url = "http://www.netmeister.org/apps/fortune-mod-futurama-0.2.tar.gz";
+      flake = false;
+    };
+    fortune-mod-g = {
+      url = "github:ketogenesis/gfortune";
+      flake = false;
+    };
+    fortune-mod-issa-haiku = {
+      url = "http://www.tastyrabbit.net/issa-haiku.tar.gz";
+      flake = false;
+    };
+    fortune-mod-leftism = {
+      url = "github:anakojm/leftist-quote";
+      flake = false;
+    };
+    fortune-mod-limetricks = {
+      url = "https://billy.wolfe.casa/fortunes/limericks";
+      flake = false;
+    };
+    fortune-mod-matrix = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/fortunes.txt?h=fortune-mod-matrix";
+      flake = false;
+    };
+    fortune-mod-portal-game = {
+      url = "github:outadoc/portal-fortunes";
+      flake = false;
+    };
+    fortune-mod-protolol = {
+      url = "github:virtualtam/fortune-protolol";
+      flake = false;
+    };
+    fortune-mod-question-answer-jokes = {
+      url = "https://billy.wolfe.casa/fortunes/question-answer-jokes";
+      flake = false;
+    };
+    fortune-mod-starwars = {
+      url = "http://www.splitbrain.org/_media/projects/fortunes/fortune-starwars.tgz";
+      flake = false;
+    };
+    fortune-mod-vimtips = {
+      url = "https://raw.githubusercontent.com/hobbestigrou/vimtips-fortune/master/fortunes/vimtips";
+      flake = false;
+    };
+    fortunes-es = {
+      url = "http://ftp.es.debian.org/debian/pool/main/f/fortunes-es/fortunes-es_1.36+nmu1.tar.xz";
+      flake = false;
+    };
+    fubar = {
+      url = "github:irishmaestro/fubar";
+      flake = false;
+    };
     gestures.url = "github:ferstar/gestures";
+    go-life = {
+      url = "github:sachaos/go-life";
+      flake = false;
+    };
+    go-search = {
+      url = "github:ibnaleem/gosearch";
+      flake = false;
+    };
+    gof-rs = {
+      url = "github:omagdy7/gof-rs";
+      flake = false;
+    };
+    helluva-beelzebub = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/beelzebub?h=fortune-mod-helluva";
+      flake = false;
+    };
+    helluva-blitz = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/blitz?h=fortune-mod-helluva";
+      flake = false;
+    };
+    helluva-loona = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/loona?h=fortune-mod-helluva";
+      flake = false;
+    };
+    helluva-millie = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/millie?h=fortune-mod-helluva";
+      flake = false;
+    };
+    helluva-moxxie = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/moxxie?h=fortune-mod-helluva";
+      flake = false;
+    };
+    hf = {
+      url = "github:sorairolake/hf";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    husse-funny = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/husse-funny?h=fortune-mod-husse";
+      flake = false;
+    };
+    husse-helping = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/husse-helping?h=fortune-mod-husse";
+      flake = false;
+    };
+    husse-moderating = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/husse-moderating?h=fortune-mod-husse";
+      flake = false;
+    };
+    husse-self = {
+      url = "https://aur.archlinux.org/cgit/aur.git/plain/husse-self?h=fortune-mod-husse";
+      flake = false;
+    };
+    hwfetch = {
+      url = "github:rosymati/hwfetch";
+      flake = false;
+    };
+    hypr-input-switcher = {
+      url = "github:icyleaf/hypr-input-switcher";
+      flake = false;
+    };
+    hypr-zoom = {
+      url = "github:FShou/hypr-zoom";
+      flake = false;
     };
     hyprdvd = {
       url = "github:nevimmu/hyprdvd";
@@ -104,9 +348,61 @@
     };
     impermanence.url = "github:nix-community/impermanence";
     import-tree.url = "github:denful/import-tree";
+    jar-thumbnailer = {
+      url = "github:realmazharhussain/jar-thumbnailer";
+      flake = false;
+    };
+    jdownloader = {
+      url = "https://installer.jdownloader.org/JDownloader.jar";
+      flake = false;
+    };
+    journalview = {
+      url = "github:codervijo/journalview";
+      flake = false;
+    };
+    jwt-ui = {
+      url = "github:jwt-rs/jwt-ui";
+      flake = false;
+    };
+    kMenu = {
+      url = "github:51n7/kMenu";
+      flake = false;
+    };
+    kde-control-station = {
+      url = "github:EliverLara/kde-control-station";
+      flake = false;
+    };
+    kde-thumbnailer-apk = {
+      url = "github:z3ntu/kde-thumbnailer-apk";
+      flake = false;
+    };
+    kiview = {
+      url = "https://invent.kde.org/danagost/Kiview/-/archive/master/Kiview-master.tar.gz?ref_type=heads";
+      flake = false;
+    };
+    kmp-lsp = {
+      url = "github:Hessesian/kmp-lsp";
+      flake = false;
+    };
+    kontainer = {
+      url = "github:DenysMb/Kontainer";
+      flake = false;
+    };
     kwin-effects-better-blur-dx = {
       url = "github:xarblu/kwin-effects-better-blur-dx";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    kyun = {
+      url = "github:lennart-finke/kyun";
+      flake = false;
+    };
+    layan-kde = {
+      url = "github:vinceliuice/layan-kde";
+      flake = false;
+    };
+    lazysys = {
+      url = "github:XhuyZ/lazysys";
+      flake = false;
     };
     linux-config = {
       url = "github:CachyOS/linux-cachyos";
@@ -120,8 +416,36 @@
       url = "github:CachyOS/linux/cachyos-6.18.70-1";
       flake = false;
     };
+    loc = {
+      url = "github:cgag/loc";
+      flake = false;
+    };
+    logcat-color3 = {
+      url = "github:yan12125/logcat-color3";
+      flake = false;
+    };
+    loop = {
+      url = "github:Miserlou/loop";
+      flake = false;
+    };
+    lyricstify = {
+      url = "github:lyricstify/lyricstify";
+      flake = false;
+    };
+    m4-utils = {
+      url = "gitlab:nobodyinperson/m4-utils";
+      flake = false;
+    };
     macos-kvm = {
       url = "github:Coopydood/ultimate-macOS-KVM";
+      flake = false;
+    };
+    maxwell = {
+      url = "github:wilversings/maxwell";
+      flake = false;
+    };
+    memavaild = {
+      url = "github:hakavlad/memavaild";
       flake = false;
     };
     microvm = {
@@ -130,6 +454,34 @@
     };
     mobile-nixos = {
       url = "github:mobile-nixos/mobile-nixos";
+      flake = false;
+    };
+    ncmatrix = {
+      url = "github:tree-s/ncmatrix";
+      flake = false;
+    };
+    neurosploit = {
+      url = "github:JoasASantos/NeuroSploit";
+      flake = false;
+    };
+    nimBytesized = {
+      url = "gitlab:Maxb0tbeep/bytesized";
+      flake = false;
+    };
+    nimElvis = {
+      url = "github:mattaylor/elvis";
+      flake = false;
+    };
+    nimTermstyle = {
+      url = "github:PMunch/termstyle";
+      flake = false;
+    };
+    nimYaml = {
+      url = "github:flyx/NimYAML";
+      flake = false;
+    };
+    nitronx = {
+      url = "github:UsiFX/OpenNitroN";
       flake = false;
     };
     nix-gaming.url = "github:fufexan/nix-gaming";
@@ -157,6 +509,14 @@
       url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    no-more-secrets = {
+      url = "github:bartobri/no-more-secrets";
+      flake = false;
+    };
+    oneplus = {
+      url = "gitlab:sdm845-mainline/firmware-oneplus-sdm845";
+      flake = false;
+    };
     osx-kvm = {
       url = "github:kholia/OSX-KVM";
       flake = false;
@@ -170,18 +530,94 @@
       };
     };
     ponysay.url = "github:CrystalSplitter/ponysay-modern";
+    procmux = {
+      url = "github:napisani/procmux";
+      flake = false;
+    };
+    q6voiced = {
+      url = "https://gitlab.postmarketos.org/postmarketOS/q6voiced/-/archive/0.3.1/q6voiced-0.3.1.tar.gz";
+      flake = false;
+    };
+    rbonsai = {
+      url = "github:roberte777/rbonsai";
+      flake = false;
+    };
+    rofi-process-killer = {
+      url = "github:madhur/rofi-process-killer";
+      flake = false;
+    };
+    runlike = {
+      url = "github:lavie/runlike";
+      flake = false;
+    };
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rustyard.url = "github:rustyardorg/rustyard";
+    sandscreen = {
+      url = "github:frostyarchtide/sandscreen";
+      flake = false;
+    };
+    sdm845-alsa = {
+      url = "gitlab:sdm845-mainline/alsa-ucm-conf/aaa7889f7a6de640b4d78300e118457335ad16c0";
+      flake = false;
+    };
+    sha256-animation = {
+      url = "github:in3rsha/sha256-animation";
+      flake = false;
+    };
     siyuan-nix.url = "github:mtul0729/siyuan-nix";
+    socktop = {
+      url = "github:jasonwitty/socktop";
+      flake = false;
+    };
+    songfetch = {
+      url = "github:ekrlstd/songfetch";
+      flake = false;
+    };
+    sticky-window-snapping = {
+      url = "github:Flupp/sticky-window-snapping";
+      flake = false;
+    };
+    supdock = {
+      url = "github:segersniels/supdock";
+      flake = false;
+    };
+    sxtetris = {
+      url = "github:shixinhuang99/sxtetris";
+      flake = false;
+    };
+    t2-audio = {
+      url = "github:kekrby/t2-better-audio/e46839a28963e2f7d364020518b9dac98236bcae";
+      flake = false;
+    };
+    t2fanrd = {
+      url = "github:GnomedDev/T2FanRD/85027878e4d7fa0170fea1213d6f8dd972d60e83";
+      flake = false;
+    };
+    tablet-map = {
+      url = "github:victor7w7r/tablet_map";
+      flake = false;
+    };
     tachyon-patches-latest = {
       url = "https://git.staropensource.de/StarOpenSource/Linux-Tachyon/archive/25bfa5ba12783e5e1b0a15cfac570b532f711329.tar.gz";
       flake = false;
     };
     tachyon-patches-lts = {
       url = "https://git.staropensource.de/StarOpenSource/Linux-Tachyon/archive/bab8787a6987ad7b38e39c4d6bbc75315a44329a.tar.gz";
+      flake = false;
+    };
+    termsaver = {
+      url = "github:brunobraga/termsaver";
+      flake = false;
+    };
+    texoxide = {
+      url = "github:arxari-archive/texoxide";
+      flake = false;
+    };
+    thunar-custom-actions = {
+      url = "gitlab:nobodyinperson/thunar-custom-actions";
       flake = false;
     };
     tmux-cowboy = {
@@ -208,8 +644,36 @@
       url = "github:MunifTanjim/tmux-suspend/1a2f806666e0bfed37535372279fa00d27d50d14";
       flake = false;
     };
+    tqftpserv = {
+      url = "github:linux-msm/tqftpserv";
+      flake = false;
+    };
+    treefetch = {
+      url = "github:angelofallars/treefetch";
+      flake = false;
+    };
     uwe5622 = {
       url = "github:armbian/uwe5622";
+      flake = false;
+    };
+    virtual-desktops-only-on-primary = {
+      url = "github:Ubiquitine/virtual-desktops-only-on-primary";
+      flake = false;
+    };
+    vmkatz = {
+      url = "github:nikaiw/VMkatz";
+      flake = false;
+    };
+    wallpaper-effects = {
+      url = "github:luisbocanegra/plasma-wallpaper-effects/refs/tags/v2.0.0";
+      flake = false;
+    };
+    waybar-dunst = {
+      url = "github:CelDaemon/waybar-dunst";
+      flake = false;
+    };
+    waybar-media = {
+      url = "github:yurihs/waybar-media";
       flake = false;
     };
     zen-browser = {

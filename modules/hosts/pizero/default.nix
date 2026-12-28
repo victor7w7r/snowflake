@@ -51,7 +51,7 @@
               value = "256M";
               memoryPercent = 100;
             })
-            (hosts.lib.static-network "eth0" "11")
+            (hosts.lib.network "eth0" "11")
             pizero._
 
             dev

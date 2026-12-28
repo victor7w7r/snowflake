@@ -17,7 +17,6 @@
     den.url = "github:denful/den";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     flake-file.url = "github:vic/flake-file";
-    #https://flakehub.com/flake/NixOS/nixpkgs?view=releases&offset=650 (14)
     nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
   };
 
