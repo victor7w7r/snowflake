@@ -7,7 +7,7 @@
 
   den.aspects.plasma.default-config = { user, ... }: {
     nixos = { lib, pkgs, ... }: {
-      programs.kde-pim.enable = true;
+      programs.kde-pim.enable = false;
 
       environment.persistence."/nix/persist" = {
         directories = [ "/var/lib/fprint" ];

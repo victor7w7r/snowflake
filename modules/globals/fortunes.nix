@@ -40,10 +40,10 @@
       };
     in
     {
-      home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-        (pkgs.writeShellScriptBin "fortune" ''
+      home.packages = lib.optional pkgs.stdenv.hostPlatform.isLinux (
+        pkgs.writeShellScriptBin "fortune" ''
           exec ${pkgs.fortune.override { withOffensive = true; }}/bin/fortune -s "${cookies}/share/games/fortunes" "$@"
-        '')
-      ];
+        ''
+      );
     };
 }

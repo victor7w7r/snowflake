@@ -39,6 +39,7 @@
         dev
         disks
         emulation
+        efi
         fonts
         games
         graphics
@@ -47,12 +48,14 @@
         ly
         persistence
         root
+        security
         tailscale
         victor7w7r
       ];
 
       nixos =
         {
+          config,
           lib,
           pkgs,
           self',
@@ -71,6 +74,7 @@
           ];
 
           boot = {
+            extraModulePackages = [ config.boot.kernelPackages.corefreq ];
             kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
             zfs = {
               package = pkgs.zfs_unstable;

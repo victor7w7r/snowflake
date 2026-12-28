@@ -20,6 +20,13 @@
       firewall.trustedInterfaces = [ "virbr0" ];
     };
 
+    nixpkgs.overlays = [
+      (_: prev: {
+        mdevctl = prev.mdevctl.overrideAttrs (old: {
+          postInstall = builtins.replaceStrings [ "ln -s mdevctl.8" ] [ ": ln -s mdevctl.8" ] old.postInstall;
+        });
+      })
+    ];
     programs = {
       mdevctl.enable = true;
       virt-manager.enable = true;

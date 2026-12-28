@@ -2,7 +2,6 @@
   den.aspects.emulation.nixos =
     {
       isArm,
-      isArmv7,
       isX86,
       lib,
       pkgs,
@@ -19,7 +18,7 @@
           "i686-windows"
           "aarch64-linux"
         ])
-        ++ (lib.optional (isArm || isArmv7) "x86_64-linux");
+        ++ (lib.optional isArm "x86_64-linux");
 
         registrations = lib.mkMerge [
           (lib.mkIf isX86 {
@@ -45,7 +44,7 @@
           })
 
           /*
-            (lib.mkIf (isArm || isArmv7) {
+            (lib.mkIf isArm {
              FEX-x86_64 = {
                interpreter = "${pkgs.fex or "/usr/bin/FEXInterpreter"}/bin/FEXInterpreter";
                recognitionType = "magic";

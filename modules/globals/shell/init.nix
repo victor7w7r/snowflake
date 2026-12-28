@@ -120,9 +120,8 @@
                       $path
                     )
                     ${exports}
-                    #jump -- 'eval "$(jump shell)"'
-
-                     source <(cod init $$ zsh)
+                    source ${pkgs.zsh-forgit}/share/zsh/zsh-forgit/forgit.plugin.zsh
+                    source <(cod init $$ zsh)
                   ''
                 else
                   ''

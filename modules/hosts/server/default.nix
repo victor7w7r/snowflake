@@ -34,6 +34,7 @@
 
         dev
         disks
+        efi
         bspwm
         emulation
         fonts
@@ -41,6 +42,7 @@
         graphics
         persistence
         root
+        security
         tailscale
         victor7w7r
       ];
@@ -135,6 +137,11 @@
             lvm.boot.thin.enable = true;
             rustdesk-server.enable = false;
             xserver.displayManager.lightdm.enable = lib.mkForce false;
+            scx-loader = {
+              enable = true;
+              default_sched = "scx_bpfland";
+              default_mode = "Auto";
+            };
             xrdp = {
               enable = true;
               defaultWindowManager = "${pkgs.writeShellScript "xrdp-session" ''

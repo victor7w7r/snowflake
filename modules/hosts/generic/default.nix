@@ -65,6 +65,7 @@
 
             dev
             disks
+            efi
             emulation
             fonts
             games

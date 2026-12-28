@@ -1,10 +1,5 @@
 {
   flake-file.inputs = {
-    aim = {
-      url = "github:mihaigalos/aim";
-      flake = false;
-    };
-
     aliens-eye = {
       url = "github:arxhr007/Aliens_eye";
       flake = false;
@@ -117,11 +112,6 @@
 
     dvdts = {
       url = "github:ForumPlayer/dvdts";
-      flake = false;
-    };
-
-    elia-chat = {
-      url = "github:darrenburns/elia";
       flake = false;
     };
 
@@ -322,11 +312,6 @@
       flake = false;
     };
 
-    goto = {
-      url = "github:grafviktor/goto";
-      flake = false;
-    };
-
     hf = {
       url = "github:sorairolake/hf";
       flake = false;
@@ -442,11 +427,6 @@
       flake = false;
     };
 
-    mynav = {
-      url = "github:GianlucaP106/mynav";
-      flake = false;
-    };
-
     ncmatrix = {
       url = "github:tree-s/ncmatrix";
       flake = false;
@@ -519,11 +499,6 @@
 
     songfetch = {
       url = "github:ekrlstd/songfetch";
-      flake = false;
-    };
-
-    ssh-list = {
-      url = "github:akinoiro/ssh-list";
       flake = false;
     };
 

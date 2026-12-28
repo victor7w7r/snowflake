@@ -50,11 +50,10 @@
 
     os = { lib, pkgs, ... }: {
       programs.nixvim = {
-
         extraPackages = with pkgs; [
           glab
-          luajitPackages.tree-sitter-cli
           golangci-lint
+          luajitPackages.tree-sitter-cli
           sqlite
         ];
 

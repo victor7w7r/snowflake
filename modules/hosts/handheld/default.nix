@@ -32,6 +32,7 @@
 
         dev
         disks
+        efi
         emulation
         fonts
         games
@@ -40,6 +41,7 @@
         kmscon
         persistence
         root
+        security
         tailscale
         victor7w7r
       ];
@@ -56,6 +58,7 @@
           boot = {
             kernelPackages = (kernel.hosts.handheld pkgs "handheld" "x86_64-linux" pkgs.stdenv.hostPlatform.system).handheld-kernelPackages;
             extraModprobeConfig = "options kvm-amd nested=1";
+            extraModulePackages = [ config.boot.kernelPackages.corefreq ];
             kernelParams = [
               "mitigations=off"
               "nospectre_v1"

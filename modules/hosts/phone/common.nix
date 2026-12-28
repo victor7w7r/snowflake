@@ -36,6 +36,7 @@
       graphics
       persistence
       root
+      security
       tailscale
       victor7w7r
     ];

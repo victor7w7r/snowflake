@@ -26,7 +26,6 @@
         withPython3 = false;
         withRuby = false;
         withNodeJs = false;
-
         clipboard.register = "unnamedplus";
 
         globals = {

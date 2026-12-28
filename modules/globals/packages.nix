@@ -73,6 +73,7 @@
             modprobed-db
             pik
             fman
+            ugm
             nchat
             stig
             tuifimanager

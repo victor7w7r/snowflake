@@ -1,8 +1,9 @@
 {
   den.default.nixos =
     {
-      isIntel,
-      isVisual,
+      hasVisualKeyboard,
+      isWsl,
+      isPersistent,
       lib,
       pkgs,
       self',
@@ -86,7 +87,54 @@
         };
       };
 
+      services = {
+        chrony = {
+          enable = true;
+          initstepslew = {
+            enabled = true;
+            threshold = 1.0;
+          };
+          servers = [
+            "1.1.1.1"
+            "8.8.8.8"
+            "time.cloudflare.com"
+            "pool.ntp.org"
+          ];
+        };
+
+        logrotate.enable = isPersistent;
+        irqbalance.enable = false;
+        orca.enable = lib.mkForce false;
+        speechd.enable = false;
+        nohang = lib.optionalAttrs (!hasVisualKeyboard) { enable = true; };
+        ananicy = lib.optionalAttrs hasVisualKeyboard {
+          enable = true;
+          package = pkgs.ananicy-cpp;
+          rulesProvider = pkgs.ananicy-rules-cachyos;
+        };
+
+        journald.settings.Journal = {
+          Storage = "persistent";
+          Compress = "yes";
+          MaxLevelStore = "debug";
+          SystemMaxUse = "500M";
+          RuntimeMaxUse = "200M";
+          ForwardToConsole = "no";
+          MaxLevelConsole = "debug";
+          TTYPath = "/dev/ttyS0";
+        };
+      };
+
       systemd = {
+        enableEmergencyMode = !isWsl;
+        network.wait-online.enable = false;
+        settings.Manager = {
+          DefaultTimeoutStartSec = "15s";
+          DefaultTimeoutStopSec = "10s";
+          DefaultTimeoutAbortSec = "5s";
+          DefaultLimitNOFILE = "2048:2097152";
+        };
+
         packages = with self'.packages; [
           memavaild
           uresourced
@@ -103,40 +151,6 @@
             serviceConfig.User = "memavaild";
           };
         };
-      };
-
-      services = {
-        udev.extraRules = ''
-          ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/rotational}=="0", \
-            ATTR{queue/scheduler}="none"
-          KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
-
-          ${lib.optionalString isVisual ''
-            KERNEL=="rtc0", GROUP="audio"
-            KERNEL=="hpet", GROUP="audio"
-            DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
-          ''}
-
-          ${lib.optionalString isIntel ''
-            ACTION=="add|change", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
-            ACTION=="add|change", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ATTR{queue/rotational}=="0", \
-              ATTR{queue/scheduler}="mq-deadline"
-            ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", \
-              ATTRS{id/bus}=="ata", RUN+="${pkgs.hdparm}/bin/hdparm -B 254 -S 0 /dev/%k"
-            ACTION=="add", SUBSYSTEM=="sound", KERNEL=="card*", DRIVERS=="snd_hda_intel", TEST!="/run/udev/snd-hda-intel-powersave", \
-              RUN+="${pkgs.bash}/bin/bash -c 'touch /run/udev/snd-hda-intel-powersave; \
-              [[ $$(cat /sys/class/power_supply/BAT0/status 2>/dev/null) != \"Discharging\" ]] && \
-              echo $$(cat /sys/module/snd_hda_intel/parameters/power_save) > /run/udev/snd-hda-intel-powersave && \
-              echo 0 > /sys/module/snd_hda_intel/parameters/power_save'"
-            SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_ONLINE}=="0", TEST=="/sys/module/snd_hda_intel", \
-              RUN+="${pkgs.bash}/bin/bash -c 'echo $$(cat /run/udev/snd-hda-intel-powersave 2>/dev/null || \
-              echo 10) > /sys/module/snd_hda_intel/parameters/power_save'"
-            SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_ONLINE}=="1", TEST=="/sys/module/snd_hda_intel", \
-              RUN+="${pkgs.bash}/bin/bash -c '[[ $$(cat /sys/module/snd_hda_intel/parameters/power_save) != 0 ]] && \
-              echo $$(cat /sys/module/snd_hda_intel/parameters/power_save) > /run/udev/snd-hda-intel-powersave; \
-              echo 0 > /sys/module/snd_hda_intel/parameters/power_save'"
-          ''}
-        '';
       };
     });
 }

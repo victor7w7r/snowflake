@@ -1,5 +1,5 @@
 {
-  den.aspects.idea = { user, ... }: {
+  den.aspects.programs.idea = { user, ... }: {
     nixos =
       {
         lib,
@@ -27,11 +27,6 @@
             self'.packages.x86sim
           ];
 
-          networking.firewall.allowedTCPPorts = [
-            4004
-            7380
-          ];
-
           persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
             "/var/tmp"
             ".cache/copilot"
@@ -56,6 +51,11 @@
             "pymobile3-venv"
           ];
         };
+
+        networking.firewall.allowedTCPPorts = [
+          4004
+          7380
+        ];
 
         systemd.tmpfiles.rules = [
           "d /opt 0755 root root -"

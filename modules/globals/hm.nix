@@ -1,4 +1,5 @@
 { stateVersion, lib, ... }: {
+
   flake-file.inputs.home-manager = {
     url = "github:nix-community/home-manager";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -6,7 +7,6 @@
 
   den = {
     schema.user.classes = lib.mkDefault [ "homeManager" ];
-
     default = {
       os.home-manager = {
         useGlobalPkgs = true;
@@ -35,17 +35,12 @@
         }
       ];
 
-      nixos = {
-        home-manager = {
-          #backupCommand = "${pkgs.trash-cli}/bin/trash";
-          sharedModules = [
-            (_: {
-              systemd.user.startServices = "sd-switch";
-              home.stateVersion = stateVersion;
-            })
-          ];
-        };
-      };
+      nixos.home-manager.sharedModules = [
+        (_: {
+          systemd.user.startServices = "sd-switch";
+          home.stateVersion = stateVersion;
+        })
+      ];
 
       provides.to-users.homeManager = { config, pkgs, ... }: {
         home = {

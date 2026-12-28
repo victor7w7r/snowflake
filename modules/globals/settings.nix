@@ -1,96 +1,98 @@
 {
-  flake-config,
-  nix-config,
-  stateVersion,
-  inputs,
-  ...
-}:
-{
-  _module.args = {
-    armPkgs = import inputs.nixpkgs {
-      localSystem = "x86_64-linux";
-      crossSystem = "aarch64-linux";
-    };
-
-    x86Pkgs = import inputs.nixpkgs {
-      localSystem = "aarch64-linux";
-      crossSystem = "x86_64-linux";
-    };
-  };
-
-  den.default.nixos =
-    {
-      lib,
-      isPiZero,
-      isSuperlab,
-      ...
-    }:
-    {
-      system.stateVersion = stateVersion;
-
-      documentation = {
-        enable = false;
-        doc.enable = false;
-        info.enable = false;
-        man.enable = false;
-      };
-
-      nixpkgs = {
-        config.allowUnfree = true;
-        flake = {
-          setNixPath = false;
-          setFlakeRegistry = false;
+  den.default = {
+    nixos = { pkgs, options, ... }: {
+      environment = {
+        enableAllTerminfo = false;
+        pathsToLink = [ "/share/applications" ];
+        sessionVariables.NIXOS_OZONE_WL = "1";
+        variables = {
+          LANG = "es_ES.UTF-8";
+          LC_ALL = "es_ES.UTF-8";
         };
       };
 
-      nix = {
-        #package = lib.mkDefault pkgs.lix;
-        settings = flake-config // nix-config;
+      time = {
+        hardwareClockInLocalTime = false;
+        timeZone = "America/Guayaquil";
+      };
 
-        gc = {
-          automatic = !isPiZero && !isSuperlab;
-          dates = "weekly";
-          options = "--delete-older-than 14d";
-        };
-        daemonCPUSchedPolicy = "idle";
-        daemonIOSchedClass = "idle";
+      console = {
+        packages = options.console.packages.default ++ [ pkgs.terminus_font ];
+        keyMap = "us-acentos";
+      };
 
-        optimise = {
-          automatic = true;
-          dates = [ "weekly" ];
+      users.groups.i2c = { };
+
+      i18n = {
+        defaultLocale = "es_ES.UTF-8";
+        extraLocales = [ "en_US.UTF-8/UTF-8" ];
+        extraLocaleSettings = {
+          LC_ADDRESS = "es_ES.UTF-8";
+          LC_IDENTIFICATION = "es_ES.UTF-8";
+          LC_MEASUREMENT = "es_ES.UTF-8";
+          LC_MONETARY = "es_ES.UTF-8";
+          LC_NAME = "es_ES.UTF-8";
+          LC_NUMERIC = "es_ES.UTF-8";
+          LC_PAPER = "es_ES.UTF-8";
+          LC_TELEPHONE = "es_ES.UTF-8";
+          LC_TIME = "es_ES.UTF-8";
         };
       };
 
-      programs = {
-        nix-ld.enable = true;
-        nh = {
+      security = {
+        polkit.enable = true;
+        sudo-rs = {
           enable = true;
-          #clean.enable = true;
-          #clean.extraArgs = --keep 10 --keep-since 5d";
-          #flake = "github:herobrauni/nix";
-          #flake = "/etc/nixos";
-        };
-      };
-
-      system.autoUpgrade = {
-        enable = true;
-        # upgrade = false;
-        allowReboot = true;
-        flake = inputs.self.outPath;
-        dates = "04:00";
-        randomizedDelaySec = "30min";
-        fixedRandomDelay = true;
-        flags =
-          (lib.concatMap (input: [
-            "--update-input"
-            input
-          ]) (lib.attrNames inputs))
-          ++ [ "--commit-lock-file" ];
-
-        rebootWindow = {
-          lower = "03:00";
-          upper = "05:00";
+          execWheelOnly = true;
+          wheelNeedsPassword = false;
         };
       };
     };
+
+    aspects = {
+      snowflake.user = {
+        description = "snowflake";
+        hashedPassword = "$y$j9T$ieUYJ2thSsvR1M37kWe651$yt0z7Ga3..johS8fyA1Y9GaoddW.jfE838xXiFhcus1";
+      };
+      root.user.initialHashedPassword = "$y$j9T$ieUYJ2thSsvR1M37kWe651$yt0z7Ga3..johS8fyA1Y9GaoddW.jfE838xXiFhcus1";
+
+      victor7w7r.user =
+        {
+          isPhone,
+          lib,
+          pkgs,
+          ...
+        }:
+        {
+          description = "victor7w7r";
+          openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINGTZ3iQqtjrClKVnqQ0w9Yn2sUoE9lAAW8ZYhR45nV5 arkano036@gmail.com" ];
+        }
+        // (lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+          hashedPassword =
+            if isPhone then
+              "$y$j9T$we5ItV5unuB7IZ2TAHbF1/$dQE6b45eBAyJrzdE65l/nS.ynywSF5ZmaIfExnj4RF3"
+            else
+              "$y$j9T$ieUYJ2thSsvR1M37kWe651$yt0z7Ga3..johS8fyA1Y9GaoddW.jfE838xXiFhcus1";
+
+        });
+    };
+
+    provides.to-users.user =
+      { lib, pkgs, ... }:
+      lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        linger = true;
+        extraGroups = [
+          "dialout"
+          "feedbackd"
+          "gamemode"
+          "i2c"
+          "incus-admin"
+          "input"
+          "kvm"
+          "libvirtd"
+          "podman"
+          "video"
+        ];
+      };
+  };
 }

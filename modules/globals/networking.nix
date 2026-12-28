@@ -1,5 +1,17 @@
 {
   den.default = {
+    os = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        curlFull
+        doggo
+        gping
+        inetutils
+        lazyssh
+        speedtest-cli
+        wol
+      ];
+    };
+
     nixos =
       {
         isPersistent,
@@ -8,7 +20,6 @@
         isWsl,
         lib,
         pkgs,
-        self',
         ...
       }:
       {
@@ -19,14 +30,10 @@
           ];
           systemPackages = with pkgs; [
             axel
-            ethtool
             iptables
-            netscanner
             net-tools
+            netscanner
             wget2
-            slirp4netns
-            self'.packages.ssh-list
-            self'.packages.aim
           ];
         };
 
@@ -86,11 +93,7 @@
           '';
         });
 
-        programs = lib.optionalAttrs isPersistent {
-          bandwhich.enable = true;
-          trippy.enable = true;
-        };
-
+        programs.bandwhich.enable = true;
         services.openssh = lib.mkForce {
           enable = true;
           settings = {
@@ -103,24 +106,5 @@
           };
         };
       };
-
-    os = { pkgs, ... }: {
-      environment.systemPackages = with pkgs; [
-        #ariang
-        screego
-        curlFull
-        doggo
-        #self'.packages.goto
-        gping
-        inetutils
-        lazyssh
-        openresolv
-        speedtest-cli
-        sshs
-        tcpdump
-        wget
-        wol
-      ];
-    };
   };
 }

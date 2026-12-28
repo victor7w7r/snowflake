@@ -18,6 +18,9 @@
         environment = {
           plasma6.excludePackages = with pkgs.kdePackages; [
             elisa
+            merkuro
+            kmail
+            kontact
             khelpcenter
             ktexteditor
             kate
@@ -64,7 +67,6 @@
               pkgs.kdiff3
               pkgs.kdiskmark
               pkgs.krename
-              pkgs.krita
               pkgs.krusader
               pkgs.okteta
               pkgs.onboard

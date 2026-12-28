@@ -1,6 +1,11 @@
 {
   den.aspects.main.services.nixos = { pkgs, self', ... }: {
     services = {
+      scx-loader = {
+        enable = true;
+        default_sched = "scx_bpfland";
+        default_mode = "Auto";
+      };
       fwupd.enable = true;
       cockpit.allowed-origins = [
         "https://192.168.100.6:9090"

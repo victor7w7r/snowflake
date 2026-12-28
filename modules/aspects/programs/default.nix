@@ -4,7 +4,7 @@
     rustyard.url = "github:rustyardorg/rustyard";
   };
 
-  den.aspects.programs = { user, ... }: {
+  den.aspects.programs.default-apps = { user, ... }: {
     #includes = [ (<den/insecure> [ "electron-40.10.5" ]) ];
 
     nixos = {

@@ -1,44 +1,40 @@
 { inputs, ... }: {
-  flake-file.inputs.catppuccin-refind = {
-    url = "github:catppuccin/refind";
-    flake = false;
+  flake-file.inputs = {
+    nixpkgs-refind.url = "github:NixOS/nixpkgs/698fd43e541a6b8685ed408aaf7a63561018f9f8";
+    catppuccin-refind = {
+      url = "github:catppuccin/refind";
+      flake = false;
+    };
   };
 
-  #cp -r ${refind}/share/refind /boot/EFI/
-  #cp ${refind}/share/refind/refind_x64.efi /boot/EFI/BOOT/BOOTX64.efi
-
-  den.default.nixos =
+  den.aspects.efi.nixos =
     {
       config,
-      isEfi,
-      isTpm,
       lib,
       pkgs,
+      inputs',
+      isTpm,
       ...
     }:
     {
       boot.loader = {
         grub.enable = false;
         systemd-boot.enable = false;
-        efi = lib.optionalAttrs isEfi {
+        efi = {
           efiSysMountPoint = "/boot/EFI";
           canTouchEfiVariables = true;
         };
       };
 
-      environment.systemPackages =
-        with pkgs;
-        lib.optionals isEfi [
-          efibooteditor
-          efibootmgr
-        ]
-        ++ lib.optionals isTpm [
-          mokutil
-          tpm2-tools
-          sbctl
-        ];
+      environment.systemPackages = with pkgs; [
+        efibooteditor
+        efibootmgr
+        mokutil
+        sbctl
+        tpm2-tools
+      ];
 
-      system = lib.optionalAttrs isEfi {
+      system = {
         boot.loader.id = "refind";
         build.installBootLoader =
           with pkgs;
@@ -66,7 +62,8 @@
 
               [[ -f /boot/EFI/BOOT/BOOTX64.efi ]] && rm /boot/EFI/BOOT/BOOTX64.efi
 
-              #REFIND HERE
+              cp -r ${inputs'.nixpkgs-refind.legacyPackages.refind}/share/refind /boot/EFI/
+              cp ${inputs'.nixpkgs-refind.legacyPackages.refind}/share/refind/refind_x64.efi /boot/EFI/BOOT/BOOTX64.efi
 
               rm -rf /boot/EFI/refind/docs /boot/EFI/refind/refind.conf-sample /boot/EFI/refind/images /boot/EFI/refind/drivers_x64/ext*
               rm -rf /boot/EFI/refind/drivers_x64/hfs_x64.efi

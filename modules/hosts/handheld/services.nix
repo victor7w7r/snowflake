@@ -6,6 +6,11 @@
         asusd.enable = true;
         #auto-cpufreq.enable = true;
         lact.enable = true;
+        scx-loader = {
+          enable = true;
+          default_sched = "scx_lavd";
+          default_mode = "Auto";
+        };
         tuned.enable = false;
         inputplumber.enable = lib.mkForce false;
         powerstation.enable = false;

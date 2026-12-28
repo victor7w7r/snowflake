@@ -6,7 +6,10 @@
     nixos.environment.pathsToLink = [ "/share/zsh" ];
 
     provides.to-users.homeManager.programs = {
-      #intelli-shell.enable = true;
+      intelli-shell = {
+        enableZshIntegration = true;
+        enable = true;
+      };
       bash = {
         enable = true;
         enableCompletion = true;
@@ -20,7 +23,6 @@
           "exit"
         ];
       };
-      #https://github.com/poetaman/arttime
       zsh = {
         autocd = true;
         enable = true;
