@@ -1,5 +1,5 @@
 {
-  _module.args.hosts.lib.zram =
+  _module.args.zram =
     {
       mappers ? [ ],
       value ? "4G",

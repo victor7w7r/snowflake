@@ -1,5 +1,5 @@
 {
-  _module.args.hosts.lib.network = iface: address: {
+  _module.args.network = iface: address: {
     nixos.networking.networkmanager.ensureProfiles.profiles."static-network" = {
       connection = {
         id = "static-network";

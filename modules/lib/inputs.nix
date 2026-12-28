@@ -437,11 +437,6 @@
       flake = false;
     };
 
-    nitronx = {
-      url = "github:UsiFX/OpenNitroN";
-      flake = false;
-    };
-
     no-more-secrets = {
       url = "github:bartobri/no-more-secrets";
       flake = false;

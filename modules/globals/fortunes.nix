@@ -11,6 +11,7 @@
         name = "fortune-cookies";
         paths = with self'.packages; [
           pkgs.fortune
+          #fortune-mod-dhammapada
           fortune-anti-jokes
           fortune-mod-anarchism
           fortune-mod-archlinux
@@ -20,7 +21,6 @@
           fortune-mod-canada-nctr
           fortune-mod-confucius
           fortune-mod-darkknight
-          #fortune-mod-dhammapada
           fortune-mod-doctorwho-classic-series
           fortune-mod-doctorwho-new-series
           fortune-mod-es
@@ -34,6 +34,7 @@
           fortune-mod-matrix
           fortune-mod-portal-game
           fortune-mod-protolol
+          fortune-mod-question-answer-jokes
           fortune-mod-starwars
           fortune-mod-vimtips
         ];

@@ -480,10 +480,6 @@
       url = "github:flyx/NimYAML";
       flake = false;
     };
-    nitronx = {
-      url = "github:UsiFX/OpenNitroN";
-      flake = false;
-    };
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-index-database = {

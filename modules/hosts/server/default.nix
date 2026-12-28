@@ -1,8 +1,9 @@
 {
   den,
-  hosts,
   inputs,
   kernel,
+  network,
+  zram,
   ...
 }:
 {
@@ -20,8 +21,8 @@
 
     aspects.server = {
       includes = with den.aspects; [
-        (hosts.lib.network "enp1s0" "10")
-        (hosts.lib.zram {
+        (network "enp1s0" "10")
+        (zram {
           value = "8G";
           memoryPercent = 70;
         })

@@ -31,11 +31,13 @@
             #clidle
             #cfonts
             #nbsdgames
+            kyun
             neo
             #sxtetris
             terminaltexteffects
             #tmatrix
             toilet
+            sha256-animation
             countryfetch
             macchina
             onefetch

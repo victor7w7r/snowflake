@@ -2,8 +2,9 @@
   den,
   inputs,
   kernel,
-  hosts,
+  network,
   tarball,
+  zram,
   ...
 }:
 {
@@ -40,11 +41,11 @@
         includes = with den.aspects; [ superlab.common ];
         common = {
           includes = with den.aspects; [
-            (hosts.lib.zram {
+            (zram {
               value = "4G";
               memoryPercent = 100;
             })
-            (hosts.lib.network "enP4p65s0" "12")
+            (network "enP4p65s0" "12")
             superlab._
 
             dev

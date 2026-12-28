@@ -24,22 +24,26 @@
       };
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    provides.to-users.homeManager = { pkgs, self', ... }: {
       services.ludusavi.enable = true;
       programs.mangohud.enable = true;
-      home.packages = with pkgs; [
-        #bottles
-        umu-launcher
-        goverlay
-        inotify-info
-        #nyrna
-        #xorg-xwininfo
-        prismlauncher
-        protonup-qt
-        vkd3d-proton
-        vkbasalt
-        winetricks
-      ];
+      home.packages =
+        with pkgs;
+        with self'.packages;
+        [
+          #bottles
+          umu-launcher
+          goverlay
+          inotify-info
+          #nyrna
+          #xorg-xwininfo
+          plasma-gamemode
+          prismlauncher
+          protonup-qt
+          vkd3d-proton
+          vkbasalt
+          winetricks
+        ];
       /*
         wineWowPackages.staging
           wineWowPackages.waylandFull

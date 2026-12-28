@@ -59,7 +59,6 @@
           tlp.enable = lib.mkForce false;
         };
         programs = {
-          corefreq.enable = true;
           iotop.enable = true;
           usbtop.enable = true;
         };

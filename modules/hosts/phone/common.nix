@@ -1,4 +1,4 @@
-{ den, hosts, ... }: {
+{ den, zram, ... }: {
   flake-file.inputs = {
     disko-mobile = {
       url = "github:JuneStepp/disko/mobile";
@@ -13,7 +13,7 @@
 
   den.aspects.phone.common = {
     includes = with den.aspects; [
-      (hosts.lib.zram {
+      (zram {
         value = "8G";
         memoryPercent = 100;
       })

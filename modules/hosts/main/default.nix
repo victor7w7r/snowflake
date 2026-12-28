@@ -1,7 +1,8 @@
 {
   den,
-  hosts,
   inputs,
+  network,
+  zram,
   kernel,
   ...
 }:
@@ -19,8 +20,8 @@
 
     aspects.main = {
       includes = with den.aspects; [
-        (hosts.lib.network "enp4s0" "6")
-        (hosts.lib.zram {
+        (network "enp4s0" "6")
+        (zram {
           value = "8G";
           memoryPercent = 25;
           includeRoot = false;
@@ -74,7 +75,6 @@
           ];
 
           boot = {
-            extraModulePackages = [ config.boot.kernelPackages.corefreq ];
             kernelPackages = (kernel.hosts.main pkgs "main" "x86_64-linux" pkgs.stdenv.hostPlatform.system).main-kernelPackages;
             zfs = {
               package = pkgs.zfs_unstable;

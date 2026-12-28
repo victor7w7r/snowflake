@@ -1,5 +1,5 @@
 {
-  _module.args.hosts.lib.emergency.nixos = { config, pkgs, ... }: {
+  _module.args.emergency.nixos = { config, pkgs, ... }: {
     system.build.emergency-erofs = pkgs.stdenvNoCC.mkDerivation {
       name = "emergency-erofs";
 

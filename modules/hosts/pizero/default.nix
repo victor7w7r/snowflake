@@ -1,10 +1,11 @@
 {
   den,
   inputs,
-  hosts,
   kernel,
-  tarball,
+  network,
   sdcard,
+  tarball,
+  zram,
   ...
 }:
 {
@@ -47,11 +48,11 @@
         includes = with den.aspects; [ pizero.common ];
         common = {
           includes = with den.aspects; [
-            (hosts.lib.zram {
+            (zram {
               value = "256M";
               memoryPercent = 100;
             })
-            (hosts.lib.network "eth0" "11")
+            (network "eth0" "11")
             pizero._
 
             dev
