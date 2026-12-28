@@ -356,10 +356,6 @@
       url = "https://installer.jdownloader.org/JDownloader.jar";
       flake = false;
     };
-    journalview = {
-      url = "github:codervijo/journalview";
-      flake = false;
-    };
     jwt-ui = {
       url = "github:jwt-rs/jwt-ui";
       flake = false;
@@ -398,10 +394,6 @@
     };
     layan-kde = {
       url = "github:vinceliuice/layan-kde";
-      flake = false;
-    };
-    lazysys = {
-      url = "github:XhuyZ/lazysys";
       flake = false;
     };
     linux-config = {

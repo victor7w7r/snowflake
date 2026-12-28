@@ -5,17 +5,15 @@
         #self'.packages.hf
         #self'.packages.texoxide
         (python3.withPackages (ps: with ps; [ requests ]))
-        atool
         brush
-        bunster
+        chafa
         choose
         clolcat
         cmd-wrapped
+        dipc
         file
         gnused
         gnutar
-        inxi
-        lemmeknow
         lsof
         mommy
         p7zip
@@ -25,17 +23,13 @@
         ripgrep
         rsyncy
         sampler
-        chafa
-        dipc
         sd
         sig
-        sqlite
         sshfs
-        tmux
-        tre-command
-        viddy
         superfile
         termscp
+        tre-command
+        viddy
         walk
         wtfutil
         xz
@@ -55,40 +49,32 @@
           with self'.packages;
           [
             #procmux
-            busybox
+            #socktop
+            #kmon
             cod
             cryptsetup
             fatrace
-            fsarchiver
-            gdown
+            fman
             fzf-open
             inputs'.agenix.packages.default
-            journalview
-            killall
             jfbview
-            #kmon
+            killall
             lazyjournal
-            lazysys
-            lnav
-            modprobed-db
-            pik
-            fman
-            ugm
+            loop
             nchat
+            open
+            pik
+            progressline
             stig
-            tuifimanager
-            s-tui
-            self'.packages.loop
-            self'.packages.open
-            self'.packages.progressline
-            #socktop
             systemctl-tui
-            sysz
-            watchexec
+            tuifimanager
+            ugm
             zps
           ];
 
         programs = {
+          atool.enable = true;
+          bash.blesh.enable = true;
           less.enable = true;
           nano.enable = false;
           gnupg.agent = {
@@ -96,9 +82,7 @@
             enableSSHSupport = true;
             pinentryPackage = pkgs.pinentry-tty;
           };
-          #bash.blesh.enable = true;
           pay-respects.enable = true;
-          skim.enable = true;
         };
       };
 
@@ -113,7 +97,6 @@
         rclone.enable = true;
         ripgrep-all.enable = true;
         tealdeer.enable = true;
-
         yazi.enable = true;
 
         bat = {

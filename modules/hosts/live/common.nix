@@ -118,7 +118,6 @@
               esac
             done
           '';
-          kernel.sysctl."vm.overcommit_memory" = "1";
           kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-lto;
           initrd.services.lvm.enable = true;
         };

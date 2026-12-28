@@ -16,8 +16,8 @@
     aspects.wsl = {
       includes = with den.aspects; [
         pentest._
-        virt.pods
 
+        virt.pods
         dev
         disks
         emulation

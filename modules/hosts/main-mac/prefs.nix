@@ -1,10 +1,10 @@
 {
   den.aspects.main-mac.prefs.darwin = {
-
     power.sleep = {
       display = 60;
       computer = "never";
     };
+
     system = {
       keyboard = {
         enableKeyMapping = true;

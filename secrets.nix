@@ -22,8 +22,8 @@ let
   ];
 in
 {
-  #nix run github:ryantm/agenix -- -e test.age
-  #nix run github:ryantm/agenix -- -r
+  #agenix -- -e test.age
+  #agenix -- -r
   "assets/secrets/seckey-a.age".publicKeys = keys;
   "assets/secrets/seckey-b.age".publicKeys = keys;
   "assets/secrets/seckey-c.age".publicKeys = keys;

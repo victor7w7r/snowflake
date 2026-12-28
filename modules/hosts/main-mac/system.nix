@@ -7,7 +7,6 @@
     {
       system.primaryUser = user;
       time.timeZone = "America/Guayaquil";
-
       environment = {
         variables.RLIMIT_NOFILE = "65536";
         pathsToLink = [ "/Applications" ];
@@ -15,9 +14,7 @@
         etc = {
           home-manager.source = "${inputs.home-manager}";
           nixpkgs.source = "${pkgs.path}";
-          "sudoers.d/timeout".text = ''
-            Defaults timestamp_timeout=30
-          '';
+          "sudoers.d/timeout".text = "Defaults timestamp_timeout=30";
           "gitconfig".text = ''
             [filter "lfs"]
               clean = git-lfs clean -- %f

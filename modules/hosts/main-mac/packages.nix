@@ -30,19 +30,19 @@
       has
       hyperfine
       lima
-      mc
       m-cli
-      ntfs3g
+      mc
       moreutils
       mprocs
+      ntfs3g
       pbgopy
-      process-compose
       podman
       podman-compose
+      process-compose
       readline
       rm-improved
-      tailscale
       suspicious-package
+      tailscale
       watch
       wimlib
       x-cmd

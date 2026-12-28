@@ -54,7 +54,6 @@
           glab
           golangci-lint
           luajitPackages.tree-sitter-cli
-          sqlite
         ];
 
         extraPlugins = [ pkgs.vimPlugins.vim-dotenv ];

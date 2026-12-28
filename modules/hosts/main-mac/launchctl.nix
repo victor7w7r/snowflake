@@ -145,5 +145,4 @@
     launchctl unload -w /System/Library/LaunchDaemons/com.apple.syslogd.plist
     launchctl unload -w /System/Library/LaunchDaemons/com.apple.newsyslog.plist
   '';
-
 }

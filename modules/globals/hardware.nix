@@ -4,6 +4,7 @@
       environment.systemPackages = with pkgs; [
         cpulimit
         cyme
+        inxi
         pciutils
         usbutils
       ];
