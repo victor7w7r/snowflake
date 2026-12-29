@@ -14,18 +14,29 @@
 
     homeManager = { lib, pkgs, ... }: {
       programs.plasma.configFile.kwinrc.Wayland = {
-        InputMethod = "${pkgs.maliit-keyboard}/share/applications/com.github.maliit.keyboard.desktop";
+        "InputMethod[$e]" = "${pkgs.writeTextDir "share/applications/maliit-dark.desktop" ''
+          [Desktop Entry]
+          Type=Application
+          Name=Maliit oscuro
+          Exec=${pkgs.coreutils}/bin/env QT_QUICK_CONTROLS_STYLE=org.kde.desktop ${pkgs.maliit-keyboard}/bin/maliit-keyboard
+          X-KDE-Wayland-VirtualKeyboard=true
+          NoDisplay=true
+        ''}/share/applications/maliit-dark.desktop";
         VirtualKeyboardEnabled = true;
       };
       dconf.settings = {
         "org/maliit/keyboard/maliit" = {
+          auto-capitalization = "false";
+          auto-completion = "false";
           enabled-languages = lib.hm.gvariant.mkArray lib.hm.gvariant.type.string [
             "en"
             "es"
             "emoji"
           ];
-          auto-capitalization = false;
+          spell-checking = "false";
           theme = "BreezeDark";
+          device = "tablet";
+          opacity = 0.9;
         };
       };
     };

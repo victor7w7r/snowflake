@@ -33,8 +33,8 @@
                   VirtualKeyboardPosition = "center";
                   KeyboardSize = "0.4";
 
-                  PartialBlur = "true";
-                  FullBlur = "false";
+                  PartialBlur = "false";
+                  FullBlur = "true";
                   HaveFormBackground = "false";
 
                   HeaderTextColor = "#ffffff";

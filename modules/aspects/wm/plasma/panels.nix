@@ -346,7 +346,12 @@
                     "org.kde.plasma.clipboard"
                     "org.kde.plasma.volume"
                     "org.kde.plasma.devicenotifier"
-                  ];
+                  ]
+                  ++ (lib.optionals isHandheld [
+                    "org.kde.plasma.keyboardindicator"
+                    "org.kde.plasma.manage-inputmethod"
+                  ]);
+
                   hiddenItems = [
                     "org.kde.plasma.notifications"
                     "org.kde.plasma.keyboardlayout"

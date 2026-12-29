@@ -72,6 +72,7 @@
             dimscreenEnabled = true;
             fullscreenifyEnabled = false;
             kzonesEnabled = true;
+            gamecontrollerEnabled = true;
             macsimize6Enabled = false;
             minimizeallEnabled = true;
             mousemarkEnabled = true;
