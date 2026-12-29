@@ -26,7 +26,6 @@
 
     homeManager = { pkgs, self', ... }: {
       services.ludusavi.enable = true;
-      programs.mangohud.enable = true;
       home.packages =
         with pkgs;
         with self'.packages;

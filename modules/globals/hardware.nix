@@ -21,17 +21,20 @@
         ...
       }:
       {
-        environment.systemPackages =
-          with pkgs;
-          [
-            fan2go
-            lshw
-          ]
-          ++ (lib.optionals isPersistent [
-            hwinfo
-            lm_sensors
-            iio-sensor-proxy
-          ]);
+        environment = {
+          environment.persistence."/nix/persist".directories = [ "/var/lib/power-profiles-daemon" ];
+          systemPackages =
+            with pkgs;
+            [
+              fan2go
+              lshw
+            ]
+            ++ (lib.optionals isPersistent [
+              hwinfo
+              lm_sensors
+              iio-sensor-proxy
+            ]);
+        };
 
         nixpkgs.overlays = [
           (_: prev: {

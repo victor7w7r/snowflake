@@ -20,6 +20,7 @@
         cat = "bat -p";
         bat = "bat -P --paging=never";
         b = "bat";
+        ncdu = "gdu";
 
         g = "git";
         lg = "lazygit";
@@ -27,6 +28,8 @@
 
         o = "open .";
         t = "btop";
+        top = "t";
+        htop = "t";
 
         find = "fd";
         chmox = "chmod +x";

@@ -3,17 +3,25 @@
     nixos = { pkgs, ... }: {
       environment = {
         persistence."/nix/persist" = {
-          directories = [ ];
+          directories = [
+            "/etc/asusd"
+            "/var/lib/upower"
+            "/var/lib/power-profiles-daemon"
+          ];
           users."${user.name}".directories = [
-            "/etc/hhd"
-            ".config/hhd"
+            ".config/rog"
+            ".config/MangoHud"
           ];
         };
         systemPackages = with pkgs; [
           amdgpu_top
-          radeontop
           ryzenadj
         ];
+      };
+
+      programs = {
+        rog-control-center.enable = true;
+        mangohud.enable = true;
       };
 
       hardware = {
