@@ -3,11 +3,14 @@
     nixos = { pkgs, ... }: {
       programs.dconf.enable = true;
 
-      environment.systemPackages = with pkgs; [
-        dconf-editor
-        maliit-framework
-        maliit-keyboard
-      ];
+      environment = {
+        sessionVariables.QT_QUICK_CONTROLS_STYLE = "org.kde.desktop";
+        systemPackages = with pkgs; [
+          dconf-editor
+          maliit-framework
+          maliit-keyboard
+        ];
+      };
     };
 
     homeManager = { lib, pkgs, ... }: {
@@ -22,6 +25,7 @@
             "es"
             "emoji"
           ];
+          auto-capitalization = false;
           theme = "BreezeDark";
         };
       };

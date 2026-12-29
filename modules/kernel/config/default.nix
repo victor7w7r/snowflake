@@ -56,7 +56,7 @@
           default.common
           (disks.apply { hasMmc = true; })
           (flavour.desktop { })
-          (input.apply { })
+          (input.apply { hasJoystick = true; })
           (qcom { isDenied = true; })
           (sound.apply { isRogally = true; })
           (x86.apply { isRogally = true; })

@@ -3,12 +3,14 @@
     apply =
       {
         isArm ? false,
+        hasJoystick ? false,
       }:
       with kernel.config.input;
       lib.mkMerge [
         (include { })
         denied
         (lib.optionalAttrs isArm denied-arm)
+        (if hasJoystick then joystick else deny-joystick)
       ];
 
     include = _: {
@@ -18,6 +20,27 @@
       NLS_CODEPAGE_437 = lib.mkForce yes;
       NLS_ISO8859_1 = lib.mkForce yes;
     };
+
+    joystick = lib.mkMerge [
+      {
+        GAMEPORT = module;
+        INPUT_JOYSTICK = yes;
+        JOYSTICK_XPAD = module;
+        JOYSTICK_XPAD_FF = yes;
+        JOYSTICK_XPAD_LEDS = yes;
+        IIO_CONFIGFS = module;
+        IIO_SW_TRIGGER = module;
+        IIO_HRTIMER_TRIGGER = module;
+      }
+    ];
+
+    deny-joystick = lib.mkMerge [
+      {
+        INPUT_JOYSTICK = lib.mkForce no;
+        IIO_HRTIMER_TRIGGER = no;
+        GAMEPORT = no;
+      }
+    ];
 
     denied = lib.mkMerge [
       {
@@ -235,7 +258,6 @@
         INPUT_IQS269A = no;
         INPUT_IQS626A = no;
         INPUT_IQS7222 = no;
-        INPUT_JOYSTICK = lib.mkForce no;
         INPUT_KEYSPAN_REMOTE = no;
         INPUT_KXTJ9 = no;
         INPUT_MMA8450 = no;

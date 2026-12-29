@@ -46,7 +46,6 @@
         DUMMY_IRQ = no;
         FPGA = no;
         FWCTL = no;
-        GAMEPORT = no;
         GENERIC_ADC_THERMAL = no;
         GENWQE = no;
         GPIB = no;

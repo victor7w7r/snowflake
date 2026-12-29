@@ -638,7 +638,6 @@
         IBM_ASM = no;
         ICP10100 = no;
         ICS932S401 = no;
-        IIO_HRTIMER_TRIGGER = no;
         IIO_INTERRUPT_TRIGGER = no;
         IIO_KX022A_I2C = no;
         IIO_KX022A_SPI = no;
