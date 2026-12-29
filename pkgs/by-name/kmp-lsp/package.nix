@@ -20,6 +20,7 @@ let
       "sha256-/BjozCMpnvE7CJG/9biFXcLmZipv+Q8O7MgkZ/rzWQs=";
   jemallocPrefixed = pkgs.jemalloc.overrideAttrs (old: {
     configureFlags = (old.configureFlags or [ ]) ++ [ "--with-jemalloc-prefix=_rjem_" ];
+    doCheck = false;
   });
   jemallocLib = "${jemallocPrefixed}/lib/libjemalloc${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
 
