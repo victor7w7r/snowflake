@@ -16,8 +16,8 @@
       configFile.kdeglobals = {
         General = {
           BrowserApplication = "zen.desktop";
-          TerminalApplication = "kitty";
-          TerminalService = "kitty.desktop";
+          TerminalApplication = "rio";
+          TerminalService = "rio.desktop";
         };
         KDE = {
           AnimationDurationFactor = 0;

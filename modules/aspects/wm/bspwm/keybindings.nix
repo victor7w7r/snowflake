@@ -5,8 +5,8 @@
       keybindings = {
         "super + e" = "thunar";
         "super + w" = "librewolf";
-        "super + y" = "kitty -e yazi";
-        "super + t" = "kitty";
+        "super + y" = "rio -e yazi";
+        "super + t" = "rio";
         "super + r" = "rofi -show drun";
         "alt + Tab" = "rofi -show window";
         "super + shift + l" = "${pkgs.writeShellScript "powermenu" ''

@@ -25,12 +25,6 @@
                   exec tmux new-session
               fi
             '';
-            kitty = /* sh */ ''
-              if [[ -n "$KITTY_PID" ]]; then
-                alias ssh="kitty +kitten ssh $@"
-                alias ssh-compat="TERM=xterm-256color \ssh"
-              fi
-            '';
             paths = ''
               node_modules/.bin
               "$HOME/.bin"
@@ -43,10 +37,6 @@
               if [[ "$TERM_PROGRAM" == "zed" ]]; then
                 export EDITOR="zed"
                 export VISUAL="zed --wait"
-              fi
-
-              if [[ "$TERMINAL" == "kitty" ]]; then
-                export TERM="xterm-kitty"
               fi
             '';
             greetings =
@@ -97,8 +87,7 @@
           {
             zsh.initContent = lib.mkMerge [
               (lib.mkOrder 450 tmux-init)
-              (lib.mkOrder 500 kitty)
-              (lib.mkOrder 550 /* sh */ ''
+              (lib.mkOrder 500 /* sh */ ''
                 echo -ne '\e[?12h'
 
                 unsetopt BEEP
@@ -133,7 +122,6 @@
             ];
             bash.bashrcExtra = lib.mkMerge [
               (lib.mkOrder 450 tmux-init)
-              (lib.mkOrder 500 kitty)
               (lib.mkOrder 600 /* sh */ ''
                 paths=(
                   ${paths}

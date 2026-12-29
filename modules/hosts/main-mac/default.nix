@@ -27,7 +27,7 @@
 
         hardware.android
         virt.pods
-        programs.kitty
+        programs.rio
 
         dev
         disks

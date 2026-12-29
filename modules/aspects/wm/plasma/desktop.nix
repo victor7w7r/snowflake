@@ -50,7 +50,7 @@
           Effect-better-blur-dx = {
             BlurDecorations = true;
             BlurDocks = true;
-            WindowClasses = "dolphin\nkitty\nzen\nplasmashell";
+            WindowClasses = "dolphin\nrio\nzen\nplasmashell";
           };
           Effect-overview.OrganizedGrid = false;
           Effect-translucency = {

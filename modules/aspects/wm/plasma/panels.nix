@@ -84,7 +84,7 @@
                   launchers = [
                     "preferred://filemanager"
                     "applications:zen-beta.desktop"
-                    "applications:kitty.desktop"
+                    "applications:rio.desktop"
                   ];
                 };
               }
@@ -393,7 +393,7 @@
                 };
               }
               {
-                name = "org.kde.plasma.panelspacer";
+                nami = "org.kde.plasma.panelspacer";
                 config.General = {
                   expanding = false;
                   length = 4;

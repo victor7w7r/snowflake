@@ -162,12 +162,12 @@
 
           cpu = {
             format = "﬙{usage:>3}%";
-            on-click = "kitty -e btop";
+            on-click = "rio -e btop";
           };
 
           memory = {
             format = "{:>3}%";
-            on-click = "kitty -e btop";
+            on-click = "rio -e btop";
           };
 
           temperature = {

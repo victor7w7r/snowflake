@@ -112,27 +112,6 @@
           "Graphics"
         ];
       };
-
-      "kitty" = {
-        name = "Terminal";
-        genericName = "Terminal";
-        exec = "kitty";
-        icon = "kitty";
-        type = "Application";
-        comment = "Terminal basado en GPU";
-        terminal = false;
-        /*
-          "X-TerminalArgExec" = "--";
-          "X-TerminalArgTitle" = "--title";
-          "X-TerminalArgAppId" = "--class";
-          "X-TerminalArgDir" = "--working-directory";
-          "X-TerminalArgHold" = "--hold";
-        */
-        categories = [
-          "System"
-          "TerminalEmulator"
-        ];
-      };
       "vlc" = {
         name = "VLC";
         genericName = "VLC";

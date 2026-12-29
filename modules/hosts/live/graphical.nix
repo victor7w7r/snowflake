@@ -13,7 +13,7 @@
         graphics
         mime
 
-        programs.kitty
+        programs.rio
         xfce
       ];
 

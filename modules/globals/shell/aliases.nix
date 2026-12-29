@@ -65,7 +65,6 @@
         ldot = "ls -ld .*";
         lt = "eza --tree --level=2 --icons";
 
-        nvim = "TERM=xterm-kitty nvim";
         vim = "nvim";
         vi = "nvim";
         v = "nvim";

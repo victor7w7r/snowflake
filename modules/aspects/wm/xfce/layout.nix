@@ -89,7 +89,7 @@
         "plugins/plugin-1/button-icon" = "distributor-logo-nixos";
         "plugins/plugin-1/default-category" = 1;
         "plugins/plugin-1/recent" = [
-          "kitty.desktop"
+          "rio.desktop"
           "xfce-settings-manager.desktop"
           "xfce4-file-manager.desktop"
         ];

@@ -55,7 +55,7 @@
             hardware.android
             hardware.audio
             hardware.bluetooth
-            programs.kitty
+            programs.rio
             programs.zed
 
             dev

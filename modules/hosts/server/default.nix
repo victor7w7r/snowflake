@@ -25,7 +25,7 @@
         server.containers
         pentest._
 
-        programs.kitty
+        programs.rio
         programs.zed
 
         role-base

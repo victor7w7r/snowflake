@@ -36,8 +36,8 @@
         bind = [
           (bind "${mod} + E" (exec "thunar"))
           (bind "${mod} + W" (exec "librewolf"))
-          (bind "${mod} + Y" (exec "kitty -e yazi"))
-          (bind "${mod} + T" (exec "kitty"))
+          (bind "${mod} + Y" (exec "rio -e yazi"))
+          (bind "${mod} + T" (exec "rio"))
           (bind "${mod} + R" (exec "wofi --show drun"))
           (bind "${mod} + SHIFT + L" (exec "wlogout-menu"))
 

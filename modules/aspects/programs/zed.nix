@@ -190,7 +190,7 @@
           copy_on_select = true;
           dock = "bottom";
           env = {
-            TERM = "kitty";
+            TERM = "rio";
           };
           font_family = "JetBrainsMonoNL Nerd Font Mono";
           line_height = "comfortable";

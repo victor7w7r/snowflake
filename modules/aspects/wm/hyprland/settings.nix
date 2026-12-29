@@ -116,12 +116,12 @@
 
       window_rule = [
         {
-          match.class = "^(kitty)$";
+          match.class = "^(rio)$";
           workspace = "10";
           opacity = "0.85 0.94";
         }
         {
-          match.title = "^(float_kitty)$";
+          match.title = "^(float_rio)$";
           float = true;
           center = true;
           size = "950 600";
