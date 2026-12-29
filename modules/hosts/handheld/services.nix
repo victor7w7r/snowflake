@@ -1,10 +1,13 @@
 {
   den.aspects.handheld.services = { user, ... }: {
-    nixos = { lib, ... }: {
+    nixos = { lib, pkgs, ... }: {
       services = {
         handheld-daemon = {
           enable = true;
           user = user.name;
+          package = pkgs.handheld-daemon.overrideAttrs (_: {
+            dontCheckPythonMetadata = true;
+          });
           ui.enable = true;
           adjustor.enable = true;
         };
