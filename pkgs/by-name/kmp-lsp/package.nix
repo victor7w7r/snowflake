@@ -22,10 +22,6 @@ let
     url = "https://github.com/Hessesian/kmp-lsp/releases/download/v0.27.0/kmp-jar-indexer-${sidecarPlatform}.gz";
     hash = sidecarHash;
   };
-  jemallocPrefixed = pkgs.jemalloc.overrideAttrs (old: {
-    configureFlags = (old.configureFlags or [ ]) ++ [ "--with-jemalloc-prefix=_rjem_" ];
-  });
-  jemallocLib = "${jemallocPrefixed}/lib/libjemalloc${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
 in
 rustBuild {
   inherit pkgs;
@@ -49,15 +45,6 @@ rustBuild {
       jemalloc
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
-
-  postPatch = ''
-    if [ -f .cargo/config.toml ]; then
-      substituteInPlace .cargo/config.toml \
-        --replace-quiet "nixpkgs.1pVv/use/system/library/lib/libjemalloc" "${jemallocLib}"
-    fi
-  '';
-
-  JEMALLOC_OVERRIDE = jemallocLib;
 
   postInstall = ''
     gunzip -c ${sidecar} > $out/bin/kmp-jar-indexer

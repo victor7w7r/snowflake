@@ -8,7 +8,7 @@
           ui.enable = true;
           adjustor.enable = true;
         };
-          
+
         asusd.enable = false;
         btrfs.autoScrub.fileSystems = [ "/run/media/games" ];
         displayManager.sddm.enable = true;
@@ -16,8 +16,10 @@
 
         scx-loader = {
           enable = true;
-          default_sched = "scx_lavd";
-          default_mode = "Auto";
+          config = {
+            default_sched = "scx_lavd";
+            default_mode = "Auto";
+          };
         };
 
         tuned.enable = false;
