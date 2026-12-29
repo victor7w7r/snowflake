@@ -330,8 +330,7 @@
                     "org.kde.plasma.volume"
                     "org.kde.plasma.clipboard"
                     "org.kde.plasma.notifications"
-                  ]
-                  ++ (lib.optionals isHandheld [ "org.kde.plasma.keyboardindicator" ]);
+                  ];
 
                   extraItems = [
                     "org.kde.plasma.cameraindicator"
@@ -343,8 +342,7 @@
                     "org.kde.plasma.clipboard"
                     "org.kde.plasma.volume"
                     "org.kde.plasma.devicenotifier"
-                  ]
-                  ++ (lib.optionals isHandheld [ "org.kde.plasma.keyboardindicator" ]);
+                  ];
 
                   hiddenItems = [
                     "org.kde.plasma.notifications"
