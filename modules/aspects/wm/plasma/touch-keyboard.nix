@@ -11,12 +11,18 @@
       };
     };
 
-    homeManager.programs.plasma.configFile.kwinrc.Wayland = {
-      InputMethod = {
-        shellExpand = true;
-        value = "/run/current-system/sw/share/applications/org.kde.plasma.keyboard.desktop";
+    homeManager.programs.plasma.configFile = {
+      plasmakeyboardrc.General = {
+        enabledLocales = "es_ES,en_US";
+        autoCapitalizationEnabled = "false";
       };
-      VirtualKeyboardEnabled = true;
+      kwinrc.Wayland = {
+        InputMethod = {
+          shellExpand = true;
+          value = "/run/current-system/sw/share/applications/org.kde.plasma.keyboard.desktop";
+        };
+        VirtualKeyboardEnabled = true;
+      };
     };
   };
 }

@@ -393,7 +393,7 @@
                 };
               }
               {
-                nami = "org.kde.plasma.panelspacer";
+                name = "org.kde.plasma.panelspacer";
                 config.General = {
                   expanding = false;
                   length = 4;
