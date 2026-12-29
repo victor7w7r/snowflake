@@ -35,6 +35,7 @@
         graphics
         hyprland
         kmscon
+        mime
         security
       ];
 

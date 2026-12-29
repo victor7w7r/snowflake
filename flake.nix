@@ -380,10 +380,6 @@
       url = "github:Hessesian/kmp-lsp";
       flake = false;
     };
-    kontainer = {
-      url = "github:DenysMb/Kontainer";
-      flake = false;
-    };
     kwin-effects-better-blur-dx = {
       url = "github:xarblu/kwin-effects-better-blur-dx";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -41,7 +41,6 @@
           with pkgs;
           with self'.packages;
           [
-            #mission-center
             clamtk
             cool-retro-term
             czkawka-full
@@ -50,7 +49,6 @@
             inputs'.rustyard.packages.rustyard
             inputs'.siyuan-nix.packages.siyuan-client
             qdiskinfo
-            rnote
           ]
           ++ (lib.optionals (!isPhone) [
             #snapper-gui
@@ -65,7 +63,6 @@
             tenacity
             testdisk-qt
             vlc
-            woeusb-ng
           ])
           ++ (lib.optionals isX86 [
             cpu-x

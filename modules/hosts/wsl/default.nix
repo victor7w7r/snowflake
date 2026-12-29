@@ -20,6 +20,7 @@
         virt.pods
         fonts
         graphics
+        mime
       ];
 
       nixos = {

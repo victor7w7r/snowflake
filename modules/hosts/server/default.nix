@@ -34,6 +34,7 @@
         bspwm
         fonts
         graphics
+        mime
         security
       ];
 

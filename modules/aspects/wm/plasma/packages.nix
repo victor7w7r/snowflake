@@ -17,13 +17,15 @@
       {
         environment = {
           plasma6.excludePackages = with pkgs.kdePackages; [
+            discover
             elisa
-            merkuro
+            kate
+            khelpcenter
             kmail
             kontact
-            khelpcenter
             ktexteditor
-            kate
+            merkuro
+            okular
           ];
           systemPackages =
             with pkgs.kdePackages;
@@ -34,7 +36,6 @@
               kdenetwork-filesharing
               kdf
               kfind
-              kget
               kjournald
               kmenuedit
               krdc
@@ -54,11 +55,8 @@
             ]
             ++ (lib.optionals (!isPhone) [
               kamoso
-              kbackup
-              kompare
               inputs'.kwin-effects-better-blur-dx.packages.default
               kcalc
-              kmix
               pkgs.application-title-bar
               pkgs.heaptrack
               pkgs.icoextract
@@ -66,15 +64,10 @@
               pkgs.kdePackages.isoimagewriter
               pkgs.kdiff3
               pkgs.kdiskmark
-              pkgs.krename
-              pkgs.krusader
-              pkgs.okteta
-              pkgs.onboard
               sddm-kcm
             ])
             ++ (lib.optionals (!isHandheld && !isPhone) [
               kontrast
-              pkgs.qpwgraph
               kcolorchooser
               pkgs.graphviz
               pkgs.kdePackages.isoimagewriter
@@ -108,7 +101,6 @@
             #kiview
             kmenu
             kde-control-station
-            kontainer
             maxwell
             plasma-panel-spacer-extended
             plasma-drawer

@@ -11,6 +11,7 @@
         live.common
         fonts
         graphics
+        mime
 
         programs.kitty
         xfce

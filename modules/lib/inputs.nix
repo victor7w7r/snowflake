@@ -79,7 +79,6 @@
         kde-control-station = "github:EliverLara/kde-control-station";
         kde-thumbnailer-apk = "github:z3ntu/kde-thumbnailer-apk";
         kiview = "https://invent.kde.org/danagost/Kiview/-/archive/master/Kiview-master.tar.gz?ref_type=heads";
-        kontainer = "github:DenysMb/Kontainer";
         kMenu = "github:51n7/kMenu";
         kmp-lsp = "github:Hessesian/kmp-lsp";
         kyun = "github:lennart-finke/kyun";

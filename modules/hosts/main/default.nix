@@ -39,6 +39,7 @@
         graphics
         hyprland
         kmscon
+        mime
         ly
         security
       ];
@@ -63,6 +64,7 @@
             kdePackages.plasma-thunderbolt
             picocom
             rkdeveloptool
+            rnote
             sunxi-tools
             tbtools
             thunderbolt
