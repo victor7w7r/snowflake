@@ -6,7 +6,6 @@
           directories = [
             "/etc/asusd"
             "/var/lib/upower"
-            "/var/lib/power-profiles-daemon"
           ];
           users."${user.name}".directories = [
             ".config/rog"

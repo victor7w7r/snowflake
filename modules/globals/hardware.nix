@@ -22,7 +22,7 @@
       }:
       {
         environment = {
-          environment.persistence."/nix/persist".directories = [ "/var/lib/power-profiles-daemon" ];
+          persistence."/nix/persist".directories = [ "/var/lib/power-profiles-daemon" ];
           systemPackages =
             with pkgs;
             [
