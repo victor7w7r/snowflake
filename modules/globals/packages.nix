@@ -1,39 +1,43 @@
 {
   den.default = {
-    os = { pkgs, ... }: {
-      environment.systemPackages = with pkgs; [
-        #self'.packages.hf
-        #self'.packages.texoxide
-        (python3.withPackages (ps: with ps; [ requests ]))
-        brush
-        chafa
-        choose
-        clolcat
-        cmd-wrapped
-        dipc
-        file
-        gnused
-        gnutar
-        lsof
-        mommy
-        p7zip
-        phraze
-        progress
-        pv
-        ripgrep
-        rsyncy
-        sampler
-        sd
-        sig
-        sshfs
-        superfile
-        termscp
-        tre-command
-        viddy
-        walk
-        wtfutil
-        xz
-      ];
+    os = { pkgs, isPersistent, ... }: {
+      environment.systemPackages =
+        with pkgs;
+        [
+          #self'.packages.hf
+          #self'.packages.texoxide
+          (python3.withPackages (ps: with ps; [ requests ]))
+          brush
+          chafa
+          choose
+          clolcat
+          cmd-wrapped
+          dipc
+          file
+          gnused
+          gnutar
+          lsof
+          mommy
+          p7zip
+          phraze
+          progress
+          pv
+          ripgrep
+          rsyncy
+          sd
+          sig
+          sshfs
+          superfile
+          tre-command
+          viddy
+          walk
+          xz
+        ]
+        ++ (lib.optionals isPersistent [
+          sampler
+          termscp
+          wtfutil
+        ]);
     };
 
     nixos =
@@ -41,6 +45,7 @@
         inputs',
         pkgs,
         self',
+        isPersistent,
         ...
       }:
       {
@@ -53,24 +58,26 @@
             #kmon
             cod
             cryptsetup
-            fatrace
             fman
             fzf-open
             inputs'.agenix.packages.default
-            jfbview
             killall
             lazyjournal
-            loop
-            nchat
             open
             pik
             progressline
-            stig
             systemctl-tui
-            tuifimanager
             ugm
             zps
-          ];
+          ]
+          ++ (lib.optionals isPersistent [
+            fatrace
+            jfbview
+            loop
+            nchat
+            stig
+            tuifimanager
+          ]);
 
         programs = {
           bash.blesh.enable = true;
@@ -85,19 +92,19 @@
         };
       };
 
-    homeManager = { lib, ... }: {
-      services.pueue.enable = true;
+    homeManager = { lib, isPersistent, ... }: {
+      services.pueue.enable = isPersistent;
       programs = {
-        atool.enable = true;
-        bottom.enable = true;
+        atool.enable = isPersistent;
+        bottom.enable = isPersistent;
         command-not-found.enable = lib.mkDefault false;
         fd.enable = true;
         fish.generateCompletions = lib.mkDefault false;
-        navi.enable = true;
-        rclone.enable = true;
-        ripgrep-all.enable = true;
-        tealdeer.enable = true;
-        yazi.enable = true;
+        navi.enable = isPersistent;
+        rclone.enable = isPersistent;
+        ripgrep-all.enable = isPersistent;
+        tealdeer.enable = isPersistent;
+        yazi.enable = isPersistent;
 
         bat = {
           enable = true;

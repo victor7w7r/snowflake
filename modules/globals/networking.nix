@@ -1,15 +1,17 @@
 {
   den.default = {
-    os = { pkgs, ... }: {
-      environment.systemPackages = with pkgs; [
-        curlFull
-        doggo
-        gping
-        inetutils
-        lazyssh
-        speedtest-cli
-        wol
-      ];
+    os = { pkgs, isPersistent, ... }: {
+      environment.systemPackages =
+        with pkgs;
+        [
+          curlFull
+          doggo
+          gping
+          inetutils
+          lazyssh
+          wol
+        ]
+        ++ (lib.optional isPersistent speedtest-cli);
     };
 
     nixos =

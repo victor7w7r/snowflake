@@ -1,6 +1,6 @@
 {
   den.aspects.xfce = {
-    nixos = { pkgs, ... }: {
+    nixos = { lib, pkgs, ... }: {
       security.pam.services.gdm.enableGnomeKeyring = true;
 
       fonts.packages = with pkgs; [
@@ -18,6 +18,7 @@
 
       services = {
         displayManager.defaultSession = "xfce";
+        tumbler.enable = lib.mkForce false;
         xserver = {
           excludePackages = with pkgs; [ xterm ];
           displayManager.lightdm.enable = true;

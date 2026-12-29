@@ -32,7 +32,7 @@
       @LIMIT  CGROUP=user.slice    MIN_MEM_HIGH_PERCENT=10  RELATIVE_SHARE=1
     ''
     |> (conf: {
-      users = {
+      users = lib.optionalAttrs isPersistent {
         groups = {
           uresourced = { };
           memavaild = { };
@@ -52,7 +52,7 @@
         };
       };
 
-      environment = {
+      environment = lib.optionalAttrs isPersistent {
         systemPackages = with self'.packages; [
           memavaild
           uresourced
@@ -135,11 +135,13 @@
           DefaultLimitNOFILE = "2048:2097152";
         };
 
-        packages = with self'.packages; [
-          memavaild
-          uresourced
-        ];
-        services = {
+        packages =
+          with self'.packages;
+          lib.optionals isPersistent [
+            memavaild
+            uresourced
+          ];
+        services = lib.optionalAttrs isPersistent {
           uresourced = {
             enable = true;
             wantedBy = [ "multi-user.target" ];

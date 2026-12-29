@@ -91,18 +91,22 @@
         };
       };
 
-    os = { pkgs, ... }: {
-      environment.systemPackages = with pkgs; [
-        #nix-du
-        cached-nix-shell
-        comma
-        lorri
-        nix-melt
-        nix-output-monitor
-        nix-search-cli
-        nix-tree
-        nvd
-      ];
+    os = { pkgs, isPersistent, ... }: {
+      environment.systemPackages =
+        with pkgs;
+        [
+          #nix-du
+          cached-nix-shell
+          lorri
+          nix-melt
+          nix-output-monitor
+          nix-search-cli
+        ]
+        ++ (lib.optionals isPersistent [
+          comma
+          nvd
+          nix-tree
+        ]);
     };
   };
 }

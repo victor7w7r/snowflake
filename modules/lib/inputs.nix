@@ -26,7 +26,6 @@
         cli-of-life = "github:gabe565/cli-of-life";
         clidle = "github:ajeetdsouza/clidle";
         conway-screensaver = "github:cdkw2/conway-screensaver";
-        dbee = "github:kndndrj/nvim-dbee";
         dockerfilegraph = "github:patrickhoefler/dockerfilegraph";
         dprs = "github:durableprogramming/dprs";
         dunst-timer = "github:bitSheriff/dunst-timer";

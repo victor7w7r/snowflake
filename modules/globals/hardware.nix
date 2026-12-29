@@ -14,19 +14,24 @@
       {
         isGraphic,
         isX86,
+        isPersistent,
         isPhone,
         lib,
         pkgs,
         ...
       }:
       {
-        environment.systemPackages = with pkgs; [
-          fan2go
-          hwinfo
-          iio-sensor-proxy
-          lm_sensors
-          lshw
-        ];
+        environment.systemPackages =
+          with pkgs;
+          [
+            fan2go
+            lshw
+          ]
+          ++ (lib.optionals isPersistent [
+            hwinfo
+            lm_sensors
+            iio-sensor-proxy
+          ]);
 
         nixpkgs.overlays = [
           (_: prev: {

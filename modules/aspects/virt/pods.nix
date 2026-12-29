@@ -16,12 +16,13 @@
     };
 
     nixos = { pkgs, ... }: {
-      environment.persistence."/nix/persist".users."${user.name}".directories = [ ".local/share/containers" ];
-
-      environment.systemPackages = with pkgs; [
-        distrobox-tui
-        fuse-overlayfs
-      ];
+      environment = {
+        persistence."/nix/persist".users."${user.name}".directories = [ ".local/share/containers" ];
+        systemPackages = with pkgs; [
+          distrobox-tui
+          fuse-overlayfs
+        ];
+      };
 
       virtualisation.podman = {
         enable = true;

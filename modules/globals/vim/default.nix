@@ -2,12 +2,15 @@
   flake-file.inputs.nixvim.url = "github:nix-community/nixvim";
 
   den.default = {
-    nixos.imports = [ inputs.nixvim.nixosModules.nixvim ];
     darwin.imports = [ inputs.nixvim.nixDarwinModules.nixvim ];
 
-    nixos.programs.nixvim.clipboard.providers = {
-      wl-copy.enable = true;
-      xsel.enable = true;
+    nixos = { isPersistent, ... }: {
+      imports = [ inputs.nixvim.nixosModules.nixvim ];
+
+      programs.nixvim.clipboard.providers = {
+        wl-copy.enable = isPersistent;
+        xsel.enable = true;
+      };
     };
 
     os = { pkgs, system, ... }: {

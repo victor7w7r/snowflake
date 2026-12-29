@@ -5,6 +5,8 @@
       sessionVariables.ADW_DEBUG_COLOR_SCHEME = "prefer-dark";
       xfce.excludePackages = with pkgs; [
         gnome-themes-extra
+        mousepad
+        parole
         ristretto
         xfce4-notifyd
         xfce4-screenshooter
@@ -14,12 +16,9 @@
         with self'.packages;
         [
           blueman
-          catfish
-          deja-dup
-          gigolo
           #thunar-custom-actions
           thunar-shares-plugin
-          xarchiver
+          #xarchiver
           xclip
           xfce4-appfinder
           xfce4-clipman-plugin

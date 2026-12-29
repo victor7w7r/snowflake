@@ -1,5 +1,5 @@
 {
-  den.default.os = { lib, ... }: {
+  den.default.os = { lib, isPersistent, ... }: {
     programs.nixvim = {
       colorschemes.tokyonight = {
         enable = true;
@@ -173,7 +173,7 @@
         };
 
         yazi = {
-          enable = true;
+          enable = isPersistent;
           lazyLoad.settings.cmd = "Yazi";
           settings = {
             log_level = "debug";
