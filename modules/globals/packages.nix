@@ -20,6 +20,7 @@
           mommy
           p7zip
           phraze
+          procs
           progress
           pv
           ripgrep

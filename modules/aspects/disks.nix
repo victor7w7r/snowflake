@@ -8,7 +8,6 @@
         dua
         dust
         dysk
-        fdupes
         gdu
         rdfind
         rnr

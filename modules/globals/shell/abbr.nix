@@ -5,27 +5,9 @@
       ":q" = "exit";
       ":wq" = "exit";
 
-      "-" = "cd -";
-      "~" = "cd ~";
-      ".." = "cd ..";
-      "..." = "cd ../..";
-      "...." = "cd ../../..";
-      "....." = "cd ../../../..";
-
       tree = "ll --tree --level=2";
       t2 = "ll --tree --level=2";
       t2a = "ll --tree --level=2 -a";
-
-      mux = "tmuxinator";
-      ms = "tmuxinator start";
-      msa = "tmuxinator start mac-bootstrap";
-      msb = "tmuxinator start bible_first_online";
-      msc = "tmuxinator start bf_curriculum";
-      msd = "tmuxinator start dot";
-      msl = "tmuxinator start laptop";
-      msm = "tmuxinator start mux";
-      msn = "tmuxinator start obsidian";
-      mso = "tmuxinator start ofreport";
 
       "664" = "chmod 664";
       "775" = "chmod 775";
