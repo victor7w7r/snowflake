@@ -104,7 +104,7 @@
                 DisableAvatarsThreshold = 7;
               };
               Wayland = {
-                Wayland.CompositorCommand = lib.mkForce "${pkgs.kdePackages.kwin}/bin/kwin_wayland --no-lockscreen --inputmethod ${pkgs.kdePackages.plasma-keyboard}/bin/plasma-keyboard";
+                CompositorCommand = lib.mkForce "${pkgs.kdePackages.kwin}/bin/kwin_wayland --no-lockscreen --inputmethod ${pkgs.kdePackages.plasma-keyboard}/bin/plasma-keyboard";
                 Session = "plasma";
               };
               Users = {
