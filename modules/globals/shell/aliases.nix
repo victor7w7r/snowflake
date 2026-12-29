@@ -8,44 +8,55 @@
         nix-compare = ''test "$(readlink -f /run/current-system)" = "$(readlink -f /nix/var/nix/profiles/system)" && echo "YES" || echo "NO"'';
 
         nvim = "TERM=xterm-kitty nvim";
-        vim = "TERM=xterm-kitty nvim";
-        vi = "TERM=xterm-kitty nvim";
-        v = "TERM=xterm-kitty nvim";
+        vim = "nvim";
+        vi = "nvim";
+        v = "nvim";
 
-        ssh = "TERM=xterm-256color command ssh";
+        sudo = "sudo --preserve-env=TMUX";
         _ = "sudo";
-        e = "emacs -nw";
+        clear = "clear && printf '\\e[3J'";
+        c = "clear";
+        ssh = "TERM=xterm-256color command ssh";
+        cat = "bat -p";
+        bat = "bat -P --paging=never";
+        b = "bat";
+
+        g = "git";
+        lg = "lazygit";
+        gg = "lg";
+
         o = "open .";
         t = "btop";
-        b = "bat -P --paging=never";
-        ff = "find . -type f -name";
+
+        find = "fd";
         chmox = "chmod +x";
         mv = "mv -iv";
-        sudo = "sudo --preserve-env=TMUX";
         rm = "rm -rvif";
-        cls = "clear && printf '\e[3J'";
         cp = "cp -rvi";
         cdy = "pwd | xclip -i";
         cdp = "cd (xclip -o)";
         cow = "customfortunes | cowsay $(random-opts) --random --super";
         mkdir = "mkdir -pv";
         tarls = "tar -tvf";
-        shot = "flameshot gui";
         untar = "tar -xf";
-        biggest = "du -s ./* | sort -nr | awk '\''{print $2}'\'' | xargs du -sh";
-        dux = "du -x --max-depth=1 | sort -n";
-        dud = "du -d 1 -h";
-        duf = "du -sh *";
-        grep = "grep -H --color=auto --exclude-dir={.git,.vscode}";
+        du = "dust";
+        biggest = "dust -d 1 -r";
+        dux = "dust -x -d 1";
+        dud = "dust -D -d 1";
+        duf = "dust -d 1";
+        grep = "rg -H --color=auto";
         rscp = "rsyncy -avhE --progress --partial --info=stats2 --inplace --no-i-r --numeric-ids --human-readable";
         rsmv = "rsyncy -avhE --no-compress --progress --remove-source-files --partial --info=stats2 --inplace --no-i-r --numeric-ids --human-readable";
         py = "python3";
-        g = "git";
-        lg = "lazygit";
-        lzd = "lazydocker";
+
         killn = "killall -q";
         beep = ''echo -e "\a"; sleep 0.1; echo -e "\a"'';
         space = "cat /dev/zero > zero.fill && sync && sleep 1 && sync && rm -f zero.fill";
+
+        fastfetch = "fastfetch -c $HOME/.config/fastfetch/config.conf";
+        faf = "fastfetch";
+        fetch = "fastfetch";
+        neofetch = "fastfetch";
 
         timestamp = "date '+%Y-%m-%d %H:%M:%S'";
         datestamp = "date '+%Y-%m-%d'";
@@ -57,26 +68,18 @@
         memhog = "ps -eo pid,ppid,cmd,%mem --sort=-%mem | head";
         cpuhog = "ps -eo pid,ppid,cmd,%cpu --sort=-%cpu | head";
         cpuinfo = "lscpu";
-        distro = "cat /etc/*-release";
         ports = "netstat -tulanp";
 
         print-fpath = "for fp in $fpath; do echo $fp; done; unset fp";
         print-path = ''echo $PATH | tr ":" "\n"'';
         print-functions = "print -l \${(k)functions[(I)[^_]*]} | sort";
         myip = "curl icanhazip.com";
-        weather = "curl wttr.in";
-        weather-short = ''curl "wttr.in?format=3"'';
         cheat = "curl cheat.sh/";
-        tinyurl = "curl -s http://tinyurl.com/api-create.php?url=";
         joke = "curl https://icanhazdadjoke.com";
         hackernews = "curl hkkr.in";
         worldinternet = "curl https://status.plaintext.sh/t";
         path = ''echo $PATH | tr ":" "\n" | nl'';
 
-        treload = ''tmux && tmux display-message "TMUX Config Reloaded"'';
-        rrr = "ranger";
-        nnn = "nnn -e";
-        faf = "fastfetch -c $HOME/.config/fastfetch/config.conf";
         bmtop = ''btm $([ "$COLOR_SCHEME" = "light" ] && echo "--color default-light")'';
 
         l = "eza --icons --git --classify=auto --color --group-directories-first --sort=extension -a";
@@ -87,15 +90,8 @@
 
         show = "defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder";
         hide = "defaults write com.apple.finder AppleShowAllFiles -bool false && killall Finder";
-        masi = "mas install";
-        masl = "mas list";
-        maso = "mas outdated";
-        mass = "mas search";
 
         btrfs-snap = "sudo btrfs subvolume snapshot / /snapshots/root_(date +'%Y-%m-%d_%H:%M')";
-        me = ''echo $(ifconfig eth0 | grep "inet " | cut -b 9- | cut  -d" " -f2)'';
-        e4l = "enum4linux -a";
-        h2t = "html2text -style pretty";
         s = "startx";
 
         colormap = ''for i in {0..255}; do print -Pn "%K{$i}  %k%F{$i}''${(l:3::0:)i}%f " ''${''${(M)$((i%6)):#3}:+$'\n'}; done'';

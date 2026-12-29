@@ -2,7 +2,6 @@
   den.default.homeManager.programs.zsh.zsh-abbr = {
     enable = true;
     abbreviations = {
-      c = "clear";
       ":q" = "exit";
       ":wq" = "exit";
 
