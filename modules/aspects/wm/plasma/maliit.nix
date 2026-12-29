@@ -14,14 +14,17 @@
 
     homeManager = { lib, pkgs, ... }: {
       programs.plasma.configFile.kwinrc.Wayland = {
-        "InputMethod[$e]" = "${pkgs.writeTextDir "share/applications/maliit-dark.desktop" ''
-          [Desktop Entry]
-          Type=Application
-          Name=Maliit oscuro
-          Exec=${pkgs.coreutils}/bin/env QT_QUICK_CONTROLS_STYLE=org.kde.desktop ${pkgs.maliit-keyboard}/bin/maliit-keyboard
-          X-KDE-Wayland-VirtualKeyboard=true
-          NoDisplay=true
-        ''}/share/applications/maliit-dark.desktop";
+        InputMethod = {
+          shellExpand = true;
+          value = "${pkgs.writeTextDir "share/applications/maliit-dark.desktop" ''
+            [Desktop Entry]
+            Type=Application
+            Name=Maliit oscuro
+            Exec=${pkgs.coreutils}/bin/env QT_QUICK_CONTROLS_STYLE=org.kde.desktop ${pkgs.maliit-keyboard}/bin/maliit-keyboard
+            X-KDE-Wayland-VirtualKeyboard=true
+            NoDisplay=true
+          ''}/share/applications/maliit-dark.desktop";
+        };
         VirtualKeyboardEnabled = true;
       };
       dconf.settings = {
