@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager = { pkgs, ... }: {
+  den.default.homeManager = { pkgs, ... }: {
     programs.zsh = {
       /*
         OMZL::compfix.zsh \

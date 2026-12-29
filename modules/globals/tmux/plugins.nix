@@ -31,7 +31,7 @@
     };
   };
 
-  den.default.provides.to-users.homeManager = { pkgs, ... }: {
+  den.default.homeManager = { pkgs, ... }: {
     programs.tmux.plugins = with pkgs.tmuxPlugins; [
       continuum
       fingers

@@ -1,5 +1,5 @@
 {
-  den.aspects.bspwm.provides.to-users.homeManager =
+  den.aspects.bspwm.homeManager =
     {
       config,
       lib,

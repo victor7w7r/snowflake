@@ -1,5 +1,5 @@
 {
-  den.aspects.plasma.fonts.provides.to-users.homeManager.programs.plasma.fonts = {
+  den.aspects.plasma.fonts.homeManager.programs.plasma.fonts = {
     general = {
       family = "Ubuntu Nerd Font";
       pointSize = 10;

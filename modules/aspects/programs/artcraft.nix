@@ -16,7 +16,7 @@
       ".local/share/pdfcraft"
     ];
 
-    provides.to-users.homeManager = {
+    homeManager = {
       imports = [ inputs.artcraft.homeManagerModules.default ];
       programs.artcraft = {
         enable = true;

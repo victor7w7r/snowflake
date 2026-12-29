@@ -1,5 +1,5 @@
 {
-  den.aspects.zen.settings.provides.to-users.homeManager.programs.zen-browser.profiles.default.settings =
+  den.aspects.zen.settings.homeManager.programs.zen-browser.profiles.default.settings =
     let
       lock-false = {
         Value = false;

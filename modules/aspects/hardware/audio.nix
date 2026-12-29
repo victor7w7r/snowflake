@@ -43,7 +43,7 @@
       }
       // (lib.optionalAttrs isPersistent { environment.persistence."/nix/persist".users."${user.name}".directories = [ ".config/easyeffects" ]; });
 
-    provides.to-users.homeManager = { lib, pkgs, ... }: {
+    homeManager = { lib, pkgs, ... }: {
       home.packages = with pkgs; [
         lsp-plugins
         soundtouch

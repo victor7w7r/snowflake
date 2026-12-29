@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager = { user, ... }: {
+  den.default.homeManager = { user, ... }: {
     programs.starship = {
       enable = true;
       enableZshIntegration = true;

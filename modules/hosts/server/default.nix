@@ -2,6 +2,7 @@
   den,
   lib,
   inputs,
+  kernelFor,
   network,
   zram,
   ...
@@ -76,7 +77,7 @@
         systemd.tmpfiles.rules = [ "w /sys/block/bcache0/bcache/cache_mode - - - - writethrough" ];
       };
 
-      provides.to-users.homeManager = { config, ... }: {
+      homeManager = { config, ... }: {
         home.file = {
           "shared".source = config.lib.file.mkOutOfStoreSymlink "/run/media/shared";
           "cloud".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/cloud";

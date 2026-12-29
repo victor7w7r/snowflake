@@ -19,6 +19,6 @@
       };
     };
 
-    provides.to-users.homeManager.services.pbgopy.enable = true;
+    homeManager.services.pbgopy.enable = true;
   };
 }

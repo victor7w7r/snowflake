@@ -25,7 +25,7 @@
         })
       ];
 
-    provides.to-users.homeManager = { config, pkgs, ... }: {
+    homeManager = { config, pkgs, ... }: {
       imports = [ inputs.zen-browser.homeModules.beta ];
 
       home.file.".zen".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/zen";

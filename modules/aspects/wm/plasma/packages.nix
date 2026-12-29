@@ -84,7 +84,7 @@
         };
       };
 
-    provides.to-users.homeManager =
+    homeManager =
       {
         isPhone,
         pkgs,

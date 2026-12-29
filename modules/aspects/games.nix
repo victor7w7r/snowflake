@@ -86,7 +86,7 @@
           ++ (lib.optionals isX86 [ inputs.ponysay.packages.x86_64-linux.default ]);
       };
 
-    provides.to-users.homeManager.programs.fastfetch = {
+    homeManager.programs.fastfetch = {
       enable = true;
     };
   };

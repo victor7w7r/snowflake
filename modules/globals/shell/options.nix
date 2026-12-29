@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager.programs.zsh.setOptions = [
+  den.default.homeManager.programs.zsh.setOptions = [
     "interactivecomments"
     "extended_glob"
     "COMPLETE_IN_WORD"

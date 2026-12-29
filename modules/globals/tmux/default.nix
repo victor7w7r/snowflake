@@ -1,7 +1,7 @@
 { inputs, ... }: {
   imports = [ (inputs.den.namespace "tmux" false) ];
 
-  den.default.provides.to-users.homeManager = { pkgs, ... }: {
+  den.default.homeManager = { pkgs, ... }: {
     programs.tmux = {
       enable = true;
       baseIndex = 1;

@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager = {
+  den.default.homeManager = {
     /*
       home.file.".config/bash/bash_it" = {
       source = pkgs.fetchFromGitHub {

@@ -1,5 +1,5 @@
 { self, ... }: {
-  den.aspects.plasma.appearance.provides.to-users.homeManager = {
+  den.aspects.plasma.appearance.homeManager = {
     programs.plasma = {
       workspace = {
         colorScheme = "Layan";

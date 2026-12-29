@@ -76,7 +76,7 @@
       };
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    homeManager = { pkgs, ... }: {
       imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
 
       programs.plasma = {

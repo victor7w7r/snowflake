@@ -1,5 +1,5 @@
 {
-  den.aspects.plasma.mime.provides.to-users.homeManager =
+  den.aspects.plasma.mime.homeManager =
     { lib, isPhone, ... }:
     lib.optionalAttrs (!isPhone) {
       xdg.mimeApps = {

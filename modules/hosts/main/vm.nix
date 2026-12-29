@@ -113,7 +113,7 @@
         };
       };
 
-    provides.to-users.homeManager.programs.looking-glass-client = {
+    homeManager.programs.looking-glass-client = {
       enable = true;
       settings = {
         input = {

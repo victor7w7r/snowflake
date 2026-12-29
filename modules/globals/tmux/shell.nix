@@ -1,5 +1,5 @@
 { lib, tmux, ... }: {
-  den.default.provides.to-users.homeManager = { pkgs, ... }: {
+  den.default.homeManager = { pkgs, ... }: {
     programs.tmux.extraConfig =
       let
         git = pkgs.writeShellScript "git-ext" tmux.ext.string.git;

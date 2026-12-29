@@ -6,7 +6,7 @@
       fi
     '';
 
-    provides.to-users.homeManager =
+    homeManager =
       {
         config,
         lib,

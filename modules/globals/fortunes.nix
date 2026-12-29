@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager =
+  den.default.homeManager =
     {
       lib,
       pkgs,

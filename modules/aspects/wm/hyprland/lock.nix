@@ -1,5 +1,5 @@
 { self, ... }: {
-  den.aspects.hyprland.provides.to-users.homeManager = {
+  den.aspects.hyprland.homeManager = {
     services.hypridle = {
       enable = true;
       settings = {

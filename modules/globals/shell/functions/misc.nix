@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.default.provides.to-users.homeManager.programs =
+  den.default.homeManager.programs =
     let
       s = ''sudo "$@"'';
       f = ''find . -name "*$1*" 2>/dev/null'';

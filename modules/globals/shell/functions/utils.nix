@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.default.provides.to-users.homeManager.programs =
+  den.default.homeManager.programs =
     let
       commandexist = "command -v $1 &>/dev/null";
       random-opts = /* sh */ ''

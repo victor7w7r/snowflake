@@ -24,7 +24,7 @@
       };
     };
 
-    provides.to-users.homeManager = { pkgs, self', ... }: {
+    homeManager = { pkgs, self', ... }: {
       services.ludusavi.enable = true;
       programs.mangohud.enable = true;
       home.packages =

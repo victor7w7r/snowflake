@@ -24,7 +24,7 @@
         };
       };
 
-    provides.to-users.homeManager =
+    homeManager =
       {
         lib,
         isMain,

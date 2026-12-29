@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.default.provides.to-users.homeManager.programs =
+  den.default.homeManager.programs =
     /* sh */ ''
       bofh_quotes=(
         "clock speed"

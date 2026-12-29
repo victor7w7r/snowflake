@@ -42,7 +42,7 @@
         })
       ];
 
-      provides.to-users.homeManager = { config, pkgs, ... }: {
+      homeManager = { config, pkgs, ... }: {
         home = {
           packages = with pkgs; [ home-manager ];
         }

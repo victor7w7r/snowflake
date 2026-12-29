@@ -1,5 +1,5 @@
 {
-  den.aspects.plasma.powerdevil.provides.to-users.homeManager = { isMain, ... }: {
+  den.aspects.plasma.powerdevil.homeManager = { isMain, ... }: {
     programs.plasma.powerdevil = {
       general.pausePlayersOnSuspend = true;
       batteryLevels = {

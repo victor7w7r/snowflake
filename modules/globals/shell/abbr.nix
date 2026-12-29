@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager.programs.zsh.zsh-abbr = {
+  den.default.homeManager.programs.zsh.zsh-abbr = {
     enable = true;
     abbreviations = {
       c = "clear";

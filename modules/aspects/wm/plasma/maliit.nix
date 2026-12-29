@@ -10,7 +10,7 @@
       ];
     };
 
-    provides.to-users.homeManager = { lib, pkgs, ... }: {
+    homeManager = { lib, pkgs, ... }: {
       programs.plasma.configFile.kwinrc.Wayland = {
         InputMethod = "${pkgs.maliit-keyboard}/share/applications/com.github.maliit.keyboard.desktop";
         VirtualKeyboardEnabled = true;

@@ -1,7 +1,7 @@
 {
   flake-file.inputs.gestures.url = "github:ferstar/gestures";
 
-  den.aspects.main.gestures.provides.to-users.homeManager = { pkgs, self', ... }: {
+  den.aspects.main.gestures.homeManager = { pkgs, self', ... }: {
     home.packages = [
       # inputs.gestures.packages."x86_64-linux".gestures
       self'.packages.tablet-map

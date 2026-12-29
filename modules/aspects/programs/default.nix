@@ -25,7 +25,7 @@
       };
     };
 
-    provides.to-users.homeManager =
+    homeManager =
       {
         isPhone,
         isX86,

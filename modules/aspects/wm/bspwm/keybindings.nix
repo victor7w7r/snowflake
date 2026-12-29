@@ -1,5 +1,5 @@
 {
-  den.aspects.bspwm.provides.to-users.homeManager = { pkgs, ... }: {
+  den.aspects.bspwm.homeManager = { pkgs, ... }: {
     services.sxhkd = {
       enable = true;
       keybindings = {

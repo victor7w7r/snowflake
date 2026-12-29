@@ -73,7 +73,6 @@
           ];
 
         programs = {
-          atool.enable = true;
           bash.blesh.enable = true;
           less.enable = true;
           nano.enable = false;
@@ -86,9 +85,10 @@
         };
       };
 
-    provides.to-users.homeManager = { lib, ... }: {
+    homeManager = { lib, ... }: {
       services.pueue.enable = true;
       programs = {
+        atool.enable = true;
         bottom.enable = true;
         command-not-found.enable = lib.mkDefault false;
         fd.enable = true;

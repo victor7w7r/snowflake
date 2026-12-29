@@ -1,7 +1,8 @@
 {
   den,
-  lib,
   inputs,
+  kernelFor,
+  lib,
   network,
   sdcard,
   tarball,

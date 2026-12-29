@@ -7,7 +7,7 @@
       environment.persistence."/nix/persist".users."${user.name}".directories = [ ".local/share/zed" ];
     };
 
-    provides.to-users.homeManager = { lib, pkgs, ... }: {
+    homeManager = { lib, pkgs, ... }: {
       imports = [ inputs.nix-zed-extensions.homeManagerModules.default ];
 
       programs.zed-editor = {

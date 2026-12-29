@@ -40,7 +40,7 @@
 
       nixos.networking.hostName = "v7w7r-rc71l";
 
-      provides.to-users.homeManager = { config, ... }: {
+      homeManager = { config, ... }: {
         programs.looking-glass-client.enable = true;
         home.file."games".source = config.lib.file.mkOutOfStoreSymlink "/run/media/games";
       };

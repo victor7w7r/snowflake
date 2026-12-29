@@ -1,5 +1,5 @@
 {
-  den.aspects.programs.kitty.provides.to-users.homeManager =
+  den.aspects.programs.kitty.homeManager =
     {
       lib,
       isServer,

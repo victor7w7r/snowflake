@@ -1,5 +1,5 @@
 { hypr-colors, ... }: {
-  den.aspects.hyprland.provides.to-users.homeManager = { pkgs, ... }: {
+  den.aspects.hyprland.homeManager = { pkgs, ... }: {
     services.swayosd = {
       enable = true;
       stylePath =

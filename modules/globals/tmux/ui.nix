@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.default.provides.to-users.homeManager.programs.tmux.extraConfig = lib.mkOrder 300 ''
+  den.default.homeManager.programs.tmux.extraConfig = lib.mkOrder 300 ''
     set -g visual-bell off
     set -g visual-activity on
     set -g visual-silence on

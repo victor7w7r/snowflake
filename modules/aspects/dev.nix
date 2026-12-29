@@ -73,7 +73,7 @@
         ];
       };
 
-    provides.to-users.homeManager.programs = {
+    homeManager.programs = {
       jq.enable = true;
       lazysql.enable = true;
       mise = {

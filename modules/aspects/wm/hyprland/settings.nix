@@ -1,5 +1,5 @@
 { hypr-colors, ... }: {
-  den.aspects.hyprland.provides.to-users.homeManager = { lib, ... }: {
+  den.aspects.hyprland.homeManager = { lib, ... }: {
     wayland.windowManager.hyprland.settings = {
       env = [
         {

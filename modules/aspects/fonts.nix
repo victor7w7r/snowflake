@@ -58,6 +58,6 @@
       };
     };
 
-    provides.to-users.homePackages.fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font" ];
+    homePackages.fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font" ];
   };
 }

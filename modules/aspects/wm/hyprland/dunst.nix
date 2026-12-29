@@ -1,5 +1,5 @@
 {
-  den.aspects.hyprland.provides.to-users.homeManager = { pkgs, ... }: {
+  den.aspects.hyprland.homeManager = { pkgs, ... }: {
     services.dunst = {
       enable = true;
       iconTheme = {

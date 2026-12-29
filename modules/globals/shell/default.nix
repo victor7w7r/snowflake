@@ -5,7 +5,7 @@
     os.programs.zsh.enable = true;
     nixos.environment.pathsToLink = [ "/share/zsh" ];
 
-    provides.to-users.homeManager.programs = {
+    homeManager.programs = {
       intelli-shell = {
         enableZshIntegration = true;
         enable = true;

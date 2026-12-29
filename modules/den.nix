@@ -25,6 +25,5 @@
     den.batteries.self'
     <den/define-user>
     <den/primary-user>
-    <den/mutual-provider>
   ];
 }

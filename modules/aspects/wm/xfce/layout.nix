@@ -1,5 +1,5 @@
 {
-  den.aspects.xfce.provides.to-users.homeManager = {
+  den.aspects.xfce.homeManager = {
     qt.enable = false;
     xfconf.settings = {
       xsettings = {

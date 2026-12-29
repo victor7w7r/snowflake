@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager = { lib, ... }: {
+  den.default.homeManager = { lib, ... }: {
     programs =
       {
         nix-clean = "sudo nix-env -p /nix/var/nix/profiles/system --delete-generations +1 && nix-collect-garbage -d";

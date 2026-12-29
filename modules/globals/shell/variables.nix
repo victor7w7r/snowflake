@@ -1,5 +1,5 @@
 {
-  den.default.provides.to-users.homeManager = { config, ... }: {
+  den.default.homeManager = { config, ... }: {
     programs =
       {
         EDITOR = "nvim";

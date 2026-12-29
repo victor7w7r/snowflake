@@ -43,7 +43,7 @@
         };
       };
 
-    provides.to-users.homeManager =
+    homeManager =
       { lib, isPhone, ... }:
       lib.optionalAttrs isPhone {
         xdg.configFile."plasmamobilerc".text = lib.generators.toINI { mkKeyValue = lib.generators.mkKeyValueDefault { } "="; } {

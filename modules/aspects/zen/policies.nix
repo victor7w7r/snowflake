@@ -1,5 +1,5 @@
 {
-  den.aspects.zen.policies.provides.to-users.homeManager.programs.zen-browser.profiles.default.policies = {
+  den.aspects.zen.policies.homeManager.programs.zen-browser.profiles.default.policies = {
     AllowFileSelectionDialogs = true;
     AppAutoUpdate = false;
     AutofillAddressEnabled = false;

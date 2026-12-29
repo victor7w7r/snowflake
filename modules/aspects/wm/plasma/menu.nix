@@ -1,5 +1,5 @@
 {
-  den.aspects.plasma.menu.provides.to-users.homeManager =
+  den.aspects.plasma.menu.homeManager =
     { lib, isPhone, ... }:
     lib.optionalAttrs (!isPhone) {
       home.activation.kmenuedit-menu = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

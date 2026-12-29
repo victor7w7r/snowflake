@@ -83,6 +83,10 @@
       url = "github:abloch/bollywood";
       flake = false;
     };
+    breezy-desktop = {
+      url = "github:wheaney/breezy-desktop";
+      flake = false;
+    };
     btrfs-du = {
       url = "github:nachoparker/btrfs-du";
       flake = false;
@@ -547,6 +551,10 @@
       url = "github:frostyarchtide/sandscreen";
       flake = false;
     };
+    scrcpy-wrapper = {
+      url = "github:Bluemangoo/scrcpy-wrapper";
+      flake = false;
+    };
     sdm845-alsa = {
       url = "gitlab:sdm845-mainline/alsa-ucm-conf/aaa7889f7a6de640b4d78300e118457335ad16c0";
       flake = false;
@@ -638,6 +646,10 @@
     };
     treefetch = {
       url = "github:angelofallars/treefetch";
+      flake = false;
+    };
+    tuime = {
+      url = "github:nthnd/tuime";
       flake = false;
     };
     uwe5622 = {

@@ -17,7 +17,7 @@ let
   );
 in
 {
-  den.aspects.hyprland.provides.to-users.homeManager.programs.wlogout = {
+  den.aspects.hyprland.homeManager.programs.wlogout = {
     enable = true;
     layout = [
       {

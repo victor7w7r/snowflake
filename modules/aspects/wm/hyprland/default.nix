@@ -17,7 +17,7 @@
       };
     };
 
-    provides.to-users.homeManager = { lib, pkgs, ... }: {
+    homeManager = { lib, pkgs, ... }: {
       imports = with inputs; [ hyprdvd.homeManagerModules.default ];
 
       services = {

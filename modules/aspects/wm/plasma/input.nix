@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.aspects.plasma.input.provides.to-users.homeManager = { isPhone, ... }: {
+  den.aspects.plasma.input.homeManager = { isPhone, ... }: {
     programs.plasma = {
       input = {
         keyboard = {

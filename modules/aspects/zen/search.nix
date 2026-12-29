@@ -1,5 +1,5 @@
 {
-  den.aspects.zen.search.provides.to-users.homeManager = { pkgs, ... }: {
+  den.aspects.zen.search.homeManager = { pkgs, ... }: {
     programs.zen-browser.profiles.default.search = {
       force = true;
       default = "google";

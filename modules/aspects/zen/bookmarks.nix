@@ -1,5 +1,5 @@
 {
-  den.aspects.zen.bookmarks.provides.to-users.homeManager.programs.zen-browser.profiles.default.bookmarks = {
+  den.aspects.zen.bookmarks.homeManager.programs.zen-browser.profiles.default.bookmarks = {
     force = true;
     settings = [
       {

@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.default.provides.to-users.homeManager.programs =
+  den.default.homeManager.programs =
     let
       bqq = ''if [ $# -eq 0 ]; then bun dev; else bun "$@"; fi'';
       bp = ''bun dev --port "$@"'';

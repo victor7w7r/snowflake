@@ -1,5 +1,5 @@
 {
-  den.aspects.dolphin.provides.to-users.homeManager.xdg.configFile."dolphinrc".text = ''
+  den.aspects.dolphin.homeManager.xdg.configFile."dolphinrc".text = ''
     [ContentDisplay]
     UsePermissionsFormat=NumericFormat
 

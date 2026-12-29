@@ -20,7 +20,7 @@
           ];
       };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    homeManager = { pkgs, ... }: {
       home.packages = with pkgs; [ lazygit ];
       programs = {
         git = {

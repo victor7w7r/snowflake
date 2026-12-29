@@ -1,5 +1,5 @@
 {
-  den.aspects.plasma.desktop.provides.to-users.homeManager = { lib, isPhone, ... }: {
+  den.aspects.plasma.desktop.homeManager = { lib, isPhone, ... }: {
     programs.plasma = {
       desktop.widgets = lib.optionals (!isPhone) [
         {

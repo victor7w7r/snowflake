@@ -41,7 +41,7 @@
       };
     };
 
-    provides.to-users.homeManager =
+    homeManager =
       {
         config,
         pkgs,

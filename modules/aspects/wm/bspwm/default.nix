@@ -25,7 +25,7 @@
       security.pam.services.gdm.enableGnomeKeyring = true;
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    homeManager = { pkgs, ... }: {
       qt.enable = false;
 
       services.picom = {

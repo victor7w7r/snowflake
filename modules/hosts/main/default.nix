@@ -70,7 +70,7 @@
         };
       };
 
-      provides.to-users.homeManager = { config, ... }: { home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage"; };
+      homeManager = { config, ... }: { home.file."storage".source = config.lib.file.mkOutOfStoreSymlink "/nix/persist/storage"; };
     };
   };
 }

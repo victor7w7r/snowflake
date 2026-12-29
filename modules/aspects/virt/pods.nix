@@ -36,7 +36,7 @@
       };
     };
 
-    provides.to-users.homeManager = { pkgs, ... }: {
+    homeManager = { pkgs, ... }: {
       programs.distrobox.enable = true;
       home.packages = [ pkgs.distroshelf ];
     };

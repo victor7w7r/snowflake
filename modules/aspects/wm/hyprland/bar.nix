@@ -1,5 +1,5 @@
 {
-  den.aspects.hyprland.provides.to-users.homeManager =
+  den.aspects.hyprland.homeManager =
     {
       isHandheld,
       lib,

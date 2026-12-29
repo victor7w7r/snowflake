@@ -1,5 +1,5 @@
 { lib, ... }: {
-  den.default.provides.to-users.homeManager.programs.tmux.extraConfig = lib.mkOrder 100 ''
+  den.default.homeManager.programs.tmux.extraConfig = lib.mkOrder 100 ''
     unbind r
     unbind '"'
     unbind %

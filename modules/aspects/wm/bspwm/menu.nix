@@ -1,5 +1,5 @@
 {
-  den.aspects.hyprland.provides.to-users.homeManager = { pkgs, self', ... }: {
+  den.aspects.hyprland.homeManager = { pkgs, self', ... }: {
     home.packages = with pkgs; [
       rofi-file-browser
       rofi-power-menu
