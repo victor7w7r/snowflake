@@ -90,7 +90,7 @@
         dux = "dust -x -d 1";
         dud = "dust -D -d 1";
         duf = "dust -d 1";
-        grep = "rg -H --color=auto";
+        grep = "grep -H --color=auto";
         py = "python3";
         sx = "startx";
 

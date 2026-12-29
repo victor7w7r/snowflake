@@ -1,5 +1,6 @@
 {
-  den.aspects.handheld.services.nixos = { lib, ... }: {
+  den.aspects.handheld.services.nixos = { pkgs, lib, ... }: {
+    systemd.services.inputplumber.path = [ pkgs.acl ];
     services = {
       asusd.enable = true;
       btrfs.autoScrub = {

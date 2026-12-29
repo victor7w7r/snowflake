@@ -23,10 +23,12 @@
         kernelModules = [
           "amdgpu"
           "cryptd"
-          "dm_mod"
           "dm_crypt"
+          "dm_mod"
           "encrypted_keys"
+          "iio-trig-hrtimer"
           "usbhid"
+          "xpad"
         ];
 
         luks.devices = {
