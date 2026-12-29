@@ -18,10 +18,7 @@
         ];
       };
 
-      programs = {
-        rog-control-center.enable = true;
-        mangohud.enable = true;
-      };
+      programs.rog-control-center.enable = true;
 
       hardware = {
         cpu.amd.updateMicrocode = true;
@@ -31,5 +28,7 @@
         };
       };
     };
+
+    homeManager.programs.mangohud.enable = true;
   };
 }

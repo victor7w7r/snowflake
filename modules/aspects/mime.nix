@@ -1,5 +1,5 @@
 {
-  den.aspects.mime.homePackages.xdg = {
+  den.aspects.mime.homeManager.xdg = {
     mimeApps = {
       enable = true;
       defaultApplications = {
