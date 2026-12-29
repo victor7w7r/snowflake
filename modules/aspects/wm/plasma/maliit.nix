@@ -4,7 +4,6 @@
       programs.dconf.enable = true;
 
       environment = {
-        sessionVariables.QT_QUICK_CONTROLS_STYLE = "org.kde.desktop";
         systemPackages = with pkgs; [
           dconf-editor
           maliit-framework
