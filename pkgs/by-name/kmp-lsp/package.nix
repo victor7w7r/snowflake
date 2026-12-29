@@ -18,13 +18,14 @@ let
       "sha256-ylaiv5ynLeuUc2QMNdPSrF3coxTtxXPnt9KFDcmSuKQ="
     else
       "sha256-/BjozCMpnvE7CJG/9biFXcLmZipv+Q8O7MgkZ/rzWQs=";
+  jemallocPrefixed = pkgs.jemalloc.overrideAttrs (old: {
+    configureFlags = (old.configureFlags or [ ]) ++ [ "--with-jemalloc-prefix=_rjem_" ];
+  });
+  jemallocLib = "${jemallocPrefixed}/lib/libjemalloc${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
+
   sidecar = pkgs.fetchurl {
     url = "https://github.com/Hessesian/kmp-lsp/releases/download/v0.27.0/kmp-jar-indexer-${sidecarPlatform}.gz";
     hash = sidecarHash;
-    jemallocPrefixed = pkgs.jemalloc.overrideAttrs (old: {
-      configureFlags = (old.configureFlags or [ ]) ++ [ "--with-jemalloc-prefix=_rjem_" ];
-    });
-    jemallocLib = "${jemallocPrefixed}/lib/libjemalloc${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
   };
 in
 rustBuild {
