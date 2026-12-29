@@ -3,7 +3,11 @@
     nixos = { pkgs, ... }: {
       environment = {
         systemPackages = with pkgs; [ kdePackages.plasma-keyboard ];
-        etc."xdg/kwinrc".Wayland."InputMethod[$e]" = "${pkgs.kdePackages.plasma-keyboard}/share/applications/org.kde.plasma.keyboard.desktop";
+        etc."xdg/kwinrc".source = (pkgs.formats.ini { }).generate "kwinrc" {
+          Wayland."InputMethod[$e]" = "${pkgs.kdePackages.plasma-keyboard}/share/applications/org.kde.plasma.keyboard.desktop";
+          Wayland.VirtualKeyboardEnabled = "true";
+          "org.kde.kdecoration2".NoPlugin = "true";
+        };
       };
     };
 
