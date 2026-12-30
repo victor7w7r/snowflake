@@ -1,5 +1,5 @@
 {
-  den.aspects.main-mac.packages.darwin = { pkgs, ... }: {
+  den.aspects.main-mac.default-packages.darwin = { pkgs, ... }: {
     programs.mas = {
       enable = true;
       cleanup = true;

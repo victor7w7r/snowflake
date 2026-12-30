@@ -1,7 +1,7 @@
 { hypr-colors, self, ... }:
 let
   c = hypr-colors.hex;
-  assets = "${self}/modules/aspects/dm/hyprland/assets";
+  assets = "${self}/modules/aspects/wm/hyprland/assets";
   names = [
     "lock"
     "logout"
@@ -70,7 +70,7 @@ in
 
       button {
         color: ${c "text"};
-        background-color: ${c "mauve"};
+        background-color: #5749bd;
         outline-style: none;
         border: none;
         outline-style: none;
@@ -81,7 +81,6 @@ in
         background-position: center;
         background-size: 20%;
         margin: 54px 0;
-        transition: all 0.3s cubic-bezier(.55, 0.0, .28, 1.682);
       }
 
       button:focus {

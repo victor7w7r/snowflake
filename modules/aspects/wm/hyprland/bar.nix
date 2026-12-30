@@ -10,7 +10,7 @@
     {
       home.packages = with self'.packages; [
         waybar-dunst
-        pkgs.waybar-lyric # waybar-cava enable
+        pkgs.waybar-lyric
         waybar-media
       ];
 
@@ -19,13 +19,12 @@
         settings.mainBar = {
           position = "top";
           layer = "top";
-          height = 8;
+          height = 6;
           margin = "0 0 0 0";
 
           modules-left = [
             "custom/logo"
             "custom/app"
-            "group/elements"
             "group/media"
             "custom/cava"
           ];
@@ -39,49 +38,16 @@
           ];
 
           "custom/logo" = {
-            "format" = "";
-            "on-click" = "";
-            "tooltip" = false;
+            format = "";
+            on-click = "wlogout-menu";
+            tooltip = false;
           };
 
           "custom/app" = {
             format = "{}";
             interval = 1;
+            on-click = "wofi --show drun";
             exec = "hyprctl activewindow -j | jq -r '.. | .class? | select(.)' | tail -n1";
-          };
-
-          "group/elements" = {
-            orientation = "horizontal";
-            modules = [
-              "hyprland/language"
-              "pulseaudio"
-            ];
-          };
-
-          "hyprland/language" = {
-            format = "  {}";
-            format-en = "US";
-            format-es = "ES";
-            on-click = "hyprctl switchxkblayout all next";
-          };
-
-          pulseaudio = {
-            format = "{icon}  {volume}%";
-            format-bluetooth = "{icon} 󰂯  {volume}%  {format_source}";
-            format-bluetooth-muted = "󰝟 󰂯  {format_source}";
-            format-muted = "󰝟";
-            format-source = "{volume}% 󰍬";
-            format-source-muted = "󰍭";
-            format-icons = {
-              headphone = "󰋋";
-              default = [
-                "󰕿"
-                "󰖀"
-                "󰕾"
-              ];
-            };
-            scroll-step = 1;
-            on-click = "pavucontrol";
           };
 
           "custom/cava" = {
@@ -104,7 +70,6 @@
             ''}";
             format = "{}";
             tooltip = false;
-            on-click = "pkill waybar & waybar";
             layer = "below";
             output = "all";
           };
@@ -145,8 +110,8 @@
           };
 
           "hyprland/workspaces" = {
-            format = "{id}";
-            persistent-workspaces."*" = 4;
+            all-outputs = false;
+            persistent-workspaces = { };
           };
 
           "group/stats" = {
@@ -156,6 +121,8 @@
               "cpu"
               "memory"
               "temperature"
+              "pulseaudio"
+              "hyprland/language"
             ]
             ++ lib.optional isHandheld "battery";
           };
@@ -186,7 +153,7 @@
             format-ethernet = "<span size='large'></span>";
             format-linked = " (No IP)";
             format-disconnected = "";
-            on-click = "nm-connection-editor";
+            on-click = "pkill -x nm-connection-editor || nm-connection-editor";
             interval = 1;
             tooltip = true;
             tooltip-format = "{ifname}";
@@ -215,6 +182,33 @@
               "󰂂"
               "󰁹"
             ];
+          };
+
+          "hyprland/language" = {
+            format = "  {}";
+            format-en = "US";
+            format-es = "ES";
+            on-click = "hyprctl switchxkblayout all next";
+          };
+
+          pulseaudio = {
+            format = "{icon}  {volume}%";
+            format-bluetooth = "{icon} 󰂯  {volume}%  {format_source}";
+            format-bluetooth-muted = "󰝟 󰂯  {format_source}";
+            format-muted = "󰝟";
+            format-source = "{volume}% 󰍬";
+            format-source-muted = "󰍭";
+            format-icons = {
+              headphone = "󰋋";
+              default = [
+                "󰕿"
+                "󰖀"
+                "󰕾"
+              ];
+            };
+            scroll-step = 1;
+            on-click = "pkill -x pavucontrol || pavucontrol";
+            on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           };
 
           tray = {
@@ -361,6 +355,7 @@
           #network,
           #temperature,
           #battery,
+          #language,
           #pulseaudio {
             background: transparent;
             margin: 0;
@@ -388,7 +383,7 @@
           }
 
           #pulseaudio {
-            margin-left: 8px;
+            margin-left: 1px;
             color: @pink;
           }
 

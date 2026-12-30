@@ -34,18 +34,18 @@
       wayland.windowManager.hyprland.settings = {
         mainMod._var = mod;
         bind = [
-          (bind "${mod} + E" (exec "thunar"))
-          (bind "${mod} + W" (exec "librewolf"))
+          (bind "${mod} + E" (exec "dolphin"))
+          (bind "${mod} + W" (exec "zen-beta"))
           (bind "${mod} + Y" (exec "rio -e yazi"))
           (bind "${mod} + T" (exec "rio"))
           (bind "${mod} + R" (exec "wofi --show drun"))
           (bind "${mod} + SHIFT + L" (exec "wlogout-menu"))
+          (bind "${mod} + SPACE" (exec "hyprctl switchxkblayout all next"))
 
           (bind "${mod} + Q" "hl.dsp.window.close()")
           (bind "${mod} + SHIFT + Q" "hl.dsp.window.kill()")
           (bind "${mod} + V" ''hl.dsp.window.float({ action = "toggle" })'')
           (bind "${mod} + P" "hl.dsp.window.pseudo()")
-          (bind "${mod} + S" ''hl.dsp.layout("togglesplit")'')
           (bind "${mod} + F" ''hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })'')
 
           (bind "${mod} + SHIFT + C" (exec "hyprpicker | wl-copy"))
@@ -57,10 +57,10 @@
           (bind "${mod} + K" ''hl.dsp.focus({ direction = "up" })'')
           (bind "${mod} + J" ''hl.dsp.focus({ direction = "down" })'')
 
-          (bind "${mod} + Right" ''hl.dsp.window.resize({ x = 30, y = 0, relative = "true" })'')
-          (bind "${mod} + Left" ''hl.dsp.window.resize({ x = -30, y = 0, relative = "true" })'')
-          (bind "${mod} + Up" ''hl.dsp.window.resize({ x = 0, y = -30, relative = "true" })'')
-          (bind "${mod} + Down" ''hl.dsp.window.resize({ x = 0, y = 30, relative = "true" })'')
+          (bind "${mod} + Right" "hl.dsp.window.resize({ x = 30, y = 0, relative = true })")
+          (bind "s${mod} + Left" "hl.dsp.window.resize({ x = -30, y = 0, relative = true })")
+          (bind "${mod} + Up" "hl.dsp.window.resize({ x = 0, y = -30, relative = true })")
+          (bind "${mod} + Down" "hl.dsp.window.resize({ x = 0, y = 30, relative = true })")
 
           (bind "${mod} + CTRL + H" ''hl.dsp.window.move({ direction = "left" })'')
           (bind "${mod} + CTRL + J" ''hl.dsp.window.move({ direction = "down" })'')
@@ -70,7 +70,9 @@
           (bind "${mod} + mouse_down" ''hl.dsp.focus({ workspace = "e+1" })'')
           (bind "${mod} + mouse_up" ''hl.dsp.focus({ workspace = "e-1" })'')
           (bind "${mod} + Tab" ''hl.dsp.focus({ workspace = "e+1" })'')
+          (bind "ALT + Tab" ''hl.dsp.focus({ workspace = "e+1" })'')
           (bind "${mod} + SHIFT + Tab" ''hl.dsp.focus({ workspace = "e-1" })'')
+          (bind "ALT + SHIFT + Tab" ''hl.dsp.focus({ workspace = "e-1" })'')
 
           (bindOpts "${mod} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
           (bindOpts "${mod} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })

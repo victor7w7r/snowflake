@@ -17,6 +17,8 @@
         hyprutils
         hyprshot
         hyprviz
+        pavucontrol
+        hicolor-icon-theme
         slurp
         wl-freeze
         wayscriber
