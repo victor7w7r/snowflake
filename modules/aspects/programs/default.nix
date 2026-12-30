@@ -11,6 +11,7 @@
       environment.persistence."/nix/persist".users."${user.name}".directories = [
         ".config/legcord"
         ".config/siyuan"
+        ".config/rustyard"
         ".config/SiYuan-Electron"
         ".config/vlc"
         ".local/share/com.vixalien.sticky"
