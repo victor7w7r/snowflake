@@ -107,7 +107,7 @@
             enable = true;
             mdadmConf = "MAILADDR root";
           };
-          supportedFilesystems = lib.mkAfter [ "zfs" ];
+          supportedFilesystems = [ "zfs" ];
           postBootCommands = ''
             for o in $(</proc/cmdline); do
               case "$o" in

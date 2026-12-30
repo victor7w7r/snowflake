@@ -1,5 +1,5 @@
 {
-  den.aspects.server.boot.nixos = { config, lib, ... }: {
+  den.aspects.server.boot.nixos = { config, ... }: {
     boot = {
       kernelParams = [
         "pcie_aspm=off"
@@ -29,7 +29,7 @@
         '';
       };
       initrd = {
-        supportedFilesystems = lib.mkAfter [ "xfs" ];
+        supportedFilesystems = [ "xfs" ];
         kernelModules = [
           "aesni_intel"
           "ahci"

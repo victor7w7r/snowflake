@@ -75,7 +75,7 @@
                 };
               };
             };
-            default = lib.mkAfter [
+            default = [
               #"avante"
               "copilot"
             ];

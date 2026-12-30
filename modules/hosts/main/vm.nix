@@ -28,7 +28,6 @@
     nixos =
       {
         config,
-        lib,
         pkgs,
         inputs',
         ...
@@ -48,7 +47,7 @@
         };
 
         services.udev.extraRules = ''SUBSYSTEM=="kvmfr", KERNEL=="kvmfr0", OWNER="qemu-libvirtd", GROUP="kvm", MODE="0660"'';
-        systemd.tmpfiles.rules = lib.mkAfter [
+        systemd.tmpfiles.rules = [
           "d /var/lib/libvirt/roms 0755 libvirt-qemu kvm -"
           "d /var/lib/libvirt/images 0755 libvirt-qemu kvm -"
         ];

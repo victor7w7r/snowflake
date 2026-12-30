@@ -2,7 +2,6 @@
   den.aspects.ios = {
     nixos =
       {
-        lib,
         pkgs,
         user,
         self',
@@ -28,7 +27,7 @@
             self'.packages.x86sim
           ];
 
-          persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
+          persistence."/nix/persist".users."${user.name}".directories = [
             ".cache/omarchy-apple-dev"
             ".cache/org.swift.swiftpm"
             ".cache/x86sim"

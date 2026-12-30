@@ -26,7 +26,7 @@
       }:
       {
         environment = lib.optionalAttrs isPersistent {
-          persistence."/nix/persist".directories = lib.mkAfter [
+          persistence."/nix/persist".directories = [
             "/etc/NetworkManager"
             "/var/lib/NetworkManager"
           ];

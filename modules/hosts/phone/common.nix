@@ -54,7 +54,7 @@
           pathsToLink = [ "/share/qcom" ];
           variables.GST_PLUGIN_FEATURE_RANK = "v4l2vp8dec:SECONDARY,v4l2vp8enc:NONE,v4l2vp9dec:SECONDARY,v4l2h264dec:SECONDARY,v4l2h264enc:NONE,v4l2h265dec:SECONDARY,v4l2h265enc:NONE,v4l2mpeg2dec:SECONDARY";
           persistence."/nix/persist" = {
-            directories = lib.mkAfter [
+            directories = [
               "/var/lib/ModemManager"
               "/var/lib/tqftpserv"
             ];
@@ -87,7 +87,7 @@
         hardware = {
           deviceTree.enable = true;
           sensor.iio.enable = true;
-          firmware = lib.mkAfter [ self'.packages.oneplus-firmware ];
+          firmware = [ self'.packages.oneplus-firmware ];
         };
 
         systemd.services."sshd-inhibit-sleep@" = {

@@ -1,4 +1,4 @@
-{ kernel, lib, ... }: {
+{ kernel, ... }: {
   kernel.lib = {
     cross-calc =
       pkgs: arch: system:
@@ -14,7 +14,7 @@
       (kernel.lib.cross-calc pkgs arch system)
       |> (recPkgs: kernel.hosts."${host}" recPkgs host arch system)
       |> (src: {
-        packages = lib.mkAfter {
+        packages = {
           "${host}-config" = src."${host}-config";
           "${host}-allconfig" = src."${host}-allconfig";
           "${host}-kernel" = src."${host}-kernel";

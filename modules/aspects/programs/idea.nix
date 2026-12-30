@@ -1,9 +1,9 @@
 {
   den.aspects.programs.idea = { user, ... }: {
-    nixos = { lib, self', ... }: {
+    nixos = { self', ... }: {
       environment = {
         systemPackages = [ self'.packages.openidea ];
-        persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
+        persistence."/nix/persist".users."${user.name}".directories = [
           ".cache/copilot"
           ".config/ai.l0ng.openidea"
           ".local/share/ai.l0ng.openidea"

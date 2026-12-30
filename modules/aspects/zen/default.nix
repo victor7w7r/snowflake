@@ -18,7 +18,7 @@
           #home-manager.users.root.programs.zen-browser.enable = lib.mkForce false;
         }
         (lib.optionalAttrs isPersistent {
-          environment.persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
+          environment.persistence."/nix/persist".users."${user.name}".directories = [
             ".cache/zen"
             ".config/zen"
           ];
