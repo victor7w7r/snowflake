@@ -1,6 +1,5 @@
 {
   den.aspects.dev = { user, ... }: {
-
     os = { pkgs, ... }: {
       environment.systemPackages = with pkgs; [
         atac

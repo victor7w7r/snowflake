@@ -26,7 +26,7 @@
         pentest._
 
         programs.rio
-        programs.zed
+        programs.idea
 
         role-base
 

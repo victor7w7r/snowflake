@@ -38,6 +38,7 @@
         fonts
         graphics
         hyprland
+        ios
         kmscon
         mime
         ly

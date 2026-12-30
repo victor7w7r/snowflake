@@ -18,11 +18,8 @@
           let
             tmux-init = /* sh */ ''
               [[ $- != *i* ]] && return
-              if [[ -z "$TMUX" \
-                  && -z "$SSH_TTY" \
-                  && "$TERM_PROGRAM" != "zed" \
-                  && "$TERMINAL_EMULATOR" != "JetBrains-JediTerm" ]]; then
-                  exec tmux new-session
+              if [[ -z "$TMUX" && -z "$SSH_TTY" && "$TERM_PROGRAM" != "OpenIDEA" ]]; then
+                exec tmux new-session
               fi
             '';
             paths = ''
@@ -34,9 +31,8 @@
             ''
             + (lib.optionalString (!pkgs.stdenv.hostPlatform.isLinux) "");
             exports = /* sh */ ''
-              if [[ "$TERM_PROGRAM" == "zed" ]]; then
-                export EDITOR="zed"
-                export VISUAL="zed --wait"
+              if [[ "$TERM_PROGRAM" == "OpenIDEA" ]]; then
+                export EDITOR="OpenIDEA"
               fi
             '';
             greetings =
@@ -145,7 +141,7 @@
                   if [[ $- == *i* ]] && \
                     [[ -z "$TMUX" ]] && \
                     command -v tmux >/dev/null 2>&1 && \
-                    [[ "$TERM_PROGRAM" != "zed" ]] && \
+                    [[ "$TERM_PROGRAM" != "OpenIDEA" ]] && \
                     [[ -z "$SSH_TTY" ]]; then
                     tmux set-environment -g LAST_EXIT "$last_exit"
                     tmux set-environment -g LAST_CMD_TS "$(date +%s%N)"

@@ -51,7 +51,6 @@
             "discord"
             "dockdoor"
             "go2shell"
-            "intellij-idea"
             "jdownloader"
             "jordanbaird-ice"
             "loop"
@@ -78,8 +77,8 @@
             "vectorcraft"
             "vlc"
             "wordcraft"
-            "zed"
             "zen"
+            "l0ng-ai/tap/openidea"
           ];
 
         brews = [
