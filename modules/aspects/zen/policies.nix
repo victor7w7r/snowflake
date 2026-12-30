@@ -80,7 +80,7 @@
     Preferences."browser.tabs.warnOnClose".Value = false;
     PromptForDownloadLocation = false;
     RequestedLocales = [ "es-ES" ];
-    SearchSuggestEnabled = false;
+    SearchSuggestEnabled = true;
     ShowHomeButton = false;
     SanitizeOnShutdown = {
       Cache = true;

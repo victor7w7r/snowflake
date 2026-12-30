@@ -1,7 +1,31 @@
 {
   den.aspects.zen.mods.homeManager.programs.zen-browser.profiles.default = {
+    mods = [ ];
+    sine = {
+      enable = true;
+      mods = [
+        "context-menu-icons"
+        "quick-search-zen-browser"
+        "quick-tabs"
+        "search-engine-select"
+        "zen-auto-expand-sidebar"
+        "zen-command-palette"
+        "zen-drop-link"
+        "906c6915-5677-48ff-9bfc-096a02a72379" # Floating Status Bar
+        "ae7868dc-1fa1-469e-8b89-a5edf7ab1f24" # Load Bar
+        "599a1599-e6ab-4749-ab22-de533860de2c" # Pimp your PiP
+        "e51b85e6-cef5-45d4-9fff-6986637974e1" # smaller zen toast popup
+        "ad97bb70-0066-4e42-9b5f-173a5e42c6fc" # SuperPins
+        "4c2bec61-7f6c-4e5c-bdc6-c9ad1aba1827" # Vertical Split Tab Groups
+        "2317fd93-c3ed-4f37-b55a-304c1816819e" # Audio Indicator Enhanced
+        "f966100a-4fed-4df5-a082-f001c5bd654e" # Tidy Popup & Extension
+        "e9dae25b-2ddd-4245-8581-a6dcf6d35b82" # Zen Custom URL Bar
+      ];
+    };
+
     settings = {
       "sine.is-cosine" = true;
+      "sine.auto-updates" = true;
       "sine.engine.auto-update" = false;
 
       cmi-Auto-Hide-BookmarkBar = 0;
@@ -94,69 +118,6 @@
       "zen.mods.TabPreviewEnhanced.enabledBackgroundNative" = true;
       "zen.mods.TabPreviewEnhanced.enabledCustomBorderRadius" = true;
       "zen.mods.TabPreviewEnhanced.enabledMargins" = true;
-
-      nebula-active-tab-glow = 0;
-      nebula-bookmarks-autohide = 1;
-      nebula-default-sound-style = 2;
-      nebula-disable-container-styling = true;
-      nebula-disable-menu-animations = true;
-      nebula-essentials-gray-icons = false;
-      nebula-folder-styling = true;
-      nebula-glow-gradient = 0;
-      nebula-macos-style-buttons = false;
-      nebula-nogaps-mod = false;
-      nebula-pinned-tabs-bg = true;
-      nebula-remove-workspace-indicator = true;
-      nebula-tab-loading-animation = 4;
-      nebula-tab-switch-animation = 0;
-      nebula-tabs-no-shadow = false;
-      nebula-turn-off-zen-menu-icon = false;
-      nebula-urlbar-animation = 3;
-      nebula-workspace-style = 0;
-
-      var-nebula-border-radius = "123px";
-      var-nebula-color-glass-dark = "rgba(0, 0, 0, 1)";
-      var-nebula-color-glass-light = "rgba(255, 255, 255, 1)";
-      var-nebula-color-shadow-dark = "rgba(0, 0, 0, 0.85)";
-      var-nebula-color-shadow-light = "rgba(255, 255, 255, 0.855)";
-      var-nebula-essentials-width = "20px";
-      var-nebula-glass-blur = "320px";
-      var-nebula-glass-saturation = "240%";
-      var-nebula-tabs-default-dark = "rgba(0,0,0,0.8)";
-      var-nebula-tabs-default-light = "rgba(255,255,255,0.8)";
-      var-nebula-tabs-hover-dark = "rgba(0,0,0,0.85)";
-      var-nebula-tabs-hover-light = "rgba(255,255,255,0.85)";
-      var-nebula-tabs-minimum-dark = "rgba(0, 0, 0, 0.8)";
-      var-nebula-tabs-minimum-light = "rgba(255, 255, 255, 0.8)";
-      var-nebula-tabs-selected-dark = "rgba(0,0,0,0.85)";
-      var-nebula-tabs-selected-light = "rgba(255,255,255,0.85)";
-      var-nebula-ui-tint-dark = "rgba(0,0,0,0.8)";
-      var-nebula-ui-tint-light = "rgba(255,255,255,0.8)";
-      var-nebula-website-tint-dark = "rgba(0,0,0,0.8)";
-      var-nebula-website-tint-light = "rgba(255,255,255,0)";
-      var-nebula-workspace-grayscale = "100%";
-    };
-    mods = [ ];
-    sine = {
-      enable = true;
-      mods = [
-        "context-menu-icons"
-        "quick-search-zen-browser"
-        "quick-tabs"
-        "search-engine-select"
-        "zen-auto-expand-sidebar"
-        "zen-command-palette"
-        "zen-drop-link"
-        "906c6915-5677-48ff-9bfc-096a02a72379" # Floating Status Bar
-        "ae7868dc-1fa1-469e-8b89-a5edf7ab1f24" # Load Bar
-        "599a1599-e6ab-4749-ab22-de533860de2c" # Pimp your PiP
-        "e51b85e6-cef5-45d4-9fff-6986637974e1" # smaller zen toast popup
-        "ad97bb70-0066-4e42-9b5f-173a5e42c6fc" # SuperPins
-        "4c2bec61-7f6c-4e5c-bdc6-c9ad1aba1827" # Vertical Split Tab Groups
-        "2317fd93-c3ed-4f37-b55a-304c1816819e" # Audio Indicator Enhanced
-        "f966100a-4fed-4df5-a082-f001c5bd654e" # Tidy Popup & Extension
-        "e9dae25b-2ddd-4245-8581-a6dcf6d35b82" # Zen Custom URL Bar
-      ];
     };
   };
 }

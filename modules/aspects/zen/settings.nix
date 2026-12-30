@@ -142,7 +142,7 @@
       "browser.safebrowsing.provider.mozilla.updateURL" = "";
       "browser.safebrowsing.reportPhishURL" = "";
       "browser.search.region" = "EC";
-      "browser.search.suggest.enabled" = lock-false;
+      "browser.search.suggest.enabled" = true;
       "browser.search.suggest.enabled.private" = lock-false;
       "browser.search.separatePrivateDefault" = false;
       "browser.search.update" = false;
@@ -183,13 +183,14 @@
       "browser.uidensity" = 0;
       "browser.uitour.enabled" = false;
       "browser.urlbar.autoFill.adaptiveHistory.enabled" = false;
+      "browser.urlbar.maxRichResults" = 10;
       "browser.urlbar.groupLabels.enabled" = false;
       "browser.urlbar.placeholderName" = true;
       "browser.urlbar.quicksuggest.enabled" = false;
       "browser.urlbar.showSearchSuggestionsFirst" = false;
       "browser.urlbar.suggest.topsites" = lock-false;
-      "browser.urlbar.suggest.openpage" = lock-false;
-      "browser.urlbar.suggest.recentsearches" = lock-false;
+      "browser.urlbar.suggest.openpage" = true;
+      "browser.urlbar.suggest.recentsearches" = true;
       "browser.urlbar.suggest.bookmark" = false;
       "browser.urlbar.suggest.history" = true;
       "browser.urlbar.suggest.calculator" = true;
