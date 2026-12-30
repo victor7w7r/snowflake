@@ -37,9 +37,9 @@
       };
     };
 
-    homeManager = { pkgs, ... }: {
-      programs.distrobox.enable = true;
-      home.packages = [ pkgs.distroshelf ];
+    homeManager = { lib, pkgs, ... }: {
+      programs.distrobox.enable = pkgs.stdenv.hostPlatform.isLinux;
+      home.packages = lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.distroshelf;
     };
   };
 }

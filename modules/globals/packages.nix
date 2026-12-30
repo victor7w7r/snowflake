@@ -36,7 +36,6 @@
         ]
         ++ (lib.optionals isPersistent [
           sampler
-          termscp
           wtfutil
         ]);
     };
@@ -68,6 +67,7 @@
             pik
             progressline
             systemctl-tui
+            sysstat
             ugm
             zps
           ]
@@ -77,6 +77,7 @@
             loop
             nchat
             stig
+            termscp
             tuifimanager
           ]);
 

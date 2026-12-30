@@ -31,7 +31,6 @@
             #clidle
             #cfonts
             #nbsdgames
-            kyun
             neo
             #sxtetris
             terminaltexteffects
@@ -71,6 +70,7 @@
             dvdts
             go-life
             gof-rs
+            kyun
             hwfetch
             ncmatrix
             no-more-secrets

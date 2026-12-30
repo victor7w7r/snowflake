@@ -7,10 +7,12 @@
 
     homeManager = { isPersistent, ... }: {
       programs = {
-        intelli-shell = {
-          enable = isPersistent;
-          enableZshIntegration = true;
-        };
+        /*
+          intelli-shell = {
+            enable = isPersistent;
+            enableZshIntegration = isPersistent;
+          };
+        */
         bash = {
           enable = true;
           enableCompletion = true;
