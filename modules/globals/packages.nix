@@ -67,7 +67,6 @@
             pik
             progressline
             systemctl-tui
-            sysstat
             ugm
             zps
           ]

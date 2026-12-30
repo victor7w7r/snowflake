@@ -105,6 +105,7 @@
         logrotate.enable = isPersistent;
         irqbalance.enable = false;
         orca.enable = lib.mkForce false;
+        sysstat.enable = true;
         speechd.enable = false;
         nohang = lib.optionalAttrs (!hasVisualKeyboard) { enable = true; };
         ananicy = lib.optionalAttrs hasVisualKeyboard {
