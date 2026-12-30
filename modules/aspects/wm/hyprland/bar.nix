@@ -4,16 +4,9 @@
       isHandheld,
       lib,
       pkgs,
-      self',
       ...
     }:
     {
-      home.packages = with self'.packages; [
-        waybar-dunst
-        pkgs.waybar-lyric
-        waybar-media
-      ];
-
       programs.waybar = {
         enable = true;
         settings.mainBar = {

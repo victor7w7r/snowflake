@@ -120,7 +120,5 @@
         virtual-desktops-only-on-primary = "github:Ubiquitine/virtual-desktops-only-on-primary";
         vmkatz = "github:nikaiw/VMkatz";
         wallpaper-effects = "github:luisbocanegra/plasma-wallpaper-effects/refs/tags/v2.0.0";
-        waybar-dunst = "github:CelDaemon/waybar-dunst";
-        waybar-media = "github:yurihs/waybar-media";
       };
 }
