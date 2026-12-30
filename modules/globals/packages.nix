@@ -29,6 +29,7 @@
           sig
           sshfs
           superfile
+          sysstat
           tre-command
           viddy
           walk
