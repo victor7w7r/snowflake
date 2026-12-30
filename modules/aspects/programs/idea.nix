@@ -25,6 +25,7 @@
             protobuf
             sqlite
             self'.packages.x86sim
+            self'.packages.openidea
           ];
 
           persistence."/nix/persist".users."${user.name}".directories = lib.mkAfter [
@@ -40,6 +41,7 @@
             ".config/JetBrains"
             ".config/x86sim"
             ".config/xtool"
+            ".config/ai.l0ng.openidea"
             ".java"
             ".jb_run"
             ".local/lib/omarchy-apple-dev"
@@ -47,6 +49,7 @@
             ".local/share/omarchy-apple-dev"
             ".local/share/x86sim"
             ".local/share/x86sim-dev"
+            ".local/share/ai.l0ng.openidea"
             ".swiftpm"
             "pymobile3-venv"
           ];

@@ -83,5 +83,4 @@ pkgs.buildFHSEnv {
     StartupWMClass=openidea
     EOF
   '';
-
 }

@@ -159,6 +159,15 @@ resources:
         securityContext: elevated
       description: Install CrystalDiskInfo
   - type: Microsoft.WinGet/Package
+    name: WinDirStat
+    properties:
+      id: WinDirStat.WinDirStat
+      source: winget
+    metadata:
+      winget:
+        securityContext: elevated
+      description: Install WinDirStat
+  - type: Microsoft.WinGet/Package
     name: Yasb
     properties:
       id: AmN.yasb
@@ -338,3 +347,26 @@ resources:
         treatAsArray: true
     metadata:
       description: Download Atlas Manager to the Desktop with wget2
+  - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+    name: WinRust
+    metadata:
+      description: Install WinRust
+      winget:
+        securityContext: elevated
+    properties:
+      testScript: |
+        Test-Path "$env:USERPROFILE\Downloads\WinRust.ok"
+      setScript: |
+        $ErrorActionPreference = 'Stop'
+        $ProgressPreference = 'SilentlyContinue'
+
+        $url = 'https://github.com/HuhDept/WinRust/releases/latest/download/WinRust.exe'
+        $dir = "$env:USERPROFILE\Downloads"
+        $exe = "$dir\WinRust.exe"
+
+        Invoke-WebRequest -Uri $url -OutFile $exe -UseBasicParsing
+
+        $p = Start-Process -FilePath $exe -ArgumentList '/S' -Wait -PassThru
+        if ($p.ExitCode -ne 0) { throw "ERROR: $($p.ExitCode)" }
+
+        New-Item -ItemType File -Path "$dir\WinRust.ok" -Force | Out-Null

@@ -12,6 +12,7 @@
       ".config/photocraft"
       ".config/vectorcraft"
       ".config/wordcraft"
+      ".config/PdfCraft"
       ".config/ArtCraft"
       ".local/share/filmcraft"
       ".local/share/pdfcraft"

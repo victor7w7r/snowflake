@@ -314,6 +314,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    horizon = {
+      url = "github:horizon-rust/horizon";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     husse-funny = {
       url = "https://aur.archlinux.org/cgit/aur.git/plain/husse-funny?h=fortune-mod-husse";
       flake = false;
