@@ -14,15 +14,23 @@ resources:
         "1": -Command
         "2": |
           $ErrorActionPreference = 'Stop'
-          $source = Join-Path $env:USERPROFILE 'Downloads\snowflake\modules\aspects\programs\rio.toml'
-          $dest = Join-Path $env:USERPROFILE 'AppData\Local\rio\config.toml'
-          $sourceTheme = Join-Path $env:USERPROFILE 'Downloads\snowflake\modules\aspects\programs\rio-theme.toml'
-          $destTheme = Join-Path $env:USERPROFILE 'AppData\Local\rio\themes\rio-theme.toml'
-          if (-not (Test-Path -LiteralPath $source)) { throw "Source not found: $source" }
-          New-Item -ItemType Directory -Path $dest -Force | Out-Null
-          New-Item -ItemType Directory -Path $destTheme -Force | Out-Null
-          Get-ChildItem -LiteralPath $source -Force | Copy-Item -Destination $dest -Recurse -Force
-          Get-ChildItem -LiteralPath $source -Force | Copy-Item -Destination $destTheme -Recurse -Force
+          $programs    = Join-Path $env:USERPROFILE 'Downloads\snowflake\modules\aspects\programs'
+          $source      = Join-Path $programs 'rio.toml'
+          $sourceTheme = Join-Path $programs 'rio-theme.toml'
+
+          $rio       = Join-Path $env:LOCALAPPDATA 'rio'
+          $themes    = Join-Path $rio 'themes'
+          $dest      = Join-Path $rio 'config.toml'
+          $destTheme = Join-Path $themes 'rio-theme.toml'
+
+          foreach ($file in $source, $sourceTheme) {
+              if (-not (Test-Path -LiteralPath $file)) { throw "Source not found: $file" }
+          }
+
+          New-Item -ItemType Directory -Path $themes -Force | Out-Null
+
+          Copy-Item -LiteralPath $source -Destination $dest -Force
+          Copy-Item -LiteralPath $sourceTheme -Destination $destTheme -Force
         treatAsArray: true
     metadata:
       description: Copy WezTerm configuration files
