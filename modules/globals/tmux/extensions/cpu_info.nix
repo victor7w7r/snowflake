@@ -51,6 +51,7 @@
 
        CYGWIN* | MINGW32* | MSYS* | MINGW*) ;;
       esac
+      echo "$(get_percent)" && sleep 2
     }
   '';
 }
