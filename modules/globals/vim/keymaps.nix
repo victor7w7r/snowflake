@@ -502,6 +502,42 @@
         # ============================ CODE / DIAGNOSTICS ============================
 
         {
+          mode = "x";
+          key = "\"";
+          action = "sa\"";
+          options = {
+            remap = true;
+            desc = "Select in quotes";
+          };
+        }
+        {
+          mode = "x";
+          key = "(";
+          action = "sa)";
+          options = {
+            remap = true;
+            desc = "Select in parenthesis";
+          };
+        }
+        {
+          mode = "x";
+          key = "[";
+          action = "sa]";
+          options = {
+            remap = true;
+            desc = "Select in square brackets";
+          };
+        }
+        {
+          mode = "x";
+          key = "{";
+          action = "sa}";
+          options = {
+            remap = true;
+            desc = "Select in brackets";
+          };
+        }
+        {
           action = "<cmd>lua vim.lsp.buf.hover()<CR>";
           key = "<leader>cd";
           mode = "n";
@@ -852,6 +888,16 @@
 
         # ============================ YANKY ============================
 
+        {
+          mode = "x";
+          key = "p";
+          action = "P";
+        }
+        {
+          mode = "x";
+          key = "P";
+          action = "P";
+        }
         {
           action.__raw = ''
             function()

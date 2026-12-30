@@ -52,7 +52,7 @@
         group = "nixvim_highlight_yank";
         callback.__raw = ''
           function()
-            (vim.hl or vim.highlight).on_yank()
+            (vim.hl or vim.highlight).hl_op()
           end
         '';
       }
