@@ -35,7 +35,7 @@
             FreeBSD = " ";
             NetBSD = "󰉀 ";
             OpenBSD = " ";
-            Macos = "󰀵";
+            Macos = "󰀵 ";
             Unknown = "󰠥";
           };
         };
