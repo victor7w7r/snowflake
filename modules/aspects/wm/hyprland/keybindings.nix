@@ -22,13 +22,13 @@
       workspaceBinds = lib.concatMap (
         i:
         let
-          key = if i == 10 then "0" else toString i;
+          key = if i == 7 then "0" else toString i;
         in
         [
           (bind "${mod} + ${key}" "hl.dsp.focus({ workspace = ${toString i} })")
           (bind "${mod} + SHIFT + ${key}" "hl.dsp.window.move({ workspace = ${toString i} })")
         ]
-      ) (lib.range 1 10);
+      ) (lib.range 1 7);
     in
     {
       wayland.windowManager.hyprland.settings = {
@@ -58,7 +58,7 @@
           (bind "${mod} + J" ''hl.dsp.focus({ direction = "down" })'')
 
           (bind "${mod} + Right" "hl.dsp.window.resize({ x = 30, y = 0, relative = true })")
-          (bind "s${mod} + Left" "hl.dsp.window.resize({ x = -30, y = 0, relative = true })")
+          (bind "${mod} + Left" "hl.dsp.window.resize({ x = -30, y = 0, relative = true })")
           (bind "${mod} + Up" "hl.dsp.window.resize({ x = 0, y = -30, relative = true })")
           (bind "${mod} + Down" "hl.dsp.window.resize({ x = 0, y = 30, relative = true })")
 
