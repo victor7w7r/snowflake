@@ -197,7 +197,6 @@
           {
             match.class = "^(rio)$";
             workspace = "3";
-            opacity = "1.0 override 1.0 override";
           }
           {
             match.title = "^(float_rio)$";
