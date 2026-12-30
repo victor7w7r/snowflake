@@ -35,6 +35,7 @@
       moreutils
       mprocs
       ntfs3g
+      osx-cpu-temp
       pbgopy
       podman
       podman-compose

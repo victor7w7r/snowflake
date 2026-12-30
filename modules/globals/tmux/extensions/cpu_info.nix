@@ -1,9 +1,6 @@
 {
   tmux.ext.string.cpu-info =
-    { lib, pkgs }:
-    let
-      gawk = lib.getExe pkgs.gawk;
-    in
+
     /* sh */ ''
       normalize_percent_len() {
         local max_len=5
@@ -25,7 +22,7 @@
       get_percent() {
         case $(uname -s) in
           Linux)
-            percent=$(LC_ALL=C sysstat 1 1 | ${gawk} '
+            percent=$(LC_ALL=C sysstat 1 1 | awk '
               /Average:|Media:/ { idle=''${''$NF} }
               END {
                 if (idle == "" || idle !~ /^[0-9.]+$/) { print "0%"; exit }
@@ -39,7 +36,7 @@
           ;;
 
           Darwin)
-            cpuusage=$(LC_ALL=C /usr/bin/top -l 2 -n 0 | ${gawk} -F'[:, ]+' '
+            cpuusage=$(LC_ALL=C /usr/bin/top -l 2 -n 0 | awk -F'[:, ]+' '
               /CPU usage:/ { idle=''${''$(NF-1)} }
               END {
                 gsub(/%/, "", idle)
