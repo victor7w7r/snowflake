@@ -1,7 +1,8 @@
 { inputs, ... }: {
   imports = [ (inputs.den.namespace "tmux" false) ];
 
-  den.default.homeManager = { pkgs, ... }: {
+  den.default.homeManager = { lib, pkgs, ... }: {
+    home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.wl-clipboard ];
     programs.tmux = {
       enable = true;
       baseIndex = 1;

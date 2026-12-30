@@ -14,5 +14,9 @@
     set -g repeat-time 0
     set -ga update-environment TERM
     set -ga update-environment TERM_PROGRAM
+    set -ga update-environment WAYLAND_DISPLAY
+    set -ga update-environment XDG_RUNTIME_DIR
+    set -ga update-environment XDG_SESSION_TYPE
+    set -s set-clipboard on
   '';
 }

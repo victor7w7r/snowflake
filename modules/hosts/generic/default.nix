@@ -56,7 +56,7 @@
             hardware.audio
             hardware.bluetooth
             programs.rio
-            programs.openidea
+            programs.idea
 
             dev
             disks
