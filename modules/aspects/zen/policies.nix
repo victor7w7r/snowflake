@@ -1,16 +1,14 @@
 {
-  den.aspects.zen.policies.homeManager.programs.zen-browser.profiles.default.policies = {
+  den.aspects.zen.policies.homeManager.programs.zen-browser.policies = {
     AllowFileSelectionDialogs = true;
-    AppAutoUpdate = false;
     AutofillAddressEnabled = false;
     AutofillCreditCardEnabled = false;
-    BackgroundAppUpdate = false;
     BlockAboutAddons = false;
     BlockAboutConfig = false;
     BlockAboutProfiles = false;
     BlockAboutSupport = false;
     Cookies = {
-      Default = "reject-tracker-and-partition-foreign";
+      Behavior = "reject-tracker-and-partition-foreign";
       AcceptThirdParty = "never";
       RejectTracker = true;
       Locked = true;
@@ -70,9 +68,8 @@
       Locked = true;
     };
     HardwareAcceleration = true;
-    ManualAppUpdateOnly = true;
     NetworkPrediction = false;
-    NoDefaultBookmarks = false;
+    NoDefaultBookmarks = true;
     OfferToSaveLogins = false;
     PasswordManagerEnabled = false;
     PictureInPicture.Enabled = true;
@@ -85,7 +82,6 @@
     RequestedLocales = [ "es-ES" ];
     SearchSuggestEnabled = false;
     ShowHomeButton = false;
-    SearchSuggestEnable = true;
     SanitizeOnShutdown = {
       Cache = true;
       Cookies = false;

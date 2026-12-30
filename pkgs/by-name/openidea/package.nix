@@ -1,11 +1,11 @@
 { pkgs }:
 let
   pname = "openidea";
-  version = "0.1.64-nightly.20261228";
+  version = "0.1.65-nightly.20261229";
 
   src = pkgs.fetchurl {
     url = "https://github.com/l0ng-ai/openidea/releases/download/v${version}/OpenIDEA_${version}_amd64.deb";
-    hash = "sha256-EntuI2ipQ5Xbkw9fPiDJRGqkyLVOv21gi/r+VTjxRZ8=";
+    hash = "sha256-ZQarv253RsGNXuUFm6HcCsqiZIkb72rhYk1jSpUc/8o=";
   };
 
   unwrapped = pkgs.stdenvNoCC.mkDerivation {
@@ -25,36 +25,36 @@ pkgs.buildFHSEnv {
 
   targetPkgs =
     pkgs: with pkgs; [
-      gtk3
-      webkitgtk_4_1
-      libsoup_3
-      glib
+      adwaita-icon-theme
+      cacert
       cairo
-      gdk-pixbuf
-      pango
+      curl
       dbus
-      glib-networking
-      libGL
-      libglvnd
-      mesa
-      libxkbcommon
-      wayland
+      dejavu_fonts
       fontconfig
       freetype
-      dejavu_fonts
-      adwaita-icon-theme
-      shared-mime-info
-      cacert
+      gdk-pixbuf
       git
-      openssh
-      curl
-      unzip
-      zip
-      xdg-utils
-      openssl
-      zlib
+      glib
+      glib-networking
+      gtk3
       icu
+      libGL
+      libglvnd
+      libsoup_3
+      libxkbcommon
+      mesa
+      openssh
+      openssl
+      pango
+      shared-mime-info
       stdenv.cc.cc.lib
+      unzip
+      wayland
+      webkitgtk_4_1
+      xdg-utils
+      zip
+      zlib
     ];
 
   passthru = { inherit unwrapped; };

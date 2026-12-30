@@ -1,13 +1,7 @@
 { inputs, ... }: {
-  flake-file.inputs = {
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    firefox-addons = {
-      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+  flake-file.inputs.zen-browser = {
+    url = "github:0xc000022070/zen-browser-flake";
+    inputs.nixpkgs.follows = "nixpkgs";
   };
 
   den.aspects.zen.default = { user, ... }: {
@@ -35,6 +29,7 @@
         setAsDefaultBrowser = true;
         nativeMessagingHosts = with pkgs; [ kdePackages.plasma-browser-integration ];
         languagePacks = [ "es-ES" ];
+        darwin.packageMode = "signed";
         profiles.default = {
           id = 0;
           isDefault = true;

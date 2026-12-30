@@ -213,7 +213,6 @@
 
       "datareporting.healthreport.uploadEnabled" = lock-false;
       "datareporting.healthreport.service.enabled" = lock-false;
-      "datareporting.policy.dataSubmissionEnable" = false;
       "datareporting.policy.dataSubmissionEnabled" = lock-false;
       "datareporting.policy.dataSubmissionPolicyAcceptedVersion" = 2;
       "datareporting.usage.uploadEnabled" = false;
@@ -234,12 +233,11 @@
       #"dom.block_multiple_popups" = lock-true;
       "dom.element.animate.enabled" = true;
       "dom.event.clipboardevents.enabled" = true;
-      "dom.event.contextmenu.enabled" = false;
+      "dom.event.contextmenu.enabled" = true;
       "dom.forms.autocomplete.formautofill" = true;
       "dom.ipc.forkserver.enable" = true;
       "dom.ipc.processCount" = 8;
       "dom.ipc.keepProcessesAlive.web" = 4;
-      "dom.disable_open_during_load" = false;
       "dom.media.webcodecs.h265.enabled" = true;
       "dom.security.https_only_mode" = lock-true;
       "dom.security.https_only_mode_ever_enabled" = lock-true;
@@ -273,7 +271,7 @@
         Value = 5;
         Status = "locked";
       };
-      "extensions.extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
+      "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
       "extensions.htmlaboutaddons.recommendations.enabled" = lock-false;
       "extensions.getAddons.cache.enabled" = lock-false;
       "extensions.getAddons.showPane" = lock-false;
@@ -321,7 +319,6 @@
       "gfx.webrender.program-binary-disk" = true;
       "gfx.webrender.software" = false;
 
-      "identity.fxaccounts.enabled" = lock-false;
       "image.cache.size" = 10485760;
       "image.mem.decode_bytes_at_a_time" = 65536;
       "image.mem.max_decoded_image_kb" = 512000;
@@ -330,7 +327,6 @@
       "javascript.options.baselinejit.threshold" = 50;
       "javascript.options.ion.threshold" = 500;
       "javascript.options.mem.high_water_mark" = 128;
-      "layers.acceleration.force-enabled" = true;
       "layout.css.light-dark.enabled" = true;
       "layout.css.has-selector.enabled" = true;
       "layout.css.color-mix.enabled" = true;
@@ -349,7 +345,7 @@
       "media.hardware-video-decoding.force-enabled" = true;
       "media.memory_cache_max_size" = 65536;
       "media.memory_caches_combined_limit_kb" = 3145728;
-      "media.navigator.enabled" = false;
+      "media.navigator.enabled" = true;
       "media.rdd-vpx.enabled" = true;
       "media.videocontrols.picture-in-picture.video-toggle.enabled" = true;
       "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = false;
@@ -403,6 +399,7 @@
       "plugin.state.flash" = 0;
 
       "privacy.antitracking.isolateContentScriptResources" = false;
+      "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
       "privacy.clearOnShutdown.cache" = lock-true;
       "privacy.clearOnShutdown.cookies" = lock-false;
       "privacy.clearOnShutdown.downloads" = lock-true;
@@ -432,6 +429,7 @@
       "privacy.trackingprotection.cryptomining.enabled" = lock-true;
       "privacy.userContext.enabled" = false;
       "privacy.userContext.ui.enabled" = false;
+
       "privacy.userContext.longPressBehavior" = 2;
       "reader.parse-on-load.enabled" = false;
 
@@ -546,7 +544,6 @@
       "ui.submenuDelay" = 0;
 
       "webgl.max-size" = 16384;
-      "webgl.force-enabled" = true;
       "widget.gtk.global-menu.enabled" = true;
       "widget.gtk.global-menu.wayland.enabled" = true;
       "widget.gtk.rounded-bottom-corners.enabled" = true;
@@ -580,20 +577,22 @@
       "zen-command-palette.prefix-required" = false;
       "zen-command-palette.settings-file-path" = "chrome/zen-commands-settings.json";
 
+      "zen.glance.enable-contextmenu-search" = false;
+      "zen.library.enabled" = false;
       "zen.sidebar.enabled" = true;
       "zen.swipe.is-fast-swipe" = false;
-      "zen.tabs.vertical.right-side" = false;
       "zen.tabs.show-newtab-vertical" = false;
+      "zen.tabs.vertical.right-side" = false;
       "zen.ui.migration.compact-mode-button-added" = true;
       "zen.ui.migration.version" = 6;
       "zen.view.compact.enable-at-startup" = false;
       "zen.view.experimental-force-window-controls-left" = true;
       "zen.view.show-newtab-button-top" = false;
-      "zen.window-sync.enabled" = false;
-      "zen.window-sync.sync-only-pinned-tabs" = false;
       "zen.watermark.enabled" = false;
       "zen.welcome-screen.seen" = true;
       "zen.widget.linux.transparency" = true;
+      "zen.window-sync.enabled" = false;
+      "zen.window-sync.sync-only-pinned-tabs" = false;
       "zen.workspaces.continue-where-left-off" = true;
       "zen.workspaces.indicator-name-center" = true;
       "zen.workspaces.indicator-position" = "";

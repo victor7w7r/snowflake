@@ -1,8 +1,7 @@
 {
   den.aspects.zen.mods.homeManager.programs.zen-browser.profiles.default = {
     settings = {
-      #"sine.is-cosine" = true;
-      "sine.mods-reinstalled" = true;
+      "sine.is-cosine" = true;
       "sine.engine.auto-update" = false;
 
       cmi-Auto-Hide-BookmarkBar = 0;
@@ -137,13 +136,13 @@
       var-nebula-website-tint-light = "rgba(255,255,255,0)";
       var-nebula-workspace-grayscale = "100%";
     };
+    mods = [ ];
     sine = {
       enable = true;
       mods = [
         "context-menu-icons"
         "quick-search-zen-browser"
         "quick-tabs"
-        "Nebula"
         "search-engine-select"
         "zen-auto-expand-sidebar"
         "zen-command-palette"
