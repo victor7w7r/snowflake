@@ -47,30 +47,28 @@
                 default = true;
               }
               {
-                workspace = "2";
+                workspace = "5";
                 monitor = "DP-1";
                 persistent = true;
               }
-
               {
-                workspace = "3";
+                workspace = "2";
                 monitor = "DP-3";
                 persistent = true;
                 default = true;
               }
               {
-                workspace = "4";
+                workspace = "3";
                 monitor = "DP-3";
                 persistent = true;
               }
-              {
-                workspace = "5";
-                monitor = "DP-3";
-                persistent = true;
-              }
-
               {
                 workspace = "6";
+                monitor = "DP-3";
+                persistent = true;
+              }
+              {
+                workspace = "4";
                 monitor = "DP-2";
                 persistent = true;
                 default = true;
@@ -198,7 +196,7 @@
         window_rule = [
           {
             match.class = "^(rio)$";
-            workspace = if isMain then "4" else "2";
+            workspace = "3";
             opacity = "1.0 override 1.0 override";
           }
           {
