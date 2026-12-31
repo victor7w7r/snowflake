@@ -72,6 +72,9 @@
         RPMSG_CHAR = setupDenial isDenied yes;
         RPMSG_QCOM_GLINK_SMEM = setupDenial isDenied yes;
         SCSI_UFS_BSG = setupDenial isDenied yes;
+        SCSI_UFSHCD = setupDenial isDenied yes;
+        SCSI_UFSHCD_PLATFORM = setupDenial isDenied yes;
+        SCSI_UFS_CRYPTO = setupDenial isDenied yes;
         SLIMBUS = setupDenial isDenied yes;
         SLIM_QCOM_NGD_CTRL = setupDenial isDenied module;
         SM_DISPCC_6115 = setupDenial isDenied yes;
@@ -89,6 +92,7 @@
         USB_ETH_RNDIS = setupDenial isDenied yes;
         USB_F_NCM = setupDenial isDenied yes;
         USB_G_SERIAL = setupDenial isDenied module;
+
         USB_MASS_STORAGE = setupDenial isDenied module;
         VIDEO_QCOM_CAMSS = setupDenial isDenied module;
         VIDEO_QCOM_VENUS = setupDenial isDenied module;
@@ -125,9 +129,6 @@
         REGULATOR_QCOM_REFGEN = yes;
         REMOTEPROC_CDEV = yes;
         RMI4_CORE = module;
-        SCSI_UFSHCD = yes;
-        SCSI_UFSHCD_PLATFORM = yes;
-        SCSI_UFS_CRYPTO = yes;
         SYSFB_SIMPLEFB = yes;
         USB_F_HID = yes;
         USB_ULPI_BUS = yes;

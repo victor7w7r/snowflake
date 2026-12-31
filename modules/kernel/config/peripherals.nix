@@ -12,6 +12,7 @@
       FB = yes;
       FB_CORE = yes;
       FB_EFI = yes;
+      GPIO_ICH = module;
       HID = yes;
       HID_BPF = yes;
       HWMON = yes;
@@ -19,13 +20,16 @@
       I2C_DESIGNWARE_CORE = yes;
       I2C_DESIGNWARE_PCI = yes;
       I2C_I801_MUX = yes;
-      GPIO_ICH = module;
+      MEDIA_CAMERA_SUPPORT = yes;
+      MEDIA_SUPPORT = module;
+      MEDIA_SUPPORT_FILTER = yes;
+      MEDIA_USB_SUPPORT = lib.mkForce yes;
       MFD_CORE = yes;
-      USB = yes;
       SPI_DW_DMA = yes;
       SPI_DW_MMIO = module;
       SPI_DW_PCI = module;
       THERMAL_HWMON = yes;
+      USB = yes;
       USB_HID = module;
     };
 
@@ -385,6 +389,8 @@
         MEDIA_DIGITAL_TV_SUPPORT = no;
         MEDIA_PLATFORM_SUPPORT = no;
         MEDIA_RADIO_SUPPORT = no;
+        MEDIA_SDR_SUPPORT = no;
+        MEDIA_TEST_SUPPORT = no;
         USB_PWC = no;
         USB_S2255 = no;
         VIDEO_ADP1653 = no;

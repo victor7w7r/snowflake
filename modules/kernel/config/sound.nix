@@ -21,6 +21,8 @@
       include = _: {
         SND_SOC_SOF = module;
         SND_SOC_SOF_HDA = module;
+        SND_HDA_CODEC_HDMI = module;
+        SND_HDA_CODEC_HDMI_GENERIC = module;
         SND_SOC_SOF_HDA_COMMON = module;
         SND_SOC_SOF_PCI = module;
         SND_SOC_SOF_TOPLEVEL = yes;

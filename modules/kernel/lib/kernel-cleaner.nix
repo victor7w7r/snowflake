@@ -57,14 +57,10 @@
         sed -i '/^CONFIG_INFINIBAND_/d' config
         sed -i '/^CONFIG_KEYBOARD_/d' config
         sed -i '/^CONFIG_LAPB/d' config
+        sed -i '/^CONFIG_HID_APPLETB/d' config
         sed -i '/^CONFIG_LLC2/d' config
+        sed -i '/^CONFIG_LEDS/d' config
         sed -i '/^CONFIG_MEDIA_/d' config
-        sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT/d' config
-        sed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT/d' config
-        sed -i '/^CONFIG_MEDIA_RADIO_SUPPORT/d' config
-        sed -i '/^CONFIG_MEDIA_SDR_SUPPORT/d' config
-        sed -i '/^CONFIG_MEDIA_PLATFORM_SUPPORT/d' config
-        sed -i '/^CONFIG_MEDIA_TEST_SUPPORT/d' config
         sed -i '/^CONFIG_MTD_/d' config
         sed -i '/^CONFIG_PHONET/d' config
         sed -i '/^CONFIG_PHY_QCOM_USB_HS/d' config
@@ -77,21 +73,8 @@
         sed -i '/^CONFIG_SSB/d' config
         sed -i '/^CONFIG_TIPC/d' config
         sed -i '/^CONFIG_TRUSTED_KEYS/d' config
-        sed -i '/^CONFIG_W1*/d' config
+        sed -i '/^CONFIG_W1/d' config
         sed -i '/^CONFIG_X25/d' config
-        sed -i '/^CONFIG_XFRM/d' config
-
-        # sed -i '/^CONFIG_IIO/d' config
-        # sed -i '/^CONFIG_INPUT_/d' config
-        # sed -i '/^CONFIG_JOYSTICK_/d' config
-        # sed -i '/^CONFIG_MEDIA_/d' config
-        # sed -i '/^CONFIG_MEMSTICK_/d' config
-        # sed -i '/^CONFIG_MFD_/d' config
-        # sed -i '/^CONFIG_MMC_/d' config
-        # sed -i '/^CONFIG_PTP_1588_CLOCK/d' config
-        # sed -i '/^CONFIG_REGULATOR/d' config
-        # sed -i '/^CONFIG_SYSTEM/d' config
-        # sed -i '/^CONFIG_USB_/d' config
 
         sed -i '/^#/d' config
         sed -i '/^$/N;/\n$/D' config

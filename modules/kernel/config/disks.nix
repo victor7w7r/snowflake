@@ -162,6 +162,7 @@
           SCSI_MYRS = no;
           SCSI_PM8001 = no;
           SCSI_PMCRAID = no;
+          SCSI_MPT3SAS = no;
           SCSI_QLA_ISCSI = no;
           SCSI_QLOGIC_1280 = no;
           SCSI_SMARTPQI = no;

@@ -208,7 +208,7 @@
         MT7996E = no;
         NOZOMI = no;
         VIRT_WIFI = no;
-        #W1 = no;
+        W1 = no;
         W1_CON = no;
         W1_MASTER_AMD_AXI = no;
         W1_MASTER_MATROX = no;

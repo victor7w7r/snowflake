@@ -23,7 +23,7 @@
 
         main = lib.mkMerge [
           default.common
-          (disks.apply { hasRaid = true; })
+          (disks.apply { hasRaid = false; })
           (flavour.desktop { })
           (input.apply { })
           (qcom { isDenied = true; })
@@ -37,18 +37,20 @@
             HID_WACOM = module;
             MACINTOSH_DRIVERS = lib.mkForce yes;
             MEDIA_USB_SUPPORT = yes;
+            IIO = no;
             MMC = no;
             NR_CPUS = lib.mkForce (freeform "12");
             PINCTRL_CANNONLAKE = lib.mkForce module;
             PINCTRL_INTEL_PLATFORM = lib.mkForce module;
             R8169 = no;
             SENSORS_APPLESMC_T2 = module;
+            SERIAL_DEV_BUS = lib.mkForce yes;
             SND_HDA_CODEC_HDMI_INTEL = module;
             SND_HDA_INTEL = module;
             SND_SOC_INTEL_AVS = module;
             SND_USB_AUDIO = module;
             USB_VIDEO_CLASS = module;
-            XFS_FS = yes;
+            XFS_FS = no;
           }
         ];
 

@@ -23,6 +23,7 @@
       version = (kernel.lib.version pkgs src localVer).final;
       modDirVersion = (kernel.lib.version pkgs src localVer).final;
       ignoreConfigErrors = true;
+      autoModules = false;
       enableCommonConfig = false;
       kernelArch =
         if pkgs.stdenv.buildPlatform != pkgs.stdenv.hostPlatform && arch == "aarch64-linux" then
