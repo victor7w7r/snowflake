@@ -29,7 +29,6 @@
           sig
           sshfs
           superfile
-          sysstat
           tre-command
           viddy
           walk
@@ -68,6 +67,7 @@
             pik
             progressline
             systemctl-tui
+            sysstat
             ugm
             zps
           ]
