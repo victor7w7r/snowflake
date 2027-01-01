@@ -21,6 +21,7 @@
         BACKLIGHT_QCOM_WLED = setupDenial isDenied yes;
         BATTERY_BQ27XXX = setupDenial isDenied module;
         BLK_DEV_RAM = setupDenial isDenied module;
+        BT_HCIUART_QCA = setupDenial isDenied module;
         CRYPTO_BLOWFISH = setupDenial isDenied yes;
         CRYPTO_LRW = setupDenial isDenied yes;
         CRYPTO_TWOFISH = setupDenial isDenied yes;
@@ -312,6 +313,8 @@
         MSM_MMCC_8996 = no;
         MSM_MMCC_8998 = no;
         NET_DSA_REALTEK = no;
+        PINCTRL_BAYTRAIL = no;
+        PINCTRL_CHERRYVIEW = no;
         PINCTRL_ELIZA = no;
         PINCTRL_GLYMUR = no;
         PINCTRL_HAWI = no;
@@ -454,7 +457,6 @@
         SND_AUDIO_GRAPH_CARD2_CUSTOM_SAMPLE = no;
         SND_HDA = no;
         SND_HDA_CODEC_HDMI = no;
-        SND_HDA_CODEC_REALTEK = no;
         SND_HDA_GENERIC = no;
         SND_HDA_INTEL = no;
         SND_INTEL_DSP_CONFIG = no;

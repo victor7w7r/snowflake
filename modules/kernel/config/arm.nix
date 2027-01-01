@@ -32,7 +32,6 @@
         CRYPTO_LZO = setupDenial isDenied yes;
         CRYPTO_MD5 = setupDenial isDenied yes;
         CRYPTO_SM3 = setupDenial isDenied yes;
-        DRM_ACCEL = setupDenial isDenied yes;
         GPIO_GENERIC = setupDenial isDenied yes;
         GPIO_GENERIC_PLATFORM = setupDenial isDenied module;
         GPIO_REGMAP = setupDenial isDenied yes;
@@ -62,9 +61,12 @@
         REGMAP_SCCB = setupDenial isDenied module;
         REGULATOR_FAN53555 = setupDenial isDenied yes;
         REGULATOR_GPIO = setupDenial isDenied yes;
+        SPI_DW_MMIO = setupDenial isDenied module;
         REGULATOR_PWM = setupDenial isDenied yes;
         SCHED_CLUSTER = setupDenial isDenied yes;
-        SCSI_MPT3SAS = setupDenial isDenied module;
+        SPI_DW_PCI = setupDenial isDenied module;
+        USB_DWC2 = setupDenial isDenied yes;
+        USB_EHCI_HCD = setupDenial isDenied yes;
       };
 
     sunxi = _: {
@@ -167,8 +169,6 @@
       ROCKCHIP_PM_DOMAINS = yes;
       RTC_DRV_HYM8563 = yes;
       RTC_DRV_RK630 = no;
-      SCSI_UFSHCD = yes;
-      SCSI_UFSHCD_PLATFORM = yes;
       SCSI_UFS_ROCKCHIP = yes;
       SENSORS_MCP9982 = module;
       SENSORS_PWM_FAN = module;
@@ -284,6 +284,7 @@
       ATARI_PARTITION = no;
       BCMGENET = no;
       BCM_SBA_RAID = no;
+      BNX2 = no;
       BNX2X = no;
       CAVIUM_ERRATUM_22375 = no;
       CAVIUM_ERRATUM_23154 = no;

@@ -68,6 +68,7 @@
             NET_VENDOR_BROADCOM = no;
             NR_CPUS = lib.mkForce (freeform "12");
             R8169 = no;
+            USB_DWC3 = lib mk.Force yes;
             SND_USB_AUDIO = module;
             UDF_FS = lib.mkForce no;
             XFS_FS = no;
@@ -91,6 +92,7 @@
             NET_VENDOR_BROADCOM = no;
             NR_CPUS = lib.mkForce (freeform "4");
             R8169 = yes;
+            SPI_INTEL_PCI = lib.mkForce yes;
             STAGING = lib.mkForce no;
             UDF_FS = lib.mkForce no;
             XFS_FS = yes;
@@ -121,7 +123,7 @@
             I2C_MUX_GPIO = module;
             I2C_MUX_REG = lib.mkForce module;
             IIO = yes;
-            MFD_AXP20X = yes;
+            MFD_AXP20X = lib.mkForce yes;
             MFD_AXP20X_I2C = yes;
             MFD_AXP20X_RSB = yes;
             MFD_SUN4I_GPADC = lib.mkForce module;

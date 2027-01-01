@@ -78,7 +78,9 @@
       denied = lib.mkMerge [
         {
           SND_AD1889 = no;
+          SND_ALI5451 = no;
           SND_ALOOP = no;
+          SND_ALS300 = no;
           SND_ALS4000 = no;
           SND_AMD_ASOC_ACP70 = no;
           SND_AMD_ASOC_REMBRANDT = no;
@@ -90,6 +92,7 @@
           SND_AU8820 = no;
           SND_AU8830 = no;
           SND_AW2 = no;
+          SND_AZT3328 = no;
           SND_BCD2000 = no;
           SND_BCM63XX_I2S_WHISTLER = no;
           SND_BT87X = no;
@@ -103,14 +106,19 @@
           SND_DESIGNWARE_I2S = no;
           SND_DUMMY = no;
           SND_ECHO3G = no;
+          SND_EMU10K1 = no;
+          SND_EMU10K1X = no;
           SND_ENS1370 = no;
           SND_ENS1371 = no;
+          SND_ES1938 = no;
+          SND_ES1968 = no;
           SND_FM801 = no;
           SND_GINA20 = no;
           SND_GINA24 = no;
           SND_HDSP = no;
           SND_HDSPM = no;
           SND_I2S_HI6210_I2S = no;
+          SND_ICE1712 = no;
           SND_ICE1724 = no;
           SND_INDIGO = no;
           SND_INDIGODJ = no;
@@ -124,6 +132,7 @@
           SND_LAYLA24 = no;
           SND_LOLA = no;
           SND_LX6464ES = no;
+          SND_MAESTRO3 = no;
           SND_MIA = no;
           SND_MIXART = no;
           SND_MONA = no;
@@ -141,8 +150,10 @@
           SND_RME32 = no;
           SND_RME96 = no;
           SND_RME9652 = no;
-          SND_SEQUENCER = no;
+          SND_SE6X = no;
           SND_SEQ_DUMMY = no;
+          SND_SEQUENCER = no;
+          SND_SONICVIBES = no;
           SND_SERIAL_U16550 = no;
           SND_SIMPLE_CARD = no;
           SND_SST_ATOM_HIFI2_PLATFORM_PCI = no;
@@ -161,6 +172,7 @@
           SND_VIA82XX_MODEM = no;
           SND_VIRTUOSO = no;
           SND_VX222 = no;
+          SND_TRIDENT = no;
           SND_YMFPCI = no;
         }
         {
@@ -179,10 +191,12 @@
           SND_HDA_CODEC_CM9825 = no;
           SND_HDA_CODEC_CMEDIA = no;
           SND_HDA_CODEC_CONEXANT = no;
-
           SND_HDA_CODEC_HDMI_NVIDIA = no;
           SND_HDA_CODEC_HDMI_NVIDIA_MCP = no;
           SND_HDA_CODEC_HDMI_TEGRA = no;
+          SND_HDA_CODEC_CIRRUS = no;
+          SND_HDA_CODEC_REALTEK = no;
+          SND_HDA_CODEC_REALTEK_LIB = no;
           SND_HDA_CODEC_SENARYTECH = no;
           SND_HDA_CODEC_SI3054 = no;
           SND_HDA_CODEC_SIGMATEL = no;
@@ -496,7 +510,6 @@
       ];
 
       denied-arm = _: {
-        SND_SE6X = no;
         SND_SOC_AW87391 = no;
         SND_SOC_AW88395_LIB = no;
         SND_SOC_AW88399 = no;

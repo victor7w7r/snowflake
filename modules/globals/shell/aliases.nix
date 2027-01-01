@@ -75,7 +75,6 @@
         failed = "systemctl --failed";
         jerr = "journalctl -b -p err";
 
-        fastfetch = "fastfetch -c $HOME/.config/fastfetch/config.conf";
         faf = "fastfetch";
         fetch = "fastfetch";
         neofetch = "fastfetch";

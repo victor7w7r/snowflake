@@ -26,8 +26,6 @@
       MEDIA_USB_SUPPORT = lib.mkForce yes;
       MFD_CORE = yes;
       SPI_DW_DMA = yes;
-      SPI_DW_MMIO = module;
-      SPI_DW_PCI = module;
       THERMAL_HWMON = yes;
       USB = yes;
       USB_HID = module;
@@ -116,19 +114,28 @@
       }
       {
         BT_AOSPEXT = no;
+        BT_ATH3K = no;
         BT_DEBUGFS = no;
         BT_HCIBCM203X = no;
         BT_HCIBCM4377 = no;
         BT_HCIBFUSB = no;
         BT_HCIBPA10X = no;
         BT_HCIUART_3WIRE = no;
+        BT_HCIUART_ATH3K = no;
         BT_HCIUART_AG6XX = no;
         BT_HCIUART_AML = no;
         BT_HCIUART_BCSP = no;
+        BT_HCIUART_LL = no;
+        BT_HCIUART_QCA = no;
         BT_HCIUART_MRVL = no;
+        BT_HCIUART_INTEL = no;
         BT_HCIUART_NOKIA = no;
+        BT_HCIUART_RTL = no;
         BT_HCIVHCI = no;
         BT_HIDP = no;
+        BT_INTEL_PCIE = no;
+        BT_MTKUART = no;
+        BT_NXPUART = no;
         BT_MRVL = no;
         BT_VIRTIO = no;
       }
@@ -157,6 +164,10 @@
         EXTCON_USBC_TUSB320 = no;
         LMK04832 = no;
         TELCLOCK = no;
+        PMIC_ADP5520 = no;
+        PMIC_DA903X = no;
+        TWL4030_CORE = no;
+        TWL6040_CORE = no;
       }
       {
         I2C_ALI1535 = no;
@@ -233,7 +244,6 @@
         GPIO_ALTERA = no;
         GPIO_AMD8111 = no;
         GPIO_AMDPT = no;
-        #GPIO_AMD_FCH = no;
         GPIO_CDEV_V1 = no;
         GPIO_DS4520 = no;
         GPIO_DWAPB = no;
@@ -762,6 +772,8 @@
       {
         GPIO_ADNP = no;
         GPIO_CADENCE = no;
+        GPIO_ELKHARTLAKE = no;
+        GPIO_GRANITERAPIDS = no;
         GPIO_GRGPIO = no;
         GPIO_GW_PLD = no;
         GPIO_HISI = no;
@@ -769,6 +781,7 @@
         GPIO_LOGICVC = no;
         GPIO_SIFIVE = no;
         GPIO_XGENE = no;
+        GPIO_SCH = no;
         HW_RANDOM_CCTRNG = no;
         HW_RANDOM_CN10K = no;
         I2C_ARB_GPIO_CHALLENGE = no;
@@ -789,7 +802,6 @@
         SERIAL_SIFIVE = no;
         SERIAL_XILINX_PS_UART = no;
         SERIAL_XILINX_PS_UART_CONSOLE = no;
-        SPI_AMD = no;
         SPI_CADENCE_QUADSPI = no;
         SPI_CADENCE_XSPI = no;
         SPI_FSL_SPI = no;
@@ -829,13 +841,15 @@
         USB_CHIPIDEA_PCI = no;
         USB_CHIPIDEA_TEGRA = no;
         USB_DWC2_PCI = no;
+        USB_DWC3 = no;
         USB_DWC3_GENERIC_PLAT = no;
         USB_DWC3_GOOGLE = no;
         USB_DWC3_HAPS = no;
         USB_EG20T = no;
-        USB_GADGETFS = no;
         USB_GADGET_XILINX = no;
+        USB_GADGETFS = no;
         USB_GOKU = no;
+        USB_HCD_SSB = no;
         USB_GR_UDC = no;
         USB_G_ACM_MS = no;
         USB_G_DBGP = no;

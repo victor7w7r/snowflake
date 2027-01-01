@@ -11,6 +11,7 @@
     denied = lib.mkMerge [
       {
         AGP = lib.mkForce no;
+        DRM_ACCEL = no;
         DRM_ANALOGIX_ANX78XX = no;
         DRM_APPLETBDRM = no;
         DRM_AST = no;
@@ -36,6 +37,7 @@
         DRM_ST7586 = no;
         DRM_ST7735R = no;
         DRM_ST7920 = no;
+        DRM_ST7571_I2C = no;
         DRM_VBOXVIDEO = no;
         DRM_VESADRM = no;
         DRM_VGEM = no;
@@ -117,6 +119,10 @@
         BNXT_DCB = no;
         BNXT_FLOWER_OFFLOAD = no;
         BNXT_HWMON = no;
+        BCMGENET = no;
+        BRCMDBG = no;
+        BRCMFMAC_USB = no;
+        BRCMSMAC = no;
         BROADCOM_PHY = no;
         CICADA_PHY = no;
         CORTINA_PHY = no;
@@ -192,6 +198,8 @@
         USB_NET_SMSC95XX = no;
         USB_NET_SR9700 = no;
         USB_NET_SR9800 = no;
+        USB_NET_QMI_WWAN = no;
+        USB_NET_HUAWEI_CDC_NCM = no;
         USB_NET_ZAURUS = no;
       }
       {
@@ -209,29 +217,6 @@
         NOZOMI = no;
         VIRT_WIFI = no;
         W1 = no;
-        W1_CON = no;
-        W1_MASTER_AMD_AXI = no;
-        W1_MASTER_MATROX = no;
-        W1_MASTER_DS2490 = no;
-        W1_MASTER_DS2482 = no;
-        W1_MASTER_GPIO = no;
-        W1_MASTER_SGI = no;
-        W1_MASTER_UART = no;
-        W1_SLAVE_THERM = no;
-        W1_SLAVE_SMEM = no;
-        W1_SLAVE_DS2405 = no;
-        W1_SLAVE_DS2408 = no;
-        W1_SLAVE_DS2413 = no;
-        W1_SLAVE_DS2406 = no;
-        W1_SLAVE_DS2423 = no;
-        W1_SLAVE_DS2805 = no;
-        W1_SLAVE_DS2430 = no;
-        W1_SLAVE_DS2431 = no;
-        W1_SLAVE_DS2433 = no;
-        W1_SLAVE_DS2438 = no;
-        W1_SLAVE_DS250X = no;
-        W1_SLAVE_DS28E04 = no;
-        W1_SLAVE_DS28E17 = no;
       }
       {
         NET_VENDOR_3COM = no;
@@ -241,6 +226,7 @@
         NET_VENDOR_AGERE = no;
         NET_VENDOR_ALACRITECH = no;
         NET_VENDOR_AMAZON = no;
+        NET_VENDOR_AMD = no;
         NET_VENDOR_AQUANTIA = no;
         NET_VENDOR_ARC = no;
         NET_VENDOR_ASIX = no;

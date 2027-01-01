@@ -16,7 +16,7 @@
         ".config/vlc"
         ".local/share/com.vixalien.sticky"
         ".local/share/jdownloader"
-        ".local/share/PrismLauncher"
+        ".local/share/TelegramDesktop"
         ".local/share/vlc"
       ];
 

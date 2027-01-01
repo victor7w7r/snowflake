@@ -49,6 +49,7 @@
         sed -i '/^CONFIG_ALTERA_STAPL/d' config
         sed -i '/^CONFIG_ATALK/d' config
         sed -i '/^CONFIG_ATM/d' config
+        sed -i '/^CONFIG_BATTERY_DS278[01]/d' config
         sed -i '/^CONFIG_COMEDI/d' config
         sed -i '/^CONFIG_CRYPTO_/d' config
         sed -i '/^CONFIG_CPU_SUP_/d' config
@@ -75,7 +76,6 @@
         sed -i '/^CONFIG_TRUSTED_KEYS/d' config
         sed -i '/^CONFIG_W1/d' config
         sed -i '/^CONFIG_X25/d' config
-
         sed -i '/^#/d' config
         sed -i '/^$/N;/\n$/D' config
 

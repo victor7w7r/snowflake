@@ -50,6 +50,33 @@
         TEST_POWER = no;
       }
       {
+        MFD_88PM860X = no;
+        MFD_AAT2870_CORE = no;
+        MFD_ARIZONA_I2C = no;
+        MFD_ARIZONA_SPI = no;
+        MFD_AS3711 = no;
+        MFD_CGBC = no;
+        MFD_DA9052_I2C = no;
+        MFD_DA9055 = no;
+        MFD_LP8788 = no;
+        MFD_MAX77541 = no;
+        MFD_MAX77843 = no;
+        MFD_MAX8925 = no;
+        MFD_MAX8997 = no;
+        MFD_MAX8998 = no;
+        MFD_PALMAS = no;
+        MFD_RC5T583 = no;
+        MFD_TPS65090 = no;
+        MFD_TPS6586X = no;
+        MFD_TPS65910 = no;
+        MFD_WL1273_CORE = no;
+        MFD_WM8400 = no;
+        MFD_WM831X_I2C = no;
+        MFD_WM8350_I2C = no;
+        MFD_CS42L43 = no;
+        MFD_CS42L43_SDW = no;
+      }
+      {
         LEDS_APU = no;
         LEDS_AS3645A = no;
         LEDS_AW200XX = no;
@@ -458,6 +485,7 @@
         AD5766 = no;
         AD5770R = no;
         AD5791 = no;
+        AD5933 = no;
         AD7091R5 = no;
         AD7091R8 = no;
         AD7124 = no;
@@ -486,6 +514,7 @@
         AD7780 = no;
         AD7791 = no;
         AD7793 = no;
+        AD7816 = no;
         AD7887 = no;
         AD7923 = no;
         AD7944 = no;
@@ -497,6 +526,8 @@
         AD9467 = no;
         AD9523 = no;
         AD9739A = no;
+        AD9832 = no;
+        AD9834 = no;
         ADA4250 = no;
         ADE9000 = no;
         ADF4350 = no;
@@ -506,6 +537,7 @@
         ADIS16130 = no;
         ADIS16136 = no;
         ADIS16201 = no;
+        ADIS16203 = no;
         ADIS16209 = no;
         ADIS16260 = no;
         ADIS16400 = no;
@@ -522,6 +554,9 @@
         ADMV8818 = no;
         ADP810 = no;
         ADRF6780 = no;
+        ADT7316 = no;
+        ADT7316_I2C = no;
+        ADT7316_SPI = no;
         ADUX1020 = no;
         ADXL313_I2C = no;
         ADXL313_SPI = no;
@@ -647,7 +682,6 @@
         IIO_SSP_SENSORHUB = no;
         IIO_ST_GYRO_3AXIS = no;
         IIO_ST_LSM9DS0 = no;
-
         IIO_ST_PRESS = no;
         IIO_SYSFS_TRIGGER = no;
         IIO_TIGHTLOOP_TRIGGER = no;
@@ -779,6 +813,7 @@
         PHY_INTEL_LGM_EMMC = no;
         PHY_PXA_28NM_HSIC = no;
         PHY_PXA_28NM_USB2 = no;
+        PHY_SAMSUNG_USB2 = no;
         PING = no;
         PMS7003 = no;
         QCOM_SPMI_ADC5_GEN3 = no;
@@ -794,8 +829,8 @@
         SCA3300 = no;
         SCD30_CORE = no;
         SCD4X = no;
-        SDP500 = no;
         SD_ADC_MODULATOR = no;
+        SDP500 = no;
         SEN0322 = no;
         SENSEAIR_SUNRISE_CO2 = no;
         SENSIRION_SGP30 = no;
@@ -813,10 +848,10 @@
         SRF04 = no;
         SRF08 = no;
         SSIF_IPMI_BMC = no;
+        ST_UVIS25 = no;
         STK3310 = no;
         STK8312 = no;
         STK8BA50 = no;
-        ST_UVIS25 = no;
         SX9310 = no;
         SX9324 = no;
         SX9360 = no;
@@ -890,14 +925,6 @@
         YAMAHA_YAS530 = no;
         ZOPT2201 = no;
         ZPA2326 = no;
-        AD5933 = no;
-        AD7816 = no;
-        AD9832 = no;
-        AD9834 = no;
-        ADIS16203 = no;
-        ADT7316 = no;
-        ADT7316_I2C = no;
-        ADT7316_SPI = no;
       }
     ];
 
@@ -928,48 +955,23 @@
         LEDS_WS2812 = no;
       }
       {
-        MFD_AAT2870_CORE = no;
         MFD_ACT8945A = no;
         MFD_ADP5585 = no;
-        MFD_AS3711 = no;
         MFD_AS3722 = no;
         MFD_ATMEL_FLEXCOM = no;
         MFD_ATMEL_HLCDC = no;
-        MFD_AXP20X_I2C = no;
-        MFD_CGBC = no;
+        MFD_AXP20X = no;
         MFD_CPCAP = no;
-        MFD_CS42L43_I2C = no;
-        MFD_CS42L43_SDW = no;
-        MFD_DA9052_I2C = no;
-        MFD_DA9055 = no;
-        MFD_88PM860X = no;
-        MFD_MAX77541 = no;
         MFD_MAX77620 = no;
         MFD_MAX77650 = no;
         MFD_MAX77686 = no;
         MFD_MAX77714 = no;
         MFD_MAX77759 = no;
-        MFD_MAX77843 = no;
-        MFD_MAX8925 = no;
-        MFD_MAX8997 = no;
-        MFD_MAX8998 = no;
-        MFD_RC5T583 = no;
-        MFD_LP8788 = no;
         MFD_NTXEC = no;
         MFD_RN5T618 = no;
         MFD_ROHM_BD71828 = no;
-        MFD_WL1273_CORE = no;
-        MFD_ARIZONA_I2C = no;
-        MFD_ARIZONA_SPI = no;
-        MFD_WM8400 = no;
-        MFD_WM831X_I2C = no;
-        MFD_WM8350_I2C = no;
-        MFD_PALMAS = no;
-        MFD_TPS65090 = no;
         MFD_ROHM_BD718XX = no;
         MFD_ROHM_BD957XMUF = no;
-        MFD_TPS65910 = no;
-        MFD_TPS6586X = no;
         MFD_ROHM_BD96801 = no;
         MFD_RSMU_I2C = no;
         MFD_RSMU_SPI = no;

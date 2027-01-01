@@ -105,6 +105,7 @@
         KEXEC_HANDOVER_DEBUGFS = no;
         KFENCE = lib.mkForce no;
         KPROBE_EVENTS = no;
+        KVM_INTEL_TDX = no;
         KUNIT = no;
         LATENCYTOP = no;
         LOCKUP_DETECTOR = no;

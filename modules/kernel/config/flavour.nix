@@ -17,8 +17,7 @@
       PREEMPT_NONE_BUILD = yes;
       PREEMPT_VOLUNTARY = no;
       SND = no;
-      SND_HDA_CODEC_REALTEK = no;
-      SND_HDA_CODEC_REALTEK_LIB = no;
+
       SND_JACK = no;
     };
 

@@ -103,6 +103,8 @@
           HID_HAPTIC = lib.mkForce (setupDenial isDenied yes);
           HOTPLUG_PCI = setupDenial isDenied yes;
           HW_RANDOM_AMD = setupDenial isDenied module;
+          I2C_AMD_ASF = setupDenial isDenied module;
+          I2C_AMD_MP2 = setupDenial isDenied module;
           I2C_HID = setupDenial isDenied module;
           I2C_HID_ACPI = setupDenial isDenied module;
           I2C_HID_CORE = setupDenial isDenied module;
@@ -126,6 +128,7 @@
           SENSORS_IIO_HWMON = setupDenial isDenied module;
           SERIAL_MULTI_INSTANTIATE = setupDenial isDenied module;
           SERIO_I8042 = setupDenial isDenied yes;
+          SPI_AMD = setupDenial isDenied module;
           SP5100_TCO = setupDenial isDenied module;
           USB_PCI_AMD = setupDenial isDenied yes;
           X86_AMD_PLATFORM_DEVICE = lib.mkForce (setupDenial isDenied yes);
@@ -191,6 +194,9 @@
         BYTCRC_PMIC_OPREGION = lib.mkForce no;
         CHTCRC_PMIC_OPREGION = lib.mkForce no;
         SND_SOC_ES8316 = no;
+        SPI_INTEL_PLATFORM = no;
+        SPI_INTEL_PCI = no;
+        INTEL_SOC_PMIC_MRFLD = no;
         TPS68470_PMIC_OPREGION = lib.mkForce no;
         X86_ACPI_CPUFREQ = no;
         X86_AMD_FREQ_SENSITIVITY = no;

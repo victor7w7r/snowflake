@@ -98,7 +98,6 @@
         }
         {
           #ISCSI_BOOT_SYSFS = no;
-          #SCSI_ISCSI_ATTRS = no;
           AHCI_DWC = no;
           ATA_OVER_ETH = no;
           ATA_SFF = lib.mkForce no;
@@ -122,6 +121,7 @@
           MMC_VIA_SDMMC = no;
           MMC_VUB300 = no;
           MMC_WBSD = no;
+          QEDI = no;
           SATA_ACARD_AHCI = no;
           SATA_INIC162X = no;
           SATA_SIL24 = no;
@@ -144,6 +144,7 @@
           SCSI_DH = no;
           SCSI_DMX3191D = no;
           SCSI_ESAS2R = no;
+          #SCSI_ISCSI_ATTRS = no;
           SCSI_FC_ATTRS = no;
           SCSI_FDOMAIN_PCI = no;
           SCSI_HPSA = no;
